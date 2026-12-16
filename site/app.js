@@ -29,9 +29,10 @@ function renderCityControls() {
     button.className = "city-tile";
     button.dataset.city = city.name;
     button.setAttribute("aria-pressed", String(city.name === state.selectedCity));
-    button.innerHTML = `<span class="city-name"></span><span class="city-tier"></span>`;
+    button.innerHTML = `<span class="city-name"></span><span class="city-tier"></span><span class="city-coverage"></span>`;
     button.querySelector(".city-name").textContent = city.name;
     button.querySelector(".city-tier").textContent = city.tier;
+    button.querySelector(".city-coverage").textContent = "指数读取中";
     button.addEventListener("click", () => chooseCity(city.name));
     grid.append(button);
   }
@@ -46,6 +47,15 @@ function monthLabel(month) {
 
 function observationFor(release, city) {
   return release.observations.find((item) => item.city === city);
+}
+
+function updateCityCoverage(cities, unknown = false) {
+  document.querySelectorAll(".city-tile").forEach((tile) => {
+    const coverage = tile.querySelector(".city-coverage");
+    const hasIndex = cities.has(tile.dataset.city);
+    coverage.textContent = unknown ? "状态未知" : (hasIndex ? "70 城指数" : "不在 70 城调查");
+    coverage.classList.toggle("coverage-unavailable", !unknown && !hasIndex);
+  });
 }
 
 function chooseCity(city) {
@@ -137,8 +147,10 @@ async function loadReleases() {
     const observedCities = new Set(state.releases.flatMap((release) => release.observations.map((item) => item.city)));
     byId("index-coverage").textContent = `${observedCities.size} / ${CITIES.length}`;
     byId("city-hint").textContent = `${state.releases.length} 期官方辅助指数 · 选择城市查看`;
+    updateCityCoverage(observedCities);
     renderSelectedCity();
   } else {
+    updateCityCoverage(new Set(), true);
     byId("index-coverage").textContent = "— / 11";
     byId("latest-mom").textContent = "暂不可用";
     byId("latest-mom").classList.add("muted-value");
@@ -153,6 +165,7 @@ async function loadReleases() {
 
 renderCityControls();
 loadReleases().catch((error) => {
+  updateCityCoverage(new Set(), true);
   byId("index-coverage").textContent = "— / 11";
   byId("latest-mom").textContent = "暂不可用";
   byId("latest-mom").classList.add("muted-value");
