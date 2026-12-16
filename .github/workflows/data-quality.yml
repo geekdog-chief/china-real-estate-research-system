@@ -1,4 +1,4 @@
-name: Data quality and regression
+name: data-quality
 
 on:
   push:
@@ -10,14 +10,15 @@ permissions:
   contents: read
 
 jobs:
-  validate:
+  checks:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v6
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - name: Install JSON Schema validator
+        run: python -m pip install jsonschema
       - name: Run repository checks
         run: python scripts/check_all.py

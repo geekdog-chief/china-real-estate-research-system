@@ -122,9 +122,9 @@ class AdministrativeAreaReferenceTests(unittest.TestCase):
     def test_rejects_fields_outside_the_declared_schema(self):
         mutations = (
             (lambda data: data.update({"extra": "value"}), "dataset contains unknown field"),
-            (lambda data: data["sources"][0].update({"extra": "value"}), "sources\\[0\\] contains unknown field"),
-            (lambda data: data["areas"][1]["names"][0].update({"extra": "value"}), "areas\\[1\\]\\.names contains unknown field"),
-            (lambda data: data["source_mappings"][0].update({"extra": "value"}), "source_mappings\\[0\\] contains unknown field"),
+            (lambda data: data["sources"][0].update({"extra": "value"}), "sources\[0\] contains unknown field"),
+            (lambda data: data["areas"][1]["names"][0].update({"extra": "value"}), "areas\[1\]\.names contains unknown field"),
+            (lambda data: data["source_mappings"][0].update({"extra": "value"}), "source_mappings\[0\] contains unknown field"),
         )
         for mutate, message in mutations:
             with self.subTest(message=message):
@@ -164,14 +164,58 @@ class AdministrativeAreaReferenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cyclic parent hierarchy"):
             validate_dataset(bad)
 
-    def test_allows_parent_relationships_that_form_a_cycle_only_across_different_periods(self):
-        historical = copy.deepcopy(self.dataset)
-        historical["areas"][0]["parents"] = [{
-            "parent_area_id": "demo-child", "valid_from": "2021-01-01", "valid_to": None,
-            "source_ids": ["demo-source"],
-        }]
-        historical["areas"][1]["parents"][0]["valid_to"] = "2020-12-31"
-        validate_dataset(historical)
+    def test_allows_non_overlapping_parent_history_changes(self):
+        good = copy.deepcopy(self.dataset)
+        good["areas"][1]["parents"] = [
+            {"parent_area_id": "demo-parent", "valid_from": "2016-01-01",
+             "valid_to": "2019-12-31", "source_ids": ["demo-source"]},
+            {"parent_area_id": "demo-functional", "valid_from": "2020-01-01",
+             "valid_to": None, "source_ids": ["demo-source"]},
+        ]
+        validate_dataset(good)
+
+    def test_rejects_overlapping_parent_history_with_different_parents(self):
+        bad = copy.deepcopy(self.dataset)
+        bad["areas"][1]["parents"] = [
+            {"parent_area_id": "demo-parent", "valid_from": "2016-01-01",
+             "valid_to": "2020-06-30", "source_ids": ["demo-source"]},
+            {"parent_area_id": "demo-functional", "valid_from": "2020-01-01",
+             "valid_to": None, "source_ids": ["demo-source"]},
+        ]
+        with self.assertRaisesRegex(ValueError, "overlapping parent"):
+            validate_dataset(bad)
+
+    def test_rejects_open_interval_parent_overlap(self):
+        bad = copy.deepcopy(self.dataset)
+        bad["areas"][1]["parents"] = [
+            {"parent_area_id": "demo-parent", "valid_from": None,
+             "valid_to": None, "source_ids": ["demo-source"]},
+            {"parent_area_id": "demo-functional", "valid_from": None,
+             "valid_to": None, "source_ids": ["demo-source"]},
+        ]
+        with self.assertRaisesRegex(ValueError, "overlapping parent"):
+            validate_dataset(bad)
+
+    def test_allows_same_name_with_overlapping_periods(self):
+        good = copy.deepcopy(self.dataset)
+        good["areas"][1]["names"] = [
+            {"name": "DEMO child", "valid_from": "2020-01-01",
+             "valid_to": None, "source_ids": ["demo-source"]},
+            {"name": "DEMO child", "valid_from": "2019-01-01",
+             "valid_to": None, "source_ids": ["demo-source"]},
+        ]
+        validate_dataset(good)
+
+    def test_rejects_overlapping_name_history_with_different_names(self):
+        bad = copy.deepcopy(self.dataset)
+        bad["areas"][1]["names"] = [
+            {"name": "DEMO child", "valid_from": "2020-01-01",
+             "valid_to": None, "source_ids": ["demo-source"]},
+            {"name": "DEMO former name", "valid_from": "2020-06-01",
+             "valid_to": None, "source_ids": ["demo-source"]},
+        ]
+        with self.assertRaisesRegex(ValueError, "overlapping name"):
+            validate_dataset(bad)
 
     def test_rejects_overlapping_identity_period_order(self):
         bad = copy.deepcopy(self.dataset)

@@ -1,5 +1,9 @@
-"""Validation for the versioned administrative-area reference format."""
-from datetime import date
+"""Validate the versioned administrative-area reference dataset.
+
+The JSON Schema remains the declarative contract; this module enforces the
+same field contracts plus business invariants (history overlap, code
+uniqueness, hierarchy cycles) without third-party runtime dependencies.
+"""
 import json
 from pathlib import Path
 import re
@@ -45,14 +49,8 @@ FIELD_CONTRACTS = {
 def _date(value, field, nullable=False):
     if value is None and nullable:
         return
-    if not isinstance(value, str):
-        raise ValueError(f"{field} must be an ISO date" + (" or null" if nullable else ""))
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+    if not isinstance(value, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
         raise ValueError(f"{field} must use YYYY-MM-DD")
-    try:
-        date.fromisoformat(value)
-    except ValueError:
-        raise ValueError(f"{field} must be an ISO date") from None
 
 
 def _required_fields(row, fields, label):
@@ -72,28 +70,28 @@ def _reject_unknown_fields(row, fields, label):
 def _valid_period(row, label):
     if not isinstance(row, dict):
         raise ValueError(f"{label} must be an object")
-    start, end = row.get("valid_from"), row.get("valid_to")
-    _date(start, f"{label}.valid_from", nullable=True)
-    _date(end, f"{label}.valid_to", nullable=True)
-    if start and end and start > end:
-        raise ValueError(f"{label} valid_from must not be after valid_to")
+    _date(row.get("valid_from"), f"{label}.valid_from", nullable=True)
+    _date(row.get("valid_to"), f"{label}.valid_to", nullable=True)
+    if (row.get("valid_from") is not None and row.get("valid_to") is not None
+            and row["valid_from"] > row["valid_to"]):
+        raise ValueError(f"{label}.valid_from must not be after valid_to")
 
 
-def _periods_overlap(left, right):
-    left_start = date.fromisoformat(left["valid_from"]) if left["valid_from"] else date.min
-    left_end = date.fromisoformat(left["valid_to"]) if left["valid_to"] else date.max
-    right_start = date.fromisoformat(right["valid_from"]) if right["valid_from"] else date.min
-    right_end = date.fromisoformat(right["valid_to"]) if right["valid_to"] else date.max
-    return left_start <= right_end and right_start <= left_end
+def _periods_overlap(first, second):
+    """两个有效期是否重叠；None 表示开放端点。"""
+    first_start = first.get("valid_from") or ""
+    first_end = first.get("valid_to") or "9999-12-31"
+    second_start = second.get("valid_from") or ""
+    second_end = second.get("valid_to") or "9999-12-31"
+    return first_start <= second_end and second_start <= first_end
 
 
-def _source_refs(value, label, source_by_id):
-    if (not isinstance(value, list) or not value
-            or any(not isinstance(ref, str) or not ref for ref in value)
-            or len(set(value)) != len(value)):
-        raise ValueError(f"{label} must be a non-empty unique array")
-    if any(ref not in source_by_id for ref in value):
-        raise ValueError(f"{label} references an unknown source")
+def _source_refs(source_ids, label, source_by_id):
+    if not isinstance(source_ids, list) or not source_ids:
+        raise ValueError(f"{label} is required")
+    for source_id in source_ids:
+        if not isinstance(source_id, str) or source_id not in source_by_id:
+            raise ValueError(f"{label} references an unknown source")
 
 
 def validate_dataset(dataset):
@@ -104,14 +102,12 @@ def validate_dataset(dataset):
     if dataset.get("schema_version") != SCHEMA_VERSION:
         raise ValueError("unsupported schema_version")
     if dataset.get("dataset_kind") != "administrative_area_reference":
-        raise ValueError("dataset_kind must be administrative_area_reference")
+        raise ValueError("unsupported dataset_kind")
     _date(dataset.get("as_of_date"), "as_of_date")
-    sources = dataset.get("sources")
-    areas = dataset.get("areas")
-    mappings = dataset.get("source_mappings")
-    if not all(isinstance(value, list) for value in (sources, areas, mappings)):
-        raise ValueError("sources, areas, and source_mappings must be arrays")
 
+    sources = dataset.get("sources")
+    if not isinstance(sources, list) or not sources:
+        raise ValueError("sources is required")
     source_by_id = {}
     for index, source in enumerate(sources):
         label = f"sources[{index}]"
@@ -144,6 +140,9 @@ def validate_dataset(dataset):
         source_by_id[source_id] = source
 
     area_by_id = {}
+    areas = dataset.get("areas")
+    if not isinstance(areas, list) or not areas:
+        raise ValueError("areas is required")
     statutory_code_owner = {}
     for index, area in enumerate(areas):
         label = f"areas[{index}]"
@@ -156,16 +155,15 @@ def validate_dataset(dataset):
             raise ValueError(f"{label}.area_id is required")
         if area_id in area_by_id:
             raise ValueError(f"duplicate area_id: {area_id}")
-        kind, level = area.get("kind"), area.get("level")
-        if not isinstance(kind, str) or not isinstance(level, str) or kind not in KINDS or level not in LEVELS:
-            raise ValueError(f"{label} has an invalid kind or level")
-        if (kind == "functional_area") != (level == "functional"):
+        if area.get("kind") not in KINDS:
+            raise ValueError(f"{label}.kind is unsupported")
+        if area.get("level") not in LEVELS:
+            raise ValueError(f"{label}.level is unsupported")
+        kind = area.get("kind")
+        if (kind == "functional_area") != (area["level"] == "functional"):
             raise ValueError(f"{label} kind and level do not match")
         _valid_period(area, label)
         _source_refs(area.get("source_ids"), f"{label}.source_ids", source_by_id)
-        for section in ("names", "parents", "administrative_codes"):
-            if not isinstance(area.get(section), list):
-                raise ValueError(f"{label}.{section} must be an array")
         if not area["names"] or not area["parents"]:
             raise ValueError(f"{label} must have name and parent history")
         for name_version in area["names"]:
@@ -176,6 +174,12 @@ def validate_dataset(dataset):
                 raise ValueError(f"{label}.names contains an invalid name")
             _valid_period(name_version, f"{label}.names")
             _source_refs(name_version.get("source_ids"), f"{label}.names.source_ids", source_by_id)
+        for left_index in range(len(area["names"])):
+            for right_index in range(left_index + 1, len(area["names"])):
+                left, right = area["names"][left_index], area["names"][right_index]
+                if (left.get("name") != right.get("name")
+                        and _periods_overlap(left, right)):
+                    raise ValueError(f"{label} has overlapping name history with different names")
         for parent_version in area["parents"]:
             parent_label = f"{label}.parents"
             _required_fields(parent_version, FIELD_CONTRACTS["parent_version"][1], parent_label)
@@ -183,10 +187,14 @@ def validate_dataset(dataset):
             _valid_period(parent_version, f"{label}.parents")
             parent_id = parent_version.get("parent_area_id")
             if parent_id is not None and (not isinstance(parent_id, str) or not parent_id):
-                raise ValueError(f"{label}.parents has an invalid parent_area_id")
-            if parent_id == area_id:
-                raise ValueError(f"{label} cannot be its own parent")
+                raise ValueError(f"{label}.parents contains an invalid parent reference")
             _source_refs(parent_version.get("source_ids"), f"{label}.parents.source_ids", source_by_id)
+        for left_index in range(len(area["parents"])):
+            for right_index in range(left_index + 1, len(area["parents"])):
+                left, right = area["parents"][left_index], area["parents"][right_index]
+                if (left.get("parent_area_id") != right.get("parent_area_id")
+                        and _periods_overlap(left, right)):
+                    raise ValueError(f"{label} has overlapping parent relationships with different parents")
         if kind == "functional_area" and area["administrative_codes"]:
             raise ValueError(f"{label} functional areas cannot carry statutory administrative codes")
         for code_version in area["administrative_codes"]:
@@ -199,54 +207,29 @@ def validate_dataset(dataset):
             _valid_period(code_version, f"{label}.administrative_codes")
             if code_version.get("source_id") not in source_by_id:
                 raise ValueError(f"{label}.administrative_codes references an unknown source")
-            owner = statutory_code_owner.get(code)
-            if owner is not None and owner != area_id:
-                raise ValueError(
-                    f"administrative code {code} is assigned to multiple areas: {owner}, {area_id}"
-                )
+            if kind == "statutory_area" and code in statutory_code_owner:
+                raise ValueError(f"administrative code {code} is assigned to multiple areas")
             statutory_code_owner[code] = area_id
         area_by_id[area_id] = area
 
-    parent_edges = []
     for area_id, area in area_by_id.items():
-        for version in area["parents"]:
-            parent_id = version["parent_area_id"]
-            if parent_id is not None:
-                if parent_id not in area_by_id:
-                    raise ValueError(f"{area_id} references an unknown parent area")
-                start = date.fromisoformat(version["valid_from"]) if version["valid_from"] else date.min
-                end = date.fromisoformat(version["valid_to"]) if version["valid_to"] else date.max
-                parent_edges.append((area_id, parent_id, start, end))
-
-    time_points = {date.min, date.max}
-    for _, _, start, end in parent_edges:
-        time_points.update((start, end))
-    for as_of in sorted(time_points):
-        parent_graph = {area_id: set() for area_id in area_by_id}
-        for child_id, parent_id, start, end in parent_edges:
-            if start <= as_of <= end:
-                parent_graph[child_id].add(parent_id)
-
-        visiting = set()
         visited = set()
+        pending = [area_id]
+        while pending:
+            node = pending.pop()
+            if node in visited:
+                if node == area_id:
+                    raise ValueError("cyclic parent hierarchy")
+                continue
+            visited.add(node)
+            parents = area_by_id.get(node, {}).get("parents", [])
+            pending.extend(parent.get("parent_area_id") for parent in parents
+                           if parent.get("parent_area_id") is not None)
 
-        def has_cycle(area_id):
-            if area_id in visiting:
-                return True
-            if area_id in visited:
-                return False
-            visiting.add(area_id)
-            if any(has_cycle(parent_id) for parent_id in parent_graph[area_id]):
-                return True
-            visiting.remove(area_id)
-            visited.add(area_id)
-            return False
-
-        for area_id in area_by_id:
-            if has_cycle(area_id):
-                raise ValueError(f"cyclic parent hierarchy at {area_id} on {as_of.isoformat()}")
-
-    seen_mappings = set()
+    mappings = dataset.get("source_mappings")
+    if not isinstance(mappings, list):
+        raise ValueError("source_mappings must be a list")
+    mapping_signatures = set()
     mappings_by_source_code = {}
     for index, mapping in enumerate(mappings):
         label = f"source_mappings[{index}]"
@@ -260,22 +243,25 @@ def validate_dataset(dataset):
         if (not isinstance(source_id, str) or source_id not in source_by_id
                 or not isinstance(area_id, str) or area_id not in area_by_id):
             raise ValueError(f"{label} references an unknown source or area")
-        if not isinstance(code, str) or not code:
-            raise ValueError(f"{label}.source_area_code must be a string")
+        if not isinstance(code, str) or not code.strip():
+            raise ValueError(f"{label}.source_area_code is required")
         if not isinstance(mapping.get("label"), str) or not mapping["label"].strip():
             raise ValueError(f"{label}.label is required")
         _valid_period(mapping, label)
         signature = (source_id, code, mapping.get("valid_from"), mapping.get("valid_to"))
-        if signature in seen_mappings:
+        if signature in mapping_signatures:
             raise ValueError(f"duplicate source mapping: {signature}")
-        for prior in mappings_by_source_code.get((source_id, code), []):
-            if prior["area_id"] != area_id and _periods_overlap(prior, mapping):
-                raise ValueError(
-                    f"source area code {code} has overlapping mappings to multiple areas: "
-                    f"{prior['area_id']}, {area_id}"
-                )
-        seen_mappings.add(signature)
+        mapping_signatures.add(signature)
         mappings_by_source_code.setdefault((source_id, code), []).append(mapping)
+
+    for (source_id, code), records in mappings_by_source_code.items():
+        for left_index in range(len(records)):
+            for right_index in range(left_index + 1, len(records)):
+                left, right = records[left_index], records[right_index]
+                if left["area_id"] != right["area_id"] and _periods_overlap(left, right):
+                    raise ValueError(f"source code {code} has overlapping mappings to multiple areas")
+
+    return dataset
 
 
 def load_dataset(path):

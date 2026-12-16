@@ -1,12 +1,11 @@
 """Run the same validation and regression checks locally and in CI."""
-
 from pathlib import Path
 import subprocess
 import sys
 
-
 ROOT = Path(__file__).resolve().parents[1]
 CHECKS = (
+    ("Validate JSON Schema contracts", [sys.executable, "scripts/validate_json_schema.py"]),
     ("Validate repository data", [sys.executable, "scripts/validate_repository_data.py"]),
     ("Check research page JavaScript", ["node", "--check", "site/app.js"]),
     ("Run regression tests", [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"]),
