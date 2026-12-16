@@ -157,6 +157,11 @@ class BeijingDataSourcePocRegressionTests(unittest.TestCase):
         self.assertIn("不得绕过登录或验证码", self.text)
         self.assertIn("没有创建账号凭据", self.text)
 
+    def test_official_price_index_is_kept_as_auxiliary_survey_data(self):
+        self.assertIn("二手住宅价格调查采用非全面调查", self.text)
+        self.assertIn("数据来源于房地产经纪机构", self.text)
+        self.assertIn("不能替代行政区成交均价", self.text)
+
 
 if __name__ == "__main__":
     unittest.main()
