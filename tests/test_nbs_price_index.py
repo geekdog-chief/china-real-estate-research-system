@@ -34,6 +34,13 @@ class NbsPriceIndexTests(unittest.TestCase):
             observation_from_release("成都", "2026-13", date(2026, 12, 15),
                                      99.6, 95.3, 94.3, NBS_URL)
 
+    def test_year_to_date_is_optional_when_release_does_not_publish_it(self):
+        item = observation_from_release(
+            "成都", "2026-01", date(2026, 2, 13), 99.6, 95.0, None,
+            "https://www.stats.gov.cn/xxgk/sjfb/zxfb2020/202602/t20260213_1962617.html"
+        )
+        self.assertIsNone(item.year_to_date_index)
+
     def test_rejects_non_positive_or_implausible_index(self):
         with self.assertRaises(ValueError):
             observation_from_release("成都", "2026-11", date(2026, 12, 15),

@@ -1,0 +1,22 @@
+{
+  "metric": "existing_residential_sale_price_index",
+  "series_type": "auxiliary_official_price_index",
+  "unit": {"month_on_month": "previous_period=100", "year_on_year": "previous_year_same_month=100", "year_to_date": "previous_year_same_period=100"},
+  "reference_month": "2025-12",
+  "published_on": "2026-01-19",
+  "base_period_note": "2025 survey comparison base; keep distinct from the 2026 base-period revision",
+  "observations": [
+    {"city":"北京","month_on_month_index":98.7,"year_on_year_index":91.5,"year_to_date_index":96.6},
+    {"city":"上海","month_on_month_index":99.4,"year_on_year_index":93.9,"year_to_date_index":97.6},
+    {"city":"广州","month_on_month_index":99.0,"year_on_year_index":92.2,"year_to_date_index":92.7},
+    {"city":"深圳","month_on_month_index":99.4,"year_on_year_index":94.6,"year_to_date_index":96.2},
+    {"city":"成都","month_on_month_index":98.9,"year_on_year_index":95.5,"year_to_date_index":97.8},
+    {"city":"重庆","month_on_month_index":99.0,"year_on_year_index":94.0,"year_to_date_index":95.3},
+    {"city":"郑州","month_on_month_index":99.2,"year_on_year_index":91.2,"year_to_date_index":91.9},
+    {"city":"青岛","month_on_month_index":99.1,"year_on_year_index":94.4,"year_to_date_index":94.3},
+    {"city":"厦门","month_on_month_index":99.1,"year_on_year_index":92.4,"year_to_date_index":92.7},
+    {"city":"温州","month_on_month_index":99.3,"year_on_year_index":93.8,"year_to_date_index":91.7}
+  ],
+  "source": {"url":"https://www.stats.gov.cn/sj/zxfb/202601/t20260119_1962319.html","table":"表2：2025年12月70个大中城市二手住宅销售价格指数","transcription":"manual"},
+  "coverage_note": "70城市辖区调查；不含县。绵阳不在调查内。价格指数不是成交单价或逐笔成交记录。"
+}

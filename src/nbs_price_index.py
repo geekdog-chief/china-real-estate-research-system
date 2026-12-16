@@ -14,7 +14,7 @@ class NbsResalePriceIndex:
     published_on: date
     month_on_month_index: float
     year_on_year_index: float
-    year_to_date_index: float
+    year_to_date_index: float | None
     source_url: str
     metric: str = "existing_residential_sale_price_index"
     unit: str = "previous_period=100"
@@ -33,17 +33,16 @@ class NbsResalePriceIndex:
             raise ValueError("reference_month must contain a valid month and year")
         if not self.source_url.startswith("https://www.stats.gov.cn/"):
             raise ValueError("source_url must be an official NBS HTTPS page")
-        if not all(0 < value < 200 for value in (
-            self.month_on_month_index,
-            self.year_on_year_index,
-            self.year_to_date_index,
-        )):
+        values = (self.month_on_month_index, self.year_on_year_index)
+        if self.year_to_date_index is not None:
+            values += (self.year_to_date_index,)
+        if not all(0 < value < 200 for value in values):
             raise ValueError("index values must be positive and within a plausible range")
 
 
 def observation_from_release(city: str, reference_month: str, published_on: date,
                              month_on_month_index: float, year_on_year_index: float,
-                             year_to_date_index: float, source_url: str) -> NbsResalePriceIndex:
+                             year_to_date_index: float | None, source_url: str) -> NbsResalePriceIndex:
     """Create a typed observation from the NBS release's second table."""
     return NbsResalePriceIndex(
         city=city,
@@ -51,6 +50,8 @@ def observation_from_release(city: str, reference_month: str, published_on: date
         published_on=published_on,
         month_on_month_index=float(month_on_month_index),
         year_on_year_index=float(year_on_year_index),
-        year_to_date_index=float(year_to_date_index),
+        year_to_date_index=(
+            float(year_to_date_index) if year_to_date_index is not None else None
+        ),
         source_url=source_url,
     )

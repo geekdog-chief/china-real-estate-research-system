@@ -41,11 +41,13 @@ class ChengduDataSourcePocRegressionTests(unittest.TestCase):
         self.assertIn("指数不提供目标行政区实际成交均价", self.text)
 
     def test_only_provenanced_auxiliary_index_is_in_data_directory(self):
-        data_file = ROOT / "data/auxiliary/nbs-resale-price-index-2026-11.json"
         data_files = {p.relative_to(ROOT).as_posix() for p in (ROOT / "data").rglob("*")
                       if p.is_file() and p.name != "README.md"}
-        self.assertEqual({"data/auxiliary/nbs-resale-price-index-2026-11.json"}, data_files)
-        record = json.loads(data_file.read_text(encoding="utf-8-sig"))
+        expected_files = {f"data/auxiliary/nbs-resale-price-index-{month}.json"
+                          for month in ("2025-12", "2026-01", "2026-11")}
+        self.assertEqual(expected_files, data_files)
+        record = json.loads((ROOT / "data/auxiliary/nbs-resale-price-index-2026-11.json")
+                            .read_text(encoding="utf-8-sig"))
         self.assertEqual("previous_period=100", record["unit"])
         observations = record["observations"]
         cities = {observation["city"] for observation in observations}
@@ -56,6 +58,17 @@ class ChengduDataSourcePocRegressionTests(unittest.TestCase):
         self.assertTrue(record["source"]["url"].startswith("https://www.stats.gov.cn/"))
         self.assertIn("非行政区", record["coverage_note"])
         self.assertIn("2025年", record["index_base_note"])
+
+    def test_official_index_observations_keep_the_2026_base_break(self):
+        december = json.loads((ROOT / "data/auxiliary/nbs-resale-price-index-2025-12.json")
+                              .read_text(encoding="utf-8-sig"))
+        january = json.loads((ROOT / "data/auxiliary/nbs-resale-price-index-2026-01.json")
+                             .read_text(encoding="utf-8-sig"))
+        self.assertEqual(10, len(december["observations"]))
+        self.assertEqual(10, len(january["observations"]))
+        self.assertIn("distinct", december["base_period_note"])
+        self.assertIn("不得未经校准", january["base_period_note"])
+        self.assertNotIn("year_to_date_index", january["observations"][0])
 
 
 if __name__ == "__main__":
