@@ -21,5 +21,7 @@ jobs:
           python-version: "3.12"
       - name: Validate research data
         run: python scripts/validate_repository_data.py
+      - name: Check research page script syntax
+        run: node --check site/app.js
       - name: Run regression tests
         run: python -m unittest discover -s tests -v

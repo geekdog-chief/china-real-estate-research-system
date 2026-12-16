@@ -1,0 +1,68 @@
+import json
+from html.parser import HTMLParser
+from pathlib import Path
+import re
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site"
+
+
+class IdCollector(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = []
+
+    def handle_starttag(self, tag, attrs):
+        self.ids.extend(value for name, value in attrs if name == "id")
+
+
+class StaticResearchSiteTests(unittest.TestCase):
+    def test_catalog_matches_all_provenanced_monthly_releases(self):
+        catalog = json.loads((SITE / "releases.json").read_text(encoding="utf-8"))
+        paths = catalog["releases"]
+        expected = sorted((ROOT / "data/auxiliary").glob("nbs-resale-price-index-*.json"))
+        actual_paths = sorted((SITE / path).resolve() for path in paths)
+        self.assertEqual(expected, actual_paths)
+        self.assertEqual(12, len(paths))
+
+    def test_dashboard_keeps_transaction_price_and_official_index_separate(self):
+        html = (SITE / "index.html").read_text(encoding="utf-8")
+        app = (SITE / "app.js").read_text(encoding="utf-8")
+        self.assertIn("二手住宅成交均价", html)
+        self.assertIn("待接入", html)
+        self.assertIn("国家统计局 70 城调查", html)
+        self.assertIn("不是成交单价、逐笔成交记录或行政区价格", html)
+        self.assertIn("月度变化按环比指数减 100 计算", app)
+
+    def test_dashboard_covers_exact_eleven_research_cities_and_explains_mianyang(self):
+        app = (SITE / "app.js").read_text(encoding="utf-8")
+        html = (SITE / "index.html").read_text(encoding="utf-8")
+        expected = {"北京", "上海", "广州", "深圳", "成都", "重庆", "郑州", "青岛", "厦门", "绵阳", "温州"}
+        city_names = set(__import__("re").findall(r'name: "([^" ]+)"', app))
+        self.assertEqual(expected, city_names)
+        self.assertIn("不以其他城市或新建商品房数据替代", app)
+        self.assertIn("11 个研究城市", html)
+
+    def test_site_has_no_external_script_or_secret_reference(self):
+        html = (SITE / "index.html").read_text(encoding="utf-8")
+        app = (SITE / "app.js").read_text(encoding="utf-8")
+        css = (SITE / "styles.css").read_text(encoding="utf-8")
+        self.assertNotIn("<script src=\"http", html)
+        self.assertNotIn("@import url('http", css)
+        self.assertNotIn("api_key", app.lower())
+        self.assertNotIn("access_token", app.lower())
+
+    def test_javascript_dom_references_resolve_to_unique_page_ids(self):
+        html = (SITE / "index.html").read_text(encoding="utf-8")
+        app = (SITE / "app.js").read_text(encoding="utf-8")
+        parser = IdCollector()
+        parser.feed(html)
+        self.assertEqual(len(parser.ids), len(set(parser.ids)), "HTML id attributes must be unique")
+        referenced_ids = set(re.findall(r'byId\("([^"]+)"\)', app))
+        self.assertEqual(set(parser.ids) & referenced_ids, referenced_ids)
+
+
+if __name__ == "__main__":
+    unittest.main()

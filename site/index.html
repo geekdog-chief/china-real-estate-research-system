@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10161d">
+  <meta name="description" content="中国房地产研究系统：跟踪经核验的房地产数据、来源口径与覆盖质量。">
+  <title>中国房地产研究系统</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="中国房地产研究系统首页">
+      <span class="brand-mark" aria-hidden="true">研</span>
+      <span><strong>地产研究</strong><small>CHINA HOUSING RESEARCH</small></span>
+    </a>
+    <div class="topbar-meta">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>研究基线 V1.0.1</span>
+      <span class="topbar-divider" aria-hidden="true"></span>
+      <span>数据按来源逐项核验</span>
+    </div>
+  </header>
+
+  <main id="top" class="page-shell">
+    <section class="page-heading" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">RESEARCH OVERVIEW <span> / </span> 2026</p>
+        <h1 id="page-title">城市研究总览</h1>
+        <p class="heading-copy">先看数据覆盖与市场变化，再判断哪些结论目前还不能下。</p>
+      </div>
+      <label class="city-picker">
+        <span>当前研究城市</span>
+        <select id="city-select" aria-label="选择研究城市"></select>
+      </label>
+    </section>
+
+    <div class="notice" role="note">
+      <span class="notice-icon" aria-hidden="true">i</span>
+      <p><strong>口径提示</strong> 目前只有国家统计局 70 城二手住宅价格指数作为辅助趋势数据。它不是成交单价、逐笔成交记录或行政区价格。</p>
+    </div>
+
+    <section class="metric-grid" aria-label="核心研究指标状态">
+      <article class="metric-card">
+        <div class="metric-label"><span class="metric-icon icon-price" aria-hidden="true">¥</span>二手住宅成交均价</div>
+        <div class="metric-value muted-value">待接入</div>
+        <p class="metric-foot"><span class="status-dot status-muted"></span>暂无已核验成交样本</p>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label"><span class="metric-icon icon-value" aria-hidden="true">◇</span>租金资本化估值</div>
+        <div class="metric-value muted-value">暂不计算</div>
+        <p class="metric-foot"><span class="status-dot status-muted"></span>缺少可比租金与区域参数</p>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label"><span class="metric-icon icon-auction" aria-hidden="true">▤</span>法拍市场监测</div>
+        <div class="metric-value muted-value">待接入</div>
+        <p class="metric-foot"><span class="status-dot status-muted"></span>尚无经核验的事件数据</p>
+      </article>
+      <article class="metric-card metric-card-index">
+        <div class="metric-label"><span class="metric-icon icon-index" aria-hidden="true">↗</span>最新月度指数变化</div>
+        <div id="latest-mom" class="metric-value">载入中</div>
+        <p id="latest-period" class="metric-foot">读取官方辅助指数…</p>
+      </article>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel trend-panel" aria-labelledby="trend-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">AUXILIARY SERIES</p>
+            <h2 id="trend-title"><span id="trend-city">成都</span> · 二手住宅价格指数</h2>
+          </div>
+          <div class="legend"><span class="legend-line" aria-hidden="true"></span>环比指数减 100</div>
+        </div>
+        <p class="panel-subtitle">月度变动（%） · 国家统计局 70 城调查 · 市辖区层级</p>
+        <div id="chart-wrap" class="chart-wrap" aria-live="polite">
+          <div class="chart-loading">正在读取已保存的月度记录…</div>
+        </div>
+        <div class="chart-footer">
+          <span id="series-range">2025-12 — 2026-11</span>
+          <a id="nbs-source" href="https://www.stats.gov.cn/" target="_blank" rel="noopener noreferrer">查看最新来源 ↗</a>
+        </div>
+        <p id="chart-note" class="footnote">指数为官方调查价格指数，不代表元/平方米成交均价。月度值按“指数 − 100”换算为环比变动；不与成交样本均价拼接。</p>
+      </section>
+
+      <section class="panel quality-panel" aria-labelledby="quality-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">DATA COVERAGE</p>
+            <h2 id="quality-title">数据覆盖与质量</h2>
+          </div>
+          <span class="quality-badge"><span class="status-dot status-warn"></span>基础建设中</span>
+        </div>
+        <div class="quality-list">
+          <div class="quality-row">
+            <span class="quality-mark mark-index" aria-hidden="true">01</span>
+            <div class="quality-info"><strong>官方辅助指数</strong><small>市辖区调查，不含绵阳</small></div>
+            <span class="quality-count" id="index-coverage">10 / 11</span>
+          </div>
+          <div class="quality-row">
+            <span class="quality-mark mark-price" aria-hidden="true">02</span>
+            <div class="quality-info"><strong>二手房成交数据</strong><small>经核验城市覆盖</small></div>
+            <span class="quality-count quality-empty">0 / 11</span>
+          </div>
+          <div class="quality-row">
+            <span class="quality-mark mark-rent" aria-hidden="true">03</span>
+            <div class="quality-info"><strong>租金样本</strong><small>实际成交 / 挂牌 / 官方统计分开</small></div>
+            <span class="quality-count quality-empty">0 / 11</span>
+          </div>
+          <div class="quality-row">
+            <span class="quality-mark mark-auction" aria-hidden="true">04</span>
+            <div class="quality-info"><strong>法拍事件</strong><small>公开来源与复用权限核验</small></div>
+            <span class="quality-count quality-empty">0 / 11</span>
+          </div>
+          <div class="quality-row">
+            <span class="quality-mark mark-area" aria-hidden="true">05</span>
+            <div class="quality-info"><strong>官方行政区快照</strong><small>身份沿革 Schema 已建立</small></div>
+            <span class="quality-count quality-empty">0 / 11</span>
+          </div>
+        </div>
+        <a class="text-link" href="https://github.com/geekdog-chief/china-real-estate-research-system/tree/main/docs" target="_blank" rel="noopener noreferrer">查看来源调查与研究限制 <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+
+    <section class="panel cities-panel" aria-labelledby="cities-title">
+      <div class="panel-heading cities-heading">
+        <div>
+          <p class="eyebrow">11-CITY RESEARCH SCOPE</p>
+          <h2 id="cities-title">研究城市</h2>
+        </div>
+        <span id="city-hint" class="panel-subtitle">选择城市查看辅助指数覆盖</span>
+      </div>
+      <div id="city-grid" class="city-grid" aria-label="11 个研究城市"></div>
+    </section>
+
+    <footer class="site-footer">
+      <span>CHINA HOUSING RESEARCH SYSTEM</span>
+      <span>缺失数据保持缺失 · 口径差异明确披露 · 不以指数替代成交价</span>
+    </footer>
+  </main>
+</body>
+</html>

@@ -20,10 +20,11 @@
 - 真实数据：已人工转录国家统计局 2025-12、2026-01至11期研究范围内可查到的城市指数（独立辅助序列；2026-06至10已补录；2026基期变化断开；非真实成交均价；绵阳不在70城调查中），见 `data/auxiliary/`
 - 导入校验：月度指数 JSON 可由 `src/nbs_price_index.py` 载入并检查来源、10 城覆盖、字段单位和数值范围
 - 仓库数据检查：运行 `python scripts/validate_repository_data.py`，核验全部月度指数记录、文件月份/连续性和行政区数据结构
-- 自动回归：GitHub Actions 在推送到 `main` 或向 `main` 发起 Pull Request 时运行数据检查和回归测试
+- 自动回归：GitHub Actions 在推送到 `main` 或向 `main` 发起 Pull Request 时运行数据检查、页面脚本语法检查和回归测试
 - 行政区模型：已建立版本化 Schema 与校验器；尚未录入官方行政区快照，见 [`docs/ADMIN_AREA_SOURCE_RESEARCH_2026-12-16.md`](docs/ADMIN_AREA_SOURCE_RESEARCH_2026-12-16.md)
 - 收益率参数：待研究，不提供虚构估值
-- 页面及自动采集：尚未实现
+- 完整页面及自动采集：尚未实现
+- 研究总览页面原型：[`site/`](site/)；静态展示 11 城研究范围、数据质量状态和可核验辅助指数，不展示虚构的成交价、估值或法拍数据；当前未部署到 GitHub Pages
 
 ## 开发约束
 
