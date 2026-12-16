@@ -50,6 +50,18 @@ class StaticResearchSiteTests(unittest.TestCase):
             with self.subTest(csv_label=csv_label):
                 self.assertIn(csv_label, html + app)
 
+    def test_chart_breaks_when_official_comparison_base_changes(self):
+        app = (SITE / "app.js").read_text(encoding="utf-8")
+        december = json.loads((ROOT / "data/auxiliary/nbs-resale-price-index-2025-12.json")
+                              .read_text(encoding="utf-8"))
+        january = json.loads((ROOT / "data/auxiliary/nbs-resale-price-index-2026-01.json")
+                             .read_text(encoding="utf-8"))
+        self.assertIn("2025 survey comparison base", december["base_period_note"])
+        self.assertIn("2026年起", january["base_period_note"])
+        self.assertIn("function comparisonBaseKey(release)", app)
+        self.assertIn("segments.push(points.slice(segmentStart, index))", app)
+        self.assertIn("比较基期切换处断开显示", app)
+
     def test_dashboard_covers_exact_eleven_research_cities_and_explains_mianyang(self):
         app = (SITE / "app.js").read_text(encoding="utf-8")
         html = (SITE / "index.html").read_text(encoding="utf-8")

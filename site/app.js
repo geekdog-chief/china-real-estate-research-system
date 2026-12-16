@@ -45,6 +45,13 @@ function monthLabel(month) {
   return `${year.slice(2)}.${monthNumber}`;
 }
 
+function comparisonBaseKey(release) {
+  const note = release.base_period_note || release.index_base_note || "";
+  const chineseBase = note.match(/(20\d{2})年起/);
+  const englishBase = note.match(/(20\d{2})\s+survey comparison base/i);
+  return chineseBase?.[1] || englishBase?.[1] || null;
+}
+
 function observationFor(release, city) {
   return release.observations.find((item) => item.city === city);
 }
@@ -103,7 +110,10 @@ function renderSelectedCity() {
   byId("nbs-source").href = latest.release.source.url;
   byId("nbs-source").setAttribute("aria-label", `查看${latest.release.reference_month}国家统计局原始发布`);
   byId("series-range").textContent = `${observations[0].release.reference_month} — ${latest.release.reference_month} · ${observations.length} 期`;
-  byId("chart-note").textContent = `${latest.release.coverage_note || "国家统计局 70 城调查；不含县。"} 指数不是成交单价或逐笔成交记录；图中月度变化按环比指数减 100 计算。`;
+  const baseBreak = observations.some((item, index) => index > 0
+    && comparisonBaseKey(item.release)
+    && comparisonBaseKey(item.release) !== comparisonBaseKey(observations[index - 1].release));
+  byId("chart-note").textContent = `${latest.release.coverage_note || "国家统计局 70 城调查；不含县。"} 指数不是成交单价或逐笔成交记录；图中月度变化按环比指数减 100 计算${baseBreak ? "；比较基期切换处断开显示" : ""}。`;
   renderTrace(latest.release, latest.observation);
   drawChart(observations);
 }
@@ -215,9 +225,25 @@ function drawChart(rows) {
   const x = (index) => margin.left + (rows.length === 1 ? innerWidth / 2 : index * innerWidth / (rows.length - 1));
   const y = (value) => margin.top + ((max - value) / (max - min)) * innerHeight;
   const points = values.map((value, index) => [x(index), y(value)]);
-  const line = points.map(([px, py], index) => `${index ? "L" : "M"}${px.toFixed(1)},${py.toFixed(1)}`).join(" ");
   const baseline = y(0);
-  const area = `${line} L${points.at(-1)[0].toFixed(1)},${baseline.toFixed(1)} L${points[0][0].toFixed(1)},${baseline.toFixed(1)} Z`;
+  const segments = [];
+  let segmentStart = 0;
+  let activeBase = comparisonBaseKey(rows[0].release);
+  for (let index = 1; index < rows.length; index += 1) {
+    const nextBase = comparisonBaseKey(rows[index].release);
+    if (nextBase && activeBase && nextBase !== activeBase) {
+      segments.push(points.slice(segmentStart, index));
+      segmentStart = index;
+    }
+    if (nextBase) activeBase = nextBase;
+  }
+  segments.push(points.slice(segmentStart));
+  const linePaths = segments.map((segment) => segment
+    .map(([px, py], index) => `${index ? "L" : "M"}${px.toFixed(1)},${py.toFixed(1)}`).join(" "));
+  const areaPaths = segments.map((segment, index) => {
+    const line = linePaths[index];
+    return `${line} L${segment.at(-1)[0].toFixed(1)},${baseline.toFixed(1)} L${segment[0][0].toFixed(1)},${baseline.toFixed(1)} Z`;
+  });
   const ticks = [max, (max + min) / 2, 0, min].filter((value, index, all) => all.findIndex((item) => Math.abs(item - value) < 0.001) === index);
 
   const grid = ticks.map((tick) => `<g><line class="${tick === 0 ? "chart-zero" : "chart-gridline"}" x1="${margin.left}" y1="${y(tick)}" x2="${width - margin.right}" y2="${y(tick)}"></line><text class="chart-label" x="${margin.left - 8}" y="${y(tick) + 3}" text-anchor="end">${tick > 0 ? "+" : ""}${tick.toFixed(1)}%</text></g>`).join("");
@@ -234,7 +260,7 @@ function drawChart(rows) {
   svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
   svg.setAttribute("role", "img");
   svg.setAttribute("aria-label", `${state.selectedCity} ${rows[0].release.reference_month} 至 ${rows[rows.length - 1].release.reference_month} 官方二手住宅价格指数环比变化折线图`);
-  svg.innerHTML = `<defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#62d6b4" stop-opacity=".17"></stop><stop offset="100%" stop-color="#62d6b4" stop-opacity="0"></stop></linearGradient></defs>${grid}<path class="chart-area" d="${area}"></path><path class="chart-line" d="${line}"></path>${circles}${labels}`;
+  svg.innerHTML = `<defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#62d6b4" stop-opacity=".17"></stop><stop offset="100%" stop-color="#62d6b4" stop-opacity="0"></stop></linearGradient></defs>${grid}${areaPaths.map((area) => `<path class="chart-area" d="${area}"></path>`).join("")}${linePaths.map((line) => `<path class="chart-line" d="${line}"></path>`).join("")}${circles}${labels}`;
   wrap.replaceChildren(svg);
   svg.querySelectorAll(".chart-point").forEach((point) => {
     const selectPoint = () => {
