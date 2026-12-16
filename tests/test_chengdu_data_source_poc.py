@@ -130,5 +130,27 @@ class ChengduDataSourcePocRegressionTests(unittest.TestCase):
         self.assertNotIn("year_to_date_index", january["observations"][0])
 
 
+class BeijingDataSourcePocRegressionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.text = (ROOT / "docs" / "DATA_SOURCE_POC_BEIJING_2026-12-16.md").read_text(encoding="utf-8")
+
+    def test_does_not_promote_mixed_district_signings_to_residential_data(self):
+        self.assertIn("无法确认只含住宅", self.text)
+        self.assertIn("不能直接当成行政区住宅成交量", self.text)
+        self.assertIn("未验证到满足本系统核心要求", self.text)
+
+    def test_does_not_claim_price_series_or_automation(self):
+        self.assertIn("未验证到可导入来源", self.text)
+        self.assertIn("没有创建爬虫、定时任务或正式数据集", self.text)
+        self.assertIn("不以其替代成交均价或逐笔成交数据", self.text)
+
+    def test_records_source_terms_and_pii_boundary(self):
+        self.assertIn("免费获取并享有非排他使用权", self.text)
+        self.assertIn("同时要求注明来源并及时备案应用情况", self.text)
+        self.assertIn("门牌号、业务编号", self.text)
+        self.assertGreaterEqual(self.text.count("https://"), 5)
+
+
 if __name__ == "__main__":
     unittest.main()
