@@ -7,6 +7,8 @@ from dataclasses import dataclass
 from datetime import date
 import json
 from pathlib import Path
+import re
+from urllib.parse import urlsplit
 
 
 FOCUS_CITIES = frozenset({"北京", "上海", "广州", "深圳", "成都", "重庆",
@@ -14,6 +16,20 @@ FOCUS_CITIES = frozenset({"北京", "上海", "广州", "深圳", "成都", "重
 MONTHLY_UNIT = "previous_period=100"
 YEARLY_UNIT = "previous_year_same_month=100"
 YEAR_TO_DATE_UNIT = "previous_year_same_period=100"
+
+
+def _is_official_nbs_url(value: object) -> bool:
+    if not isinstance(value, str):
+        return False
+    try:
+        parsed = urlsplit(value)
+        return (parsed.scheme == "https"
+                and parsed.hostname == "www.stats.gov.cn"
+                and parsed.username is None
+                and parsed.password is None
+                and parsed.port in (None, 443))
+    except ValueError:
+        return False
 
 
 @dataclass(frozen=True)
@@ -32,20 +48,20 @@ class NbsResalePriceIndex:
     def __post_init__(self):
         if not isinstance(self.city, str) or not self.city.strip():
             raise ValueError("city must be a non-empty string")
-        if (not isinstance(self.reference_month, str) or len(self.reference_month) != 7
-                or self.reference_month[4] != "-"):
+        if (not isinstance(self.reference_month, str)
+                or not re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])", self.reference_month)):
             raise ValueError("reference_month must use YYYY-MM")
-        try:
-            year, month = (int(part) for part in self.reference_month.split("-"))
-        except (TypeError, ValueError):
-            raise ValueError("reference_month must use YYYY-MM") from None
+        year, month = (int(part) for part in self.reference_month.split("-"))
         if not 1 <= month <= 12 or year < 1949:
             raise ValueError("reference_month must contain a valid month and year")
         if not isinstance(self.published_on, date):
             raise ValueError("published_on must be a date")
-        if (not isinstance(self.source_url, str)
-                or not self.source_url.startswith("https://www.stats.gov.cn/")):
+        if not _is_official_nbs_url(self.source_url):
             raise ValueError("source_url must be an official NBS HTTPS page")
+        if (self.metric != "existing_residential_sale_price_index"
+                or self.unit != MONTHLY_UNIT
+                or self.series_type != "auxiliary_official_price_index"):
+            raise ValueError("metric, unit, and series_type must identify the auxiliary NBS resale index")
         values = (self.month_on_month_index, self.year_on_year_index)
         if self.year_to_date_index is not None:
             values += (self.year_to_date_index,)
@@ -95,7 +111,7 @@ def observations_from_release_file(path: str | Path) -> list[NbsResalePriceIndex
         raise ValueError("release source metadata is required")
     source = payload["source"]
     source_url = source.get("url")
-    if not isinstance(source_url, str) or not source_url.startswith("https://www.stats.gov.cn/"):
+    if not _is_official_nbs_url(source_url):
         raise ValueError("source must be an official NBS HTTPS page")
     if not isinstance(source.get("table"), str) or "表2" not in source["table"] or "二手住宅销售价格指数" not in source["table"]:
         raise ValueError("source must identify the NBS resale-index table 2")

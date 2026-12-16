@@ -6,7 +6,11 @@ import json
 import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from nbs_price_index import observation_from_release, observations_from_release_file
+from nbs_price_index import (
+    NbsResalePriceIndex,
+    observation_from_release,
+    observations_from_release_file,
+)
 
 
 NBS_URL = "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966077.html"
@@ -70,10 +74,33 @@ class NbsPriceIndexTests(unittest.TestCase):
             observation_from_release("成都", "2026-11", date(2026, 12, 15),
                                      99.6, 95.3, 94.3, "https://example.com/data")
 
+    def test_rejects_lookalike_or_credentialed_source_hosts(self):
+        for source_url in (
+            "https://www.stats.gov.cn.evil.example/data",
+            "https://www.stats.gov.cn@evil.example/data",
+            "https://www.stats.gov.cn:444/data",
+        ):
+            with self.subTest(source_url=source_url):
+                with self.assertRaisesRegex(ValueError, "official NBS"):
+                    observation_from_release("成都", "2026-11", date(2026, 12, 15),
+                                             99.6, 95.3, 94.3, source_url)
+
+    def test_loader_rejects_lookalike_nbs_source_host(self):
+        path = Path(__file__).resolve().parents[1] / "data/auxiliary/nbs-resale-price-index-2026-06.json"
+        payload = json.loads(path.read_text(encoding="utf-8-sig"))
+        payload["source"]["url"] = "https://www.stats.gov.cn.evil.example/source"
+        with tempfile.TemporaryDirectory() as directory:
+            candidate = Path(directory) / "bad.json"
+            candidate.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "official NBS"):
+                observations_from_release_file(candidate)
+
     def test_rejects_invalid_month(self):
-        with self.assertRaises(ValueError):
-            observation_from_release("成都", "2026/11", date(2026, 12, 15),
-                                     99.6, 95.3, 94.3, NBS_URL)
+        for month in ("2026/11", "2026-1", "2026- 1", "2026-1 ", "２０２６-01"):
+            with self.subTest(month=month):
+                with self.assertRaisesRegex(ValueError, "reference_month must use YYYY-MM"):
+                    observation_from_release("成都", month, date(2026, 12, 15),
+                                             99.6, 95.3, 94.3, NBS_URL)
 
     def test_rejects_wrong_runtime_types_with_data_errors(self):
         with self.assertRaisesRegex(ValueError, "city must be a non-empty string"):
@@ -102,6 +129,19 @@ class NbsPriceIndexTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             observation_from_release("成都", "2026-11", date(2026, 12, 15),
                                      0, 95.3, 94.3, NBS_URL)
+
+    def test_rejects_metric_unit_or_series_relabeling(self):
+        for field, value in (("metric", "transaction_price"),
+                             ("unit", "yuan_per_square_meter"),
+                             ("series_type", "official_transaction_price")):
+            with self.subTest(field=field):
+                with self.assertRaisesRegex(ValueError, "metric, unit, and series_type"):
+                    NbsResalePriceIndex(
+                        city="成都", reference_month="2026-11", published_on=date(2026, 12, 15),
+                        month_on_month_index=99.6, year_on_year_index=95.3,
+                        year_to_date_index=94.3, source_url=NBS_URL,
+                        **{field: value},
+                    )
 
 
 if __name__ == "__main__":
