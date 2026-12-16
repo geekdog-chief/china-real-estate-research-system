@@ -2,18 +2,24 @@
   "metric": "existing_residential_sale_price_index",
   "series_type": "auxiliary_official_price_index",
   "unit": "previous_period=100",
+  "index_base_note": "2026年起以2025年为新一轮对比基期，分类权数调整；跨基期解释需保留断点说明",
+  "coverage_note": "国家统计局70城调查范围为市辖区、不包括县；指数为城市层级、非行政区成交均价；研究范围内绵阳未列入本期70城表",
   "observations": [
-    {
-      "city": "成都",
-      "reference_month": "2026-11",
-      "published_on": "2026-12-15",
-      "month_on_month_index": 99.6,
-      "year_on_year_index": 95.3,
-      "year_to_date_index": 94.3,
-      "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966077.html",
-      "source_table": "表2：70个大中城市二手住宅销售价格指数",
-      "transcription": "manual",
-      "coverage_note": "成都市级调查指数；非行政区成交均价，不是逐笔成交记录"
-    }
-  ]
+    {"city":"北京","reference_month":"2026-11","published_on":"2026-12-15","month_on_month_index":99.6,"year_on_year_index":99.4,"year_to_date_index":94.7},
+    {"city":"上海","reference_month":"2026-11","published_on":"2026-12-15","month_on_month_index":100.3,"year_on_year_index":103.3,"year_to_date_index":97.3},
+    {"city":"广州","reference_month":"2026-11","published_on":"2026-12-15","month_on_month_index":99.8,"year_on_year_index":99.1,"year_to_date_index":94.5},
+    {"city":"深圳","reference_month":"2026-11","published_on":"2026-12-15","month_on_month_index":99.7,"year_on_year_index":100.4,"year_to_date_index":95.8},
+    {"city":"成都","reference_month":"2026-11","published_on":"2026-12-15","month_on_month_index":99.6,"year_on_year_index":95.3,"year_to_date_index":94.3},
+    {"city":"重庆","reference_month":"2026-11","published_on":"2026-12-15","month_on_month_index":99.8,"year_on_year_index":97.5,"year_to_date_index":95.3},
+    {"city":"郑州","reference_month":"2026-11","published_on":"2026-12-15","month_on_month_index":99.9,"year_on_year_index":96.4,"year_to_date_index":93.5},
+    {"city":"青岛","reference_month":"2026-11","published_on":"2026-12-15","month_on_month_index":99.8,"year_on_year_index":95.9,"year_to_date_index":94.1},
+    {"city":"厦门","reference_month":"2026-11","published_on":"2026-12-15","month_on_month_index":99.8,"year_on_year_index":97.3,"year_to_date_index":94.5},
+    {"city":"温州","reference_month":"2026-11","published_on":"2026-12-15","month_on_month_index":99.6,"year_on_year_index":96.0,"year_to_date_index":94.3}
+  ],
+  "source": {
+    "url":"https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966077.html",
+    "table":"表2：2026年11月70个大中城市二手住宅销售价格指数",
+    "transcription":"manual",
+    "published_on":"2026-12-15"
+  }
 }

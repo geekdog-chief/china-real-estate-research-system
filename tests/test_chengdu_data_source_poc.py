@@ -36,16 +36,21 @@ class ChengduDataSourcePocRegressionTests(unittest.TestCase):
         self.assertIn("指数不提供目标行政区实际成交均价", self.text)
 
     def test_only_provenanced_auxiliary_index_is_in_data_directory(self):
+        data_file = ROOT / "data/auxiliary/nbs-resale-price-index-2026-11.json"
         data_files = {p.relative_to(ROOT).as_posix() for p in (ROOT / "data").rglob("*")
                       if p.is_file() and p.name != "README.md"}
         self.assertEqual({"data/auxiliary/nbs-resale-price-index-2026-11.json"}, data_files)
-        record = json.loads((ROOT / "data/auxiliary/nbs-resale-price-index-2026-11.json")
-                            .read_text(encoding="utf-8-sig"))
+        record = json.loads(data_file.read_text(encoding="utf-8-sig"))
         self.assertEqual("previous_period=100", record["unit"])
-        observation = record["observations"][0]
-        self.assertEqual("成都", observation["city"])
-        self.assertTrue(observation["source_url"].startswith("https://www.stats.gov.cn/"))
-        self.assertIn("非行政区成交均价", observation["coverage_note"])
+        observations = record["observations"]
+        cities = {observation["city"] for observation in observations}
+        self.assertEqual({"北京", "上海", "广州", "深圳", "成都", "重庆",
+                          "郑州", "青岛", "厦门", "温州"}, cities)
+        self.assertNotIn("绵阳", cities)
+        self.assertEqual(10, len(observations))
+        self.assertTrue(record["source"]["url"].startswith("https://www.stats.gov.cn/"))
+        self.assertIn("非行政区", record["coverage_note"])
+        self.assertIn("2025年", record["index_base_note"])
 
 
 if __name__ == "__main__":
