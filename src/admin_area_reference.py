@@ -207,25 +207,44 @@ def validate_dataset(dataset):
             statutory_code_owner[code] = area_id
         area_by_id[area_id] = area
 
-    parent_graph = {area_id: set() for area_id in area_by_id}
+    parent_edges = []
     for area_id, area in area_by_id.items():
         for version in area["parents"]:
             parent_id = version["parent_area_id"]
             if parent_id is not None:
                 if parent_id not in area_by_id:
                     raise ValueError(f"{area_id} references an unknown parent area")
-                parent_graph[area_id].add(parent_id)
-    for area_id in area_by_id:
+                start = date.fromisoformat(version["valid_from"]) if version["valid_from"] else date.min
+                end = date.fromisoformat(version["valid_to"]) if version["valid_to"] else date.max
+                parent_edges.append((area_id, parent_id, start, end))
+
+    time_points = {date.min, date.max}
+    for _, _, start, end in parent_edges:
+        time_points.update((start, end))
+    for as_of in sorted(time_points):
+        parent_graph = {area_id: set() for area_id in area_by_id}
+        for child_id, parent_id, start, end in parent_edges:
+            if start <= as_of <= end:
+                parent_graph[child_id].add(parent_id)
+
+        visiting = set()
         visited = set()
-        pending = [area_id]
-        while pending:
-            node = pending.pop()
-            if node in visited:
-                if node == area_id:
-                    raise ValueError(f"cyclic parent hierarchy at {area_id}")
-                continue
-            visited.add(node)
-            pending.extend(parent_graph[node])
+
+        def has_cycle(area_id):
+            if area_id in visiting:
+                return True
+            if area_id in visited:
+                return False
+            visiting.add(area_id)
+            if any(has_cycle(parent_id) for parent_id in parent_graph[area_id]):
+                return True
+            visiting.remove(area_id)
+            visited.add(area_id)
+            return False
+
+        for area_id in area_by_id:
+            if has_cycle(area_id):
+                raise ValueError(f"cyclic parent hierarchy at {area_id} on {as_of.isoformat()}")
 
     seen_mappings = set()
     mappings_by_source_code = {}

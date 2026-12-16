@@ -164,6 +164,15 @@ class AdministrativeAreaReferenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cyclic parent hierarchy"):
             validate_dataset(bad)
 
+    def test_allows_parent_relationships_that_form_a_cycle_only_across_different_periods(self):
+        historical = copy.deepcopy(self.dataset)
+        historical["areas"][0]["parents"] = [{
+            "parent_area_id": "demo-child", "valid_from": "2021-01-01", "valid_to": None,
+            "source_ids": ["demo-source"],
+        }]
+        historical["areas"][1]["parents"][0]["valid_to"] = "2020-12-31"
+        validate_dataset(historical)
+
     def test_rejects_overlapping_identity_period_order(self):
         bad = copy.deepcopy(self.dataset)
         bad["areas"][0]["valid_from"] = "2025-01-01"
