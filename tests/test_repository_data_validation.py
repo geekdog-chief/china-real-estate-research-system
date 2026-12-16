@@ -30,6 +30,24 @@ class RepositoryDataValidationTests(unittest.TestCase):
         self.assertEqual(1, len(errors))
         self.assertIn("filename does not match reference month 2026-11", errors[0])
 
+    def test_missing_month_inside_observed_range_is_reported(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            auxiliary = root / "data" / "auxiliary"
+            reference = root / "data" / "reference"
+            auxiliary.mkdir(parents=True)
+            reference.mkdir(parents=True)
+            for month in ("2026-09", "2026-11"):
+                shutil.copy2(ROOT / f"data/auxiliary/nbs-resale-price-index-{month}.json",
+                             auxiliary / f"nbs-resale-price-index-{month}.json")
+            shutil.copy2(ROOT / "data/reference/administrative-areas.schema.json",
+                         reference / "administrative-areas.schema.json")
+
+            errors = validate_repository(root)
+
+        self.assertEqual(1, len(errors))
+        self.assertIn("missing NBS reference month(s): 2026-10", errors[0])
+
     def test_invalid_administrative_area_dataset_is_reported(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

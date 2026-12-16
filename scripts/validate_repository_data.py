@@ -38,6 +38,17 @@ def validate_repository(root: Path) -> list[str]:
         except (OSError, ValueError, json.JSONDecodeError) as error:
             errors.append(f"{path}: {error}")
 
+    if seen_months:
+        month_numbers = {month: int(month[:4]) * 12 + int(month[5:]) - 1
+                         for month in seen_months}
+        first, last = min(month_numbers.values()), max(month_numbers.values())
+        expected_numbers = set(range(first, last + 1))
+        missing_numbers = expected_numbers - set(month_numbers.values())
+        if missing_numbers:
+            missing_months = [f"{number // 12:04d}-{number % 12 + 1:02d}"
+                              for number in sorted(missing_numbers)]
+            errors.append("missing NBS reference month(s): " + ", ".join(missing_months))
+
     schema_path = root / "data" / "reference" / "administrative-areas.schema.json"
     try:
         schema = json.loads(schema_path.read_text(encoding="utf-8-sig"))
