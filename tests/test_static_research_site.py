@@ -43,6 +43,8 @@ class StaticResearchSiteTests(unittest.TestCase):
                 self.assertIn(field_label, app)
         self.assertIn("source-trace", html)
         self.assertIn('role="button"', app)
+        self.assertIn('svg.setAttribute("role", "group")', app)
+        self.assertIn('svg.setAttribute("aria-roledescription", "交互式折线图")', app)
         self.assertIn('tabindex="0"', app)
         self.assertIn('event.key === "Enter"', app)
         self.assertIn('event.key === " "', app)

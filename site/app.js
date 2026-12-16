@@ -258,7 +258,8 @@ function drawChart(rows) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("class", "chart-svg");
   svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-  svg.setAttribute("role", "img");
+  svg.setAttribute("role", "group");
+  svg.setAttribute("aria-roledescription", "交互式折线图");
   svg.setAttribute("aria-label", `${state.selectedCity} ${rows[0].release.reference_month} 至 ${rows[rows.length - 1].release.reference_month} 官方二手住宅价格指数环比变化折线图`);
   svg.innerHTML = `<defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#62d6b4" stop-opacity=".17"></stop><stop offset="100%" stop-color="#62d6b4" stop-opacity="0"></stop></linearGradient></defs>${grid}${areaPaths.map((area) => `<path class="chart-area" d="${area}"></path>`).join("")}${linePaths.map((line) => `<path class="chart-line" d="${line}"></path>`).join("")}${circles}${labels}`;
   wrap.replaceChildren(svg);
