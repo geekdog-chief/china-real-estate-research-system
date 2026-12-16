@@ -140,6 +140,15 @@ class AdministrativeAreaReferenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "functional areas cannot carry"):
             validate_dataset(bad)
 
+    def test_rejects_official_code_reused_by_another_area(self):
+        bad = copy.deepcopy(self.dataset)
+        bad["areas"][0]["administrative_codes"] = [{
+            "code": "000001", "valid_from": "2020-01-01", "valid_to": None,
+            "source_id": "demo-source",
+        }]
+        with self.assertRaisesRegex(ValueError, "administrative code 000001 is assigned to multiple areas"):
+            validate_dataset(bad)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -85,6 +85,7 @@ def validate_dataset(dataset):
         source_by_id[source_id] = source
 
     area_by_id = {}
+    statutory_code_owner = {}
     for index, area in enumerate(areas):
         label = f"areas[{index}]"
         _required_fields(area, ("area_id", "kind", "level", "valid_from", "valid_to", "names", "parents", "administrative_codes", "source_ids"), label)
@@ -130,6 +131,12 @@ def validate_dataset(dataset):
             _valid_period(code_version, f"{label}.administrative_codes")
             if code_version.get("source_id") not in source_by_id:
                 raise ValueError(f"{label}.administrative_codes references an unknown source")
+            owner = statutory_code_owner.get(code)
+            if owner is not None and owner != area_id:
+                raise ValueError(
+                    f"administrative code {code} is assigned to multiple areas: {owner}, {area_id}"
+                )
+            statutory_code_owner[code] = area_id
         area_by_id[area_id] = area
 
     parent_graph = {area_id: set() for area_id in area_by_id}
