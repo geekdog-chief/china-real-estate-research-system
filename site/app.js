@@ -164,7 +164,10 @@ function renderTrace(release, observation) {
 }
 
 function csvCell(value) {
-  const text = value === undefined || value === null ? "" : String(value);
+  let text = value === undefined || value === null ? "" : String(value);
+  if (typeof value === "string" && /^[\t\r\n ]*[=+\-@]/.test(text)) {
+    text = `'${text}`;
+  }
   return `"${text.replaceAll('"', '""')}"`;
 }
 

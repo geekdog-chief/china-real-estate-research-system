@@ -64,6 +64,12 @@ class StaticResearchSiteTests(unittest.TestCase):
         self.assertIn("segments.push(points.slice(segmentStart, index))", app)
         self.assertIn("比较基期切换处断开显示", app)
 
+    def test_csv_export_neutralizes_formula_like_text_fields(self):
+        app = (SITE / "app.js").read_text(encoding="utf-8")
+        self.assertIn('typeof value === "string"', app)
+        self.assertIn(r"/^[\t\r\n ]*[=+\-@]/.test(text)", app)
+        self.assertIn("text = `'${text}`", app)
+
     def test_dashboard_covers_exact_eleven_research_cities_and_explains_mianyang(self):
         app = (SITE / "app.js").read_text(encoding="utf-8")
         html = (SITE / "index.html").read_text(encoding="utf-8")
