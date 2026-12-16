@@ -82,6 +82,63 @@ class AffordabilityTests(unittest.TestCase):
         self.assertIn("2.5人/户", r.caliber)
         self.assertIn("表3-2", r.caliber)
 
+    def test_size_must_match_evidence_value(self):
+        e31 = HouseholdEvidence(source="s", source_url="u", locator="l",
+                                  region="成都", year=2024, size_value=3.1,
+                                  size_unit="人/户")
+        ok = housing_price_income_ratio(15000, 90, 60000, income_basis="household",
+                                        household_size=3.1, household_evidence=e31)
+        self.assertAlmostEqual(ok.ratio, 1350000 / (60000 * 3.1))
+        with self.assertRaisesRegex(ValueError, "不一致"):
+            housing_price_income_ratio(15000, 90, 60000, income_basis="household",
+                                       household_size=2.5, household_evidence=e31)
+
+    def test_size_defaults_to_evidence_value(self):
+        e31 = HouseholdEvidence(source="s", source_url="u", locator="l",
+                                region="成都", year=2024, size_value=3.1,
+                                size_unit="人/户")
+        r = housing_price_income_ratio(15000, 90, 60000, income_basis="household",
+                                       household_evidence=e31)
+        self.assertAlmostEqual(3.1, r.household_size)
+        self.assertIn("3.1人/户", r.caliber)
+
+    def test_city_level_evidence_rejected_for_district_study(self):
+        city_e = HouseholdEvidence(source="s", source_url="u", locator="l",
+                                   region="成都市", year=2024, size_value=2.5,
+                                   size_unit="人/户")  # 市级证据，无区级代码
+        with self.assertRaisesRegex(ValueError, "不匹配"):
+            housing_price_income_ratio(15000, 90, 60000, income_basis="household",
+                                       household_evidence=city_e,
+                                       region="成都市锦江区", area_code="510104")
+
+    def test_area_code_mismatch_rejected(self):
+        dist_e = HouseholdEvidence(source="s", source_url="u", locator="l",
+                                   region="成都市锦江区", year=2024, size_value=2.5,
+                                   size_unit="人/户", area_code="510104")
+        with self.assertRaisesRegex(ValueError, "行政区代码不一致"):
+            housing_price_income_ratio(15000, 90, 60000, income_basis="household",
+                                       household_evidence=dist_e,
+                                       region="成都市武侯区", area_code="510107")
+
+    def test_area_code_match_accepted(self):
+        dist_e = HouseholdEvidence(source="s", source_url="u", locator="l",
+                                   region="成都市锦江区", year=2024, size_value=2.5,
+                                   size_unit="人/户", area_code="510104")
+        r = housing_price_income_ratio(15000, 90, 60000, income_basis="household",
+                                       household_evidence=dist_e,
+                                       region="成都市锦江区", area_code="510104",
+                                       stat_year=2024)
+        self.assertAlmostEqual(9.0, r.ratio)
+
+    def test_containment_no_longer_matches(self):
+        # 严格相等：包含关系不构成匹配（旧逻辑会错误放行）
+        e = HouseholdEvidence(source="s", source_url="u", locator="l",
+                              region="成都市", year=2024, size_value=2.5,
+                              size_unit="人/户")
+        with self.assertRaisesRegex(ValueError, "不匹配"):
+            housing_price_income_ratio(15000, 90, 60000, income_basis="household",
+                                       household_evidence=e, region="成都市锦江区")
+
     def test_caliber_areas_preserved(self):
         self.assertEqual((70, 90, 120), CALIBER_AREAS)
 

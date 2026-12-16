@@ -1,12 +1,14 @@
 """房价收入比计算（宪法 V1.0.1 C 章）。
 
 单价口径与总价口径不混用（C6）。家庭收入转换必须有同区域同年度的
-家庭规模依据（C4），且依据必须能定位到家庭规模数值的原文位置——
-来源名称、URL、原文定位、区域、年份、数值、单位七要素缺一不可；
-仅凭非空来源名称不构成有效证据。
+家庭规模依据（C4），七要素缺一不可；计算必须使用证据数值本身，
+独立传入的 household_size 只允许与证据数值完全一致，否则拒绝。
 
-per_capita 模式只保留人均收入原始指标，不生成家庭房价收入比，
-ratio 恒为 None，正式城市房价收入比不得混入人均口径结果。
+区域匹配纪律：优先使用稳定的行政区代码；任何一方提供行政区代码时
+必须双方一致；都无代码时区域名称严格相等——字符串包含关系不构成
+匹配（市级数据不得用于区级计算）。
+
+per_capita 模式只保留人均收入原始指标，ratio 恒为 None。
 """
 from dataclasses import dataclass
 import math
@@ -16,7 +18,10 @@ CALIBER_AREAS = (70, 90, 120)  # C3：90 为主口径，70/120 为参考
 
 @dataclass(frozen=True)
 class HouseholdEvidence:
-    """家庭规模依据（C4）。七要素缺一不可，缺一即拒绝家庭口径。"""
+    """家庭规模依据（C4）。七要素缺一不可，缺一即拒绝家庭口径。
+
+    area_code：证据的行政区代码（优先匹配键）；未知时 None。
+    """
     source: str        # 来源名称（如统计年鉴名）
     source_url: str    # 来源 URL，可回溯
     locator: str       # 原文定位：页码、表号或条目名
@@ -24,6 +29,7 @@ class HouseholdEvidence:
     year: int          # 家庭规模统计年份
     size_value: float  # 家庭规模数值
     size_unit: str     # 单位，如 "人/户"
+    area_code: str | None = None  # 行政区代码（可选，优先匹配键）
 
 
 @dataclass(frozen=True)
@@ -31,7 +37,7 @@ class AffordabilityResult:
     ratio: float | None          # per_capita 模式恒为 None
     income_basis: str            # "per_capita" 或 "household"
     area_sqm: int
-    household_size: float | None
+    household_size: float | None  # 实际参与计算的数值（证据数值）
     household_evidence: HouseholdEvidence | None
     caliber: str
 
@@ -61,19 +67,39 @@ def _check_evidence(evidence):
         raise ValueError("household evidence requires a plausible size_value (C4)")
     if not isinstance(evidence.size_unit, str) or not evidence.size_unit.strip():
         raise ValueError("household evidence requires a size_unit (C4)")
+    if evidence.area_code is not None and not str(evidence.area_code).strip():
+        raise ValueError("household evidence area_code must be non-empty when provided (C4)")
+
+
+def _check_region_match(evidence, region, study_area_code):
+    """区域匹配：行政区代码优先，严格一致；无代码时名称严格相等。
+
+    禁止字符串包含匹配——"成都市"不得用于"成都市锦江区"的计算。
+    """
+    if study_area_code is not None or evidence.area_code is not None:
+        if (evidence.area_code is None or study_area_code is None
+                or evidence.area_code != study_area_code):
+            raise ValueError(
+                "证据区域不匹配：行政区代码不一致"
+                f"（证据 {evidence.area_code}，研究 {study_area_code}）（C4）")
+        return
+    if region is not None and evidence.region != region:
+        raise ValueError(
+            f"证据区域不匹配：证据来自{evidence.region}，"
+            f"研究区域为{region}（C4）")
 
 
 def housing_price_income_ratio(unit_price_sqm, area_sqm, annual_income_per_capita,
                                income_basis="per_capita",
                                household_size=None, household_evidence=None,
-                               region=None, stat_year=None):
+                               region=None, stat_year=None, area_code=None):
     """房价收入比 = 房屋总价 / 年收入。
 
-    income_basis="per_capita"：不生成家庭房价收入比，ratio=None，
-    结果仅保留人均口径原始指标。
-    income_basis="household"：依据 household_evidence 将人均收入转换为
-    家庭收入后计算。region/stat_year 提供研究区域与数据年份时，执行
-    证据区域与年份匹配校验：不匹配直接报错，不静默降级。
+    income_basis="per_capita"：不生成家庭房价收入比，ratio=None。
+    income_basis="household"：家庭规模必须使用证据数值本身；如额外
+    传入 household_size，必须与 evidence.size_value 完全一致，否则拒绝。
+    region/area_code 提供时执行区域匹配（代码优先，名称严格相等）；
+    stat_year 提供时要求证据年份与其一致。
     """
     price = _positive_finite(unit_price_sqm, "unit_price_sqm")
     area = _positive_finite(area_sqm, "area_sqm")
@@ -91,13 +117,17 @@ def housing_price_income_ratio(unit_price_sqm, area_sqm, annual_income_per_capit
 
     _check_evidence(household_evidence)
     evidence = household_evidence
-    if region is not None and evidence_region_mismatch(evidence.region, region):
-        raise ValueError(
-            f"证据区域不匹配：证据来自{evidence.region}，研究区域为{region}（C4）")
+    if household_size is not None:
+        stated = _positive_finite(household_size, "household_size")
+        if stated != evidence.size_value:
+            raise ValueError(
+                "household_size 与证据数值不一致："
+                f"参数 {stated}，证据 {evidence.size_value}（C4）")
+    _check_region_match(evidence, region, area_code)
     if stat_year is not None and evidence.year != stat_year:
         raise ValueError(
             f"证据年份不匹配：证据为{evidence.year}年，研究数据年份为{stat_year}年（C4）")
-    size = _positive_finite(household_size, "household_size")
+    size = _positive_finite(evidence.size_value, "household evidence size_value")
     household_income = income * size
     return AffordabilityResult(
         ratio=total_price / household_income,
@@ -106,9 +136,3 @@ def housing_price_income_ratio(unit_price_sqm, area_sqm, annual_income_per_capit
         caliber="总价=单价×面积；家庭收入=人均收入×家庭规模"
                 f"（{evidence.size_value}{evidence.size_unit}，{evidence.region} "
                 f"{evidence.year}，{evidence.source} {evidence.locator}）")
-
-
-def evidence_region_mismatch(evidence_region, study_region):
-    """区域匹配：完全一致，或一方包含另一方（如"成都"与"成都市"）。"""
-    a, b = evidence_region.strip(), study_region.strip()
-    return a != b and a not in b and b not in a
