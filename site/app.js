@@ -113,13 +113,17 @@ function renderTrace(release, observation) {
   const unit = typeof release.unit === "string" ? release.unit : release.unit.month_on_month;
   const publishedOn = release.published_on || release.source.published_on || "UNKNOWN / 未记录";
   const change = observation.month_on_month_index - 100;
+  const optionalRawValue = (value) => value === undefined || value === null ? "未发布" : String(value);
   const fields = [
     ["原始观测", `${observation.city} · ${referenceMonth}`],
-    ["官方环比指数", `${observation.month_on_month_index} (${unit})`],
+    ["环比指数原始值", `${observation.month_on_month_index} (${unit})`],
+    ["同比指数原始值", optionalRawValue(observation.year_on_year_index)],
+    ["年内累计指数原始值", optionalRawValue(observation.year_to_date_index)],
     ["页面换算", `${change > 0 ? "+" : ""}${change.toFixed(1)}% · 指数减 100`],
     ["数据指标", release.metric],
     ["统计时间", referenceMonth],
     ["发布时间", publishedOn],
+    ["对比基期说明", release.base_period_note || release.index_base_note || "UNKNOWN / 未记录"],
     ["采集时间", "UNKNOWN / 原始记录未提供"],
     ["来源机构", "国家统计局"],
     ["来源表名", release.source.table || "UNKNOWN / 未记录"],

@@ -37,7 +37,8 @@ class StaticResearchSiteTests(unittest.TestCase):
         self.assertIn("月度变化按环比指数减 100 计算", app)
         self.assertIn("latest.release.published_on", app)
         self.assertIn("rows[0].release.reference_month", app)
-        for field_label in ("原始观测", "官方环比指数", "采集时间", "可信等级", "覆盖类型", "转录与审核", "记录修订号"):
+        for field_label in ("原始观测", "环比指数原始值", "同比指数原始值", "年内累计指数原始值",
+                            "对比基期说明", "采集时间", "可信等级", "覆盖类型", "转录与审核", "记录修订号"):
             with self.subTest(field_label=field_label):
                 self.assertIn(field_label, app)
         self.assertIn("source-trace", html)
