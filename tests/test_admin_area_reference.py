@@ -149,6 +149,25 @@ class AdministrativeAreaReferenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "administrative code 000001 is assigned to multiple areas"):
             validate_dataset(bad)
 
+    def test_rejects_overlapping_source_mapping_to_different_areas(self):
+        bad = copy.deepcopy(self.dataset)
+        bad["source_mappings"].append({
+            "source_id": "demo-source", "source_area_code": "01",
+            "area_id": "demo-parent", "valid_from": "2025-01-01",
+            "valid_to": None, "label": "DEMO overlapping mapping",
+        })
+        with self.assertRaisesRegex(ValueError, "overlapping mappings to multiple areas"):
+            validate_dataset(bad)
+
+    def test_allows_non_overlapping_historical_source_mapping(self):
+        historical = copy.deepcopy(self.dataset)
+        historical["source_mappings"].append({
+            "source_id": "demo-source", "source_area_code": "01",
+            "area_id": "demo-parent", "valid_from": "2010-01-01",
+            "valid_to": "2019-12-31", "label": "DEMO historical mapping",
+        })
+        validate_dataset(historical)
+
 
 if __name__ == "__main__":
     unittest.main()

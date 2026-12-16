@@ -40,6 +40,14 @@ def _valid_period(row, label):
         raise ValueError(f"{label} valid_from must not be after valid_to")
 
 
+def _periods_overlap(left, right):
+    left_start = date.fromisoformat(left["valid_from"]) if left["valid_from"] else date.min
+    left_end = date.fromisoformat(left["valid_to"]) if left["valid_to"] else date.max
+    right_start = date.fromisoformat(right["valid_from"]) if right["valid_from"] else date.min
+    right_end = date.fromisoformat(right["valid_to"]) if right["valid_to"] else date.max
+    return left_start <= right_end and right_start <= left_end
+
+
 def _source_refs(value, label, source_by_id):
     if (not isinstance(value, list) or not value
             or any(not isinstance(ref, str) or not ref for ref in value)
@@ -160,6 +168,7 @@ def validate_dataset(dataset):
             pending.extend(parent_graph[node])
 
     seen_mappings = set()
+    mappings_by_source_code = {}
     for index, mapping in enumerate(mappings):
         label = f"source_mappings[{index}]"
         _required_fields(mapping, ("source_id", "source_area_code", "area_id", "valid_from", "valid_to", "label"), label)
@@ -177,7 +186,14 @@ def validate_dataset(dataset):
         signature = (source_id, code, mapping.get("valid_from"), mapping.get("valid_to"))
         if signature in seen_mappings:
             raise ValueError(f"duplicate source mapping: {signature}")
+        for prior in mappings_by_source_code.get((source_id, code), []):
+            if prior["area_id"] != area_id and _periods_overlap(prior, mapping):
+                raise ValueError(
+                    f"source area code {code} has overlapping mappings to multiple areas: "
+                    f"{prior['area_id']}, {area_id}"
+                )
         seen_mappings.add(signature)
+        mappings_by_source_code.setdefault((source_id, code), []).append(mapping)
 
 
 def load_dataset(path):
