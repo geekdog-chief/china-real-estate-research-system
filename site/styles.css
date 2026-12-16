@@ -74,6 +74,14 @@ h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
 .chart-footer { display: flex; justify-content: space-between; padding-top: 1px; color: var(--dim); font: 9px var(--font-mono); }
 .chart-footer a { color: var(--mint); text-decoration: none; }.chart-footer a:hover, .text-link:hover { color: #a3f3dd; }
 .footnote { margin: 11px 0 0; padding-top: 10px; border-top: 1px solid var(--border-soft); color: var(--dim); font-size: 10px; line-height: 1.6; }
+.trace-quick-link { display: inline-block; margin-top: 5px; color: var(--mint); text-decoration: none; font-size: 9px; }.trace-quick-link:hover { color: #a3f3dd; }
+.source-trace { margin-top: 12px; border-top: 1px solid var(--border-soft); padding-top: 10px; }
+.source-trace summary { color: #9bb4b2; cursor: pointer; font-size: 10px; }
+.source-trace[open] summary { margin-bottom: 10px; }
+.trace-fields { display: grid; grid-template-columns: 112px minmax(0, 1fr); margin: 0 0 9px; font-size: 9px; }
+.trace-fields dt, .trace-fields dd { margin: 0; padding: 5px 0; border-bottom: 1px solid var(--border-soft); line-height: 1.55; }
+.trace-fields dt { color: var(--dim); }.trace-fields dd { color: #b9c7ce; overflow-wrap: anywhere; }
+.trace-content > a { color: var(--mint); font-size: 9px; text-decoration: none; }
 .quality-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 8px; border: 1px solid #554731; border-radius: 4px; color: #c9ad7b; font-size: 9px; white-space: nowrap; }
 .quality-list { margin-top: 15px; }
 .quality-row { min-height: 47px; display: grid; grid-template-columns: 27px minmax(0, 1fr) auto; align-items: center; gap: 10px; border-top: 1px solid var(--border-soft); }

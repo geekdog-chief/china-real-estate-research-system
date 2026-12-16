@@ -76,6 +76,8 @@ function renderSelectedCity() {
 
   byId("trend-city").textContent = city;
   if (observations.length === 0) {
+    byId("trace-jump").hidden = true;
+    byId("source-trace").hidden = true;
     byId("latest-mom").textContent = "未纳入调查";
     byId("latest-mom").classList.add("muted-value");
     byId("latest-mom").classList.remove("negative-value");
@@ -88,6 +90,8 @@ function renderSelectedCity() {
   }
 
   const latest = observations[observations.length - 1];
+  byId("trace-jump").hidden = false;
+  byId("source-trace").hidden = false;
   const change = latest.observation.month_on_month_index - 100;
   byId("latest-mom").textContent = `${change > 0 ? "+" : ""}${change.toFixed(1)}%`;
   byId("latest-mom").classList.remove("muted-value");
@@ -98,8 +102,51 @@ function renderSelectedCity() {
   byId("nbs-source").setAttribute("aria-label", `查看${latest.release.reference_month}国家统计局原始发布`);
   byId("series-range").textContent = `${observations[0].release.reference_month} — ${latest.release.reference_month} · ${observations.length} 期`;
   byId("chart-note").textContent = `${latest.release.coverage_note || "国家统计局 70 城调查；不含县。"} 指数不是成交单价或逐笔成交记录；图中月度变化按环比指数减 100 计算。`;
+  renderTrace(latest.release, latest.observation);
   drawChart(observations);
 }
+
+function renderTrace(release, observation) {
+  const unit = typeof release.unit === "string" ? release.unit : release.unit.month_on_month;
+  const publishedOn = release.published_on || release.source.published_on || "UNKNOWN / 未记录";
+  const change = observation.month_on_month_index - 100;
+  const fields = [
+    ["原始观测", `${observation.city} · ${observation.reference_month}`],
+    ["官方环比指数", `${observation.month_on_month_index} (${unit})`],
+    ["页面换算", `${change > 0 ? "+" : ""}${change.toFixed(1)}% · 指数减 100`],
+    ["数据指标", release.metric],
+    ["统计时间", observation.reference_month],
+    ["发布时间", publishedOn],
+    ["采集时间", "UNKNOWN / 原始记录未提供"],
+    ["来源机构", "国家统计局"],
+    ["来源表名", release.source.table || "UNKNOWN / 未记录"],
+    ["可信等级", "A · 国家统计局官方发布"],
+    ["覆盖类型", "SAMPLE · 调查指数，非全量逐笔成交记录"],
+    ["覆盖范围", release.coverage_note || "UNKNOWN / 未记录"],
+    ["转录与审核", "人工转录；仓库程序规则校验通过；未声明独立人工复核"],
+    ["记录修订号", "UNKNOWN / 原始记录未提供"],
+    ["仓库原始文件", release.repository_path || "UNKNOWN / 未记录"],
+  ];
+  const list = document.createElement("dl");
+  list.className = "trace-fields";
+  for (const [label, value] of fields) {
+    const term = document.createElement("dt");
+    const description = document.createElement("dd");
+    term.textContent = label;
+    description.textContent = value;
+    list.append(term, description);
+  }
+  const sourceLink = document.createElement("a");
+  sourceLink.href = release.source.url;
+  sourceLink.target = "_blank";
+  sourceLink.rel = "noopener noreferrer";
+  sourceLink.textContent = "打开官方原始发布 ↗";
+  byId("trace-content").replaceChildren(list, sourceLink);
+}
+
+byId("trace-jump").addEventListener("click", () => {
+  byId("source-trace").open = true;
+});
 
 function drawChart(rows) {
   const wrap = byId("chart-wrap");
@@ -140,7 +187,9 @@ async function loadReleases() {
   const loaded = await Promise.allSettled(catalog.releases.map(async (path) => {
     const result = await fetch(path, { cache: "no-store" });
     if (!result.ok) throw new Error(`${path}: ${result.status}`);
-    return result.json();
+    const release = await result.json();
+    release.repository_path = path.replace(/^\.\.\//, "");
+    return release;
   }));
   state.releases = loaded.filter((item) => item.status === "fulfilled").map((item) => item.value);
   if (state.releases.length) {
