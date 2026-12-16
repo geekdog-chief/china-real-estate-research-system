@@ -75,6 +75,17 @@ class NbsPriceIndexTests(unittest.TestCase):
             observation_from_release("成都", "2026/11", date(2026, 12, 15),
                                      99.6, 95.3, 94.3, NBS_URL)
 
+    def test_rejects_wrong_runtime_types_with_data_errors(self):
+        with self.assertRaisesRegex(ValueError, "city must be a non-empty string"):
+            observation_from_release(5101, "2026-11", date(2026, 12, 15),
+                                     99.6, 95.3, 94.3, NBS_URL)
+        with self.assertRaisesRegex(ValueError, "index values must be numeric"):
+            observation_from_release("成都", "2026-11", date(2026, 12, 15),
+                                     True, 95.3, 94.3, NBS_URL)
+        with self.assertRaisesRegex(ValueError, "source_url must be an official"):
+            observation_from_release("成都", "2026-11", date(2026, 12, 15),
+                                     99.6, 95.3, 94.3, None)
+
     def test_rejects_out_of_range_month(self):
         with self.assertRaises(ValueError):
             observation_from_release("成都", "2026-13", date(2026, 12, 15),

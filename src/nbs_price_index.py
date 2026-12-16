@@ -30,9 +30,10 @@ class NbsResalePriceIndex:
     series_type: str = "auxiliary_official_price_index"
 
     def __post_init__(self):
-        if not self.city.strip():
-            raise ValueError("city must not be empty")
-        if len(self.reference_month) != 7 or self.reference_month[4] != "-":
+        if not isinstance(self.city, str) or not self.city.strip():
+            raise ValueError("city must be a non-empty string")
+        if (not isinstance(self.reference_month, str) or len(self.reference_month) != 7
+                or self.reference_month[4] != "-"):
             raise ValueError("reference_month must use YYYY-MM")
         try:
             year, month = (int(part) for part in self.reference_month.split("-"))
@@ -40,11 +41,16 @@ class NbsResalePriceIndex:
             raise ValueError("reference_month must use YYYY-MM") from None
         if not 1 <= month <= 12 or year < 1949:
             raise ValueError("reference_month must contain a valid month and year")
-        if not self.source_url.startswith("https://www.stats.gov.cn/"):
+        if not isinstance(self.published_on, date):
+            raise ValueError("published_on must be a date")
+        if (not isinstance(self.source_url, str)
+                or not self.source_url.startswith("https://www.stats.gov.cn/")):
             raise ValueError("source_url must be an official NBS HTTPS page")
         values = (self.month_on_month_index, self.year_on_year_index)
         if self.year_to_date_index is not None:
             values += (self.year_to_date_index,)
+        if any(isinstance(value, bool) or not isinstance(value, (int, float)) for value in values):
+            raise ValueError("index values must be numeric")
         if not all(0 < value < 200 for value in values):
             raise ValueError("index values must be positive and within a plausible range")
 
@@ -53,6 +59,11 @@ def observation_from_release(city: str, reference_month: str, published_on: date
                              month_on_month_index: float, year_on_year_index: float,
                              year_to_date_index: float | None, source_url: str) -> NbsResalePriceIndex:
     """Create a typed observation from the NBS release's second table."""
+    raw_values = (month_on_month_index, year_on_year_index)
+    if year_to_date_index is not None:
+        raw_values += (year_to_date_index,)
+    if any(isinstance(value, bool) or not isinstance(value, (int, float)) for value in raw_values):
+        raise ValueError("index values must be numeric")
     return NbsResalePriceIndex(
         city=city,
         reference_month=reference_month,
