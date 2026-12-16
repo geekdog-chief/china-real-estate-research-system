@@ -35,6 +35,8 @@ class StaticResearchSiteTests(unittest.TestCase):
         self.assertIn("国家统计局 70 城调查", html)
         self.assertIn("不是成交单价、逐笔成交记录或行政区价格", html)
         self.assertIn("月度变化按环比指数减 100 计算", app)
+        self.assertIn("latest.release.published_on", app)
+        self.assertIn("rows[0].release.reference_month", app)
 
     def test_dashboard_covers_exact_eleven_research_cities_and_explains_mianyang(self):
         app = (SITE / "app.js").read_text(encoding="utf-8")

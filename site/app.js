@@ -82,7 +82,8 @@ function renderSelectedCity() {
   byId("latest-mom").textContent = `${change > 0 ? "+" : ""}${change.toFixed(1)}%`;
   byId("latest-mom").classList.remove("muted-value");
   byId("latest-mom").classList.toggle("negative-value", change < 0);
-  byId("latest-period").textContent = `${latest.release.reference_month} · 官方二手住宅价格指数环比`;
+  const publishedLabel = latest.release.published_on ? ` · ${latest.release.published_on} 发布` : "";
+  byId("latest-period").textContent = `${latest.release.reference_month} 统计期${publishedLabel} · 官方二手住宅价格指数环比`;
   byId("nbs-source").href = latest.release.source.url;
   byId("nbs-source").setAttribute("aria-label", `查看${latest.release.reference_month}国家统计局原始发布`);
   byId("series-range").textContent = `${observations[0].release.reference_month} — ${latest.release.reference_month} · ${observations.length} 期`;
@@ -117,7 +118,7 @@ function drawChart(rows) {
   svg.setAttribute("class", "chart-svg");
   svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
   svg.setAttribute("role", "img");
-  svg.setAttribute("aria-label", `${state.selectedCity} 2025 年 12 月至 ${rows.at(-1).release.reference_month} 官方二手住宅价格指数环比变化折线图`);
+  svg.setAttribute("aria-label", `${state.selectedCity} ${rows[0].release.reference_month} 至 ${rows[rows.length - 1].release.reference_month} 官方二手住宅价格指数环比变化折线图`);
   svg.innerHTML = `<defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#62d6b4" stop-opacity=".17"></stop><stop offset="100%" stop-color="#62d6b4" stop-opacity="0"></stop></linearGradient></defs>${grid}<path class="chart-area" d="${area}"></path><path class="chart-line" d="${line}"></path>${circles}${labels}`;
   wrap.replaceChildren(svg);
 }
