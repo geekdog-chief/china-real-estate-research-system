@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://geekdog-chief.github.io/china-real-estate-research-system/nbs-resale-price-index-legacy.schema.json",
+  "title": "NBS 70-city resale price index transcription record (legacy v1 format)",
+  "description": "历史转录格式契约（2025-12 至 2026-10）：数据集级 reference_month/published_on，unit 为对象，source 仅含 url/table/transcription。真实性要求不降级：官方 URL、表2、manual 转录、基期说明、10 城观测缺一不可。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["metric", "series_type", "unit", "reference_month", "published_on", "base_period_note", "observations", "source", "coverage_note"],
+  "properties": {
+    "metric": {"const": "existing_residential_sale_price_index"},
+    "series_type": {"const": "auxiliary_official_price_index"},
+    "unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["month_on_month", "year_on_year"],
+      "properties": {
+        "month_on_month": {"const": "previous_period=100"},
+        "year_on_year": {"const": "previous_year_same_month=100"},
+        "year_to_date": {"const": "previous_year_same_period=100"}
+      }
+    },
+    "reference_month": {"type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"},
+    "published_on": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "base_period_note": {"type": "string", "minLength": 1},
+    "observations": {
+      "type": "array", "minItems": 10, "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["city", "month_on_month_index", "year_on_year_index"],
+        "properties": {
+          "city": {"type": "string"},
+          "month_on_month_index": {"type": "number", "exclusiveMinimum": 0, "maximum": 200},
+          "year_on_year_index": {"type": "number", "exclusiveMinimum": 0, "maximum": 200},
+          "year_to_date_index": {"type": ["number", "null"], "exclusiveMinimum": 0, "maximum": 200}
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "table", "transcription"],
+      "properties": {
+        "url": {"type": "string", "pattern": "^https://www\\.stats\\.gov\\.cn/"},
+        "table": {"type": "string", "pattern": "表2"},
+        "transcription": {"const": "manual"}
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {"enum": ["not_independently_reviewed", "independently_reviewed"]},
+        "reviewer": {"type": "string"},
+        "reviewed_on": {"type": "string"}
+      }
+    },
+    "coverage_note": {"type": "string", "minLength": 1}
+  }
+}

@@ -64,22 +64,24 @@ def conservative_unit_price(monthly_rent_unit_price, target_gross_yield, status,
     （成交价不是租金，二者混用是 A2 明确禁止的口径错误）。
     """
     _rate(target_gross_yield, "target_gross_yield")
+    annual = annual_rent_unit_price(monthly_rent_unit_price)  # 输入校验先行
     caliber = caliber_note or "保守估值单价=月租金单价×12/目标毛租金回报率"
     if status == "PENDING":
         return _estimate(None, status, caliber)
-    annual = annual_rent_unit_price(monthly_rent_unit_price)
     return _estimate(annual / target_gross_yield, status, caliber)
 
 
 def standard_total_value(conservative_unit_price_value, standard_area_sqm, status,
                          caliber_note=""):
     """标准住宅总估值 = 保守估值单价 × 标准住宅面积（A2）。"""
-    caliber = caliber_note or "标准住宅总估值=保守估值单价×标准住宅面积"
     unit_price = _finite_number(conservative_unit_price_value,
                                 "conservative_unit_price_value")
     area = _finite_number(standard_area_sqm, "standard_area_sqm")
     if unit_price <= 0 or area <= 0:
         raise ValueError("conservative_unit_price_value and standard_area_sqm must be positive")
+    caliber = caliber_note or "标准住宅总估值=保守估值单价×标准住宅面积"
+    if status == "PENDING":
+        return _estimate(None, status, caliber)
     return _estimate(unit_price * area, status, caliber)
 
 
@@ -87,12 +89,12 @@ def gross_capitalization_value(annual_achievable_rent, target_gross_yield, statu
                                caliber_note=""):
     """租金资本化总估值 = 年度可实现市场租金 / 目标毛租金收益率。"""
     _rate(target_gross_yield, "target_gross_yield")
-    caliber = caliber_note or "租金资本化总估值=年度可实现市场租金/目标毛租金收益率"
-    if status == "PENDING":
-        return _estimate(None, status, caliber)
     rent = _finite_number(annual_achievable_rent, "annual_achievable_rent")
     if rent <= 0:
         raise ValueError("annual_achievable_rent must be positive")
+    caliber = caliber_note or "租金资本化总估值=年度可实现市场租金/目标毛租金收益率"
+    if status == "PENDING":
+        return _estimate(None, status, caliber)
     return _estimate(rent / target_gross_yield, status, caliber)
 
 
@@ -113,7 +115,8 @@ def net_rental_yield(gross_yield, vacancy_rate, property_fee_ratio,
         if number < 0 or number >= 1:
             raise ValueError(f"{label} must be a rate between 0 and 1 (zero allowed)")
         costs.append(number)
+    value = gross - sum(costs)  # 输入校验先行，净收益率可为负
     caliber = caliber_note or "净租金收益率=毛收益率-空置-物业费-维修-长期资本开支"
     if status == "PENDING":
         return _estimate(None, status, caliber)
-    return _estimate(gross - sum(costs), status, caliber)
+    return _estimate(value, status, caliber)

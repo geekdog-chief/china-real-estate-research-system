@@ -1,8 +1,7 @@
 """房价收入比测试（宪法 V1.0.1 C 章验收口径，手工可复算）。
 
 基准案例：单价 15000 元/㎡ × 90 ㎡ = 总价 135 万；
-人均收入 6 万，家庭规模 2.5 → 家庭收入 15 万 → 家庭房价收入比 9.0。
-per_capita 模式不生成家庭房价收入比，ratio 恒为 None。
+人均收入 6 万，家庭规模 2.5 人/户 → 家庭收入 15 万 → 家庭房价收入比 9.0。
 """
 import sys
 import unittest
@@ -13,7 +12,12 @@ from housing_affordability import (housing_price_income_ratio,
                                    HouseholdEvidence, CALIBER_AREAS)
 
 
-EVIDENCE = HouseholdEvidence(source="成都2024统计年鉴", region="成都", year=2024)
+EVIDENCE = HouseholdEvidence(
+    source="成都2024统计年鉴",
+    source_url="https://example.org/chengdu-yearbook-2024",
+    locator="表3-2 家庭户规模",
+    region="成都", year=2024,
+    size_value=2.5, size_unit="人/户")
 
 
 class AffordabilityTests(unittest.TestCase):
@@ -35,22 +39,48 @@ class AffordabilityTests(unittest.TestCase):
                                        household_size=2.5,
                                        household_evidence="成都2024统计年鉴")
 
-    def test_evidence_requires_source_region_year(self):
-        for bad in (HouseholdEvidence(source="", region="成都", year=2024),
-                    HouseholdEvidence(source="年鉴", region="", year=2024),
-                    HouseholdEvidence(source="年鉴", region="成都", year=0),
-                    HouseholdEvidence(source="年鉴", region="成都", year="2024")):
+    def test_evidence_requires_all_seven_fields(self):
+        cases = [
+            HouseholdEvidence(source="", source_url="u", locator="l",
+                              region="成都", year=2024, size_value=2.5, size_unit="人/户"),
+            HouseholdEvidence(source="s", source_url="", locator="l",
+                              region="成都", year=2024, size_value=2.5, size_unit="人/户"),
+            HouseholdEvidence(source="s", source_url="u", locator="",
+                              region="成都", year=2024, size_value=2.5, size_unit="人/户"),
+            HouseholdEvidence(source="s", source_url="u", locator="l",
+                              region="", year=2024, size_value=2.5, size_unit="人/户"),
+            HouseholdEvidence(source="s", source_url="u", locator="l",
+                              region="成都", year=0, size_value=2.5, size_unit="人/户"),
+            HouseholdEvidence(source="s", source_url="u", locator="l",
+                              region="成都", year=2024, size_value=0, size_unit="人/户"),
+            HouseholdEvidence(source="s", source_url="u", locator="l",
+                              region="成都", year=2024, size_value=2.5, size_unit=""),
+        ]
+        for bad in cases:
             with self.subTest(bad=bad):
                 with self.assertRaisesRegex(ValueError, "C4"):
                     housing_price_income_ratio(15000, 90, 60000, income_basis="household",
                                                household_size=2.5, household_evidence=bad)
 
-    def test_household_income_uses_evidence_caliber(self):
+    def test_region_mismatch_rejected(self):
+        with self.assertRaisesRegex(ValueError, "区域不匹配"):
+            housing_price_income_ratio(15000, 90, 60000, income_basis="household",
+                                       household_size=2.5, household_evidence=EVIDENCE,
+                                       region="重庆")
+
+    def test_year_mismatch_rejected(self):
+        with self.assertRaisesRegex(ValueError, "年份不匹配"):
+            housing_price_income_ratio(15000, 90, 60000, income_basis="household",
+                                       household_size=2.5, household_evidence=EVIDENCE,
+                                       region="成都", stat_year=2025)
+
+    def test_matching_region_and_year_accepted(self):
         r = housing_price_income_ratio(15000, 90, 60000, income_basis="household",
-                                       household_size=2.5, household_evidence=EVIDENCE)
-        self.assertIn("成都", r.caliber)
-        self.assertIn("2024", r.caliber)
-        self.assertEqual(EVIDENCE, r.household_evidence)
+                                       household_size=2.5, household_evidence=EVIDENCE,
+                                       region="成都", stat_year=2024)
+        self.assertAlmostEqual(9.0, r.ratio)
+        self.assertIn("2.5人/户", r.caliber)
+        self.assertIn("表3-2", r.caliber)
 
     def test_caliber_areas_preserved(self):
         self.assertEqual((70, 90, 120), CALIBER_AREAS)

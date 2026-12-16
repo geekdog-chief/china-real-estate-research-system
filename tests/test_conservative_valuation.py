@@ -84,6 +84,21 @@ class ConservativeValuationTests(unittest.TestCase):
         result = net_rental_yield(0.02, 0.05, 0, 0, 0, "APPROVED")
         self.assertAlmostEqual(-0.03, result.value)
 
+    def test_pending_still_rejects_illegal_inputs(self):
+        # PENDING 只豁免估值生成，不豁免输入校验
+        for bad_rent in (0, -50, float("nan"), float("inf")):
+            with self.subTest(bad_rent=bad_rent):
+                with self.assertRaises(ValueError):
+                    conservative_unit_price(bad_rent, 0.04, "PENDING")
+        for bad_yield in (0, -0.04, float("nan"), float("inf")):
+            with self.subTest(bad_yield=bad_yield):
+                with self.assertRaises(ValueError):
+                    conservative_unit_price(50, bad_yield, "PENDING")
+        with self.assertRaises(ValueError):
+            standard_total_value(15000, 0, "PENDING")
+        with self.assertRaises(ValueError):
+            standard_total_value(float("nan"), 90, "PENDING")
+
     def test_net_yield_hand_computable(self):
         # 0.08 - 0.05 - 0.01 - 0.01 - 0.005 = 0.005
         result = net_rental_yield(0.08, 0.05, 0.01, 0.01, 0.005, "APPROVED")

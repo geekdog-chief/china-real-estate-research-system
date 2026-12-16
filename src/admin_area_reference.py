@@ -86,6 +86,15 @@ def _periods_overlap(first, second):
     return first_start <= second_end and second_start <= first_end
 
 
+def _period_contains(outer, inner):
+    """inner 有效期是否完全落在 outer 内；None 为开放端点。"""
+    outer_start = outer.get("valid_from") or ""
+    outer_end = outer.get("valid_to") or "9999-12-31"
+    inner_start = inner.get("valid_from") or ""
+    inner_end = inner.get("valid_to") or "9999-12-31"
+    return outer_start <= inner_start and inner_end <= outer_end
+
+
 def _source_refs(source_ids, label, source_by_id):
     if not isinstance(source_ids, list) or not source_ids:
         raise ValueError(f"{label} is required")
@@ -139,10 +148,17 @@ def validate_dataset(dataset):
             raise ValueError(f"{label}.notes must be a string")
         source_by_id[source_id] = source
 
-    area_by_id = {}
     areas = dataset.get("areas")
     if not isinstance(areas, list) or not areas:
         raise ValueError("areas is required")
+    # 第一遍：登记全部 area_id 与自身有效期，供父级包含检查使用
+    area_validity = {}
+    for index, area in enumerate(areas):
+        if isinstance(area, dict) and isinstance(area.get("area_id"), str):
+            if area["area_id"] in area_validity:
+                raise ValueError(f"duplicate area_id: {area['area_id']}")
+            area_validity[area["area_id"]] = area
+    area_by_id = {}
     statutory_code_owner = {}
     for index, area in enumerate(areas):
         label = f"areas[{index}]"
@@ -173,6 +189,8 @@ def validate_dataset(dataset):
             if not isinstance(name_version.get("name"), str) or not name_version["name"].strip():
                 raise ValueError(f"{label}.names contains an invalid name")
             _valid_period(name_version, f"{label}.names")
+            if not _period_contains(area, name_version):
+                raise ValueError(f"{label}.names period is outside the area's own validity")
             _source_refs(name_version.get("source_ids"), f"{label}.names.source_ids", source_by_id)
         for left_index in range(len(area["names"])):
             for right_index in range(left_index + 1, len(area["names"])):
@@ -188,6 +206,16 @@ def validate_dataset(dataset):
             parent_id = parent_version.get("parent_area_id")
             if parent_id is not None and (not isinstance(parent_id, str) or not parent_id):
                 raise ValueError(f"{label}.parents contains an invalid parent reference")
+            if parent_id is not None:
+                parent_area = area_validity.get(parent_id)
+                if parent_area is None:
+                    raise ValueError(f"{label}.parents references unknown parent area: {parent_id}")
+                if not _period_contains(parent_area, parent_version):
+                    raise ValueError(
+                        f"{label}.parents period is outside the parent area's own validity")
+            if not _period_contains(area, parent_version):
+                raise ValueError(
+                    f"{label}.parents period is outside the area's own validity")
             _source_refs(parent_version.get("source_ids"), f"{label}.parents.source_ids", source_by_id)
         for left_index in range(len(area["parents"])):
             for right_index in range(left_index + 1, len(area["parents"])):
@@ -205,6 +233,8 @@ def validate_dataset(dataset):
             if not isinstance(code, str) or not re.fullmatch(r"[0-9]+", code):
                 raise ValueError(f"{label}.administrative_codes code must be a digit string")
             _valid_period(code_version, f"{label}.administrative_codes")
+            if not _period_contains(area, code_version):
+                raise ValueError(f"{label}.administrative_codes period is outside the area's own validity")
             if code_version.get("source_id") not in source_by_id:
                 raise ValueError(f"{label}.administrative_codes references an unknown source")
             if kind == "statutory_area" and code in statutory_code_owner:
