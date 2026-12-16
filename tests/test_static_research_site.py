@@ -55,7 +55,8 @@ class StaticResearchSiteTests(unittest.TestCase):
         self.assertEqual(expected, city_names)
         self.assertIn("不以其他城市或新建商品房数据替代", app)
         self.assertIn("不在 70 城调查", app)
-        self.assertIn("70 城指数", app)
+        self.assertIn("期指数", app)
+        self.assertIn("catalog.releases.length", app)
         self.assertIn("11 个研究城市", html)
 
     def test_site_has_no_external_script_or_secret_reference(self):

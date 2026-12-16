@@ -49,12 +49,12 @@ function observationFor(release, city) {
   return release.observations.find((item) => item.city === city);
 }
 
-function updateCityCoverage(cities, unknown = false) {
+function updateCityCoverage(counts, expectedReleaseCount, unknown = false) {
   document.querySelectorAll(".city-tile").forEach((tile) => {
     const coverage = tile.querySelector(".city-coverage");
-    const hasIndex = cities.has(tile.dataset.city);
-    coverage.textContent = unknown ? "状态未知" : (hasIndex ? "70 城指数" : "不在 70 城调查");
-    coverage.classList.toggle("coverage-unavailable", !unknown && !hasIndex);
+    const count = counts.get(tile.dataset.city) || 0;
+    coverage.textContent = unknown ? "状态未知" : (count ? `${count}/${expectedReleaseCount} 期指数` : "不在 70 城调查");
+    coverage.classList.toggle("coverage-unavailable", !unknown && !count);
   });
 }
 
@@ -214,6 +214,7 @@ async function loadReleases() {
   const response = await fetch("releases.json", { cache: "no-store" });
   if (!response.ok) throw new Error(`数据目录读取失败：${response.status}`);
   const catalog = await response.json();
+  const expectedReleaseCount = catalog.releases.length;
   const loaded = await Promise.allSettled(catalog.releases.map(async (path) => {
     const result = await fetch(path, { cache: "no-store" });
     if (!result.ok) throw new Error(`${path}: ${result.status}`);
@@ -223,13 +224,19 @@ async function loadReleases() {
   }));
   state.releases = loaded.filter((item) => item.status === "fulfilled").map((item) => item.value);
   if (state.releases.length) {
-    const observedCities = new Set(state.releases.flatMap((release) => release.observations.map((item) => item.city)));
+    const observationCounts = new Map();
+    for (const release of state.releases) {
+      for (const observation of release.observations) {
+        observationCounts.set(observation.city, (observationCounts.get(observation.city) || 0) + 1);
+      }
+    }
+    const observedCities = new Set(observationCounts.keys());
     byId("index-coverage").textContent = `${observedCities.size} / ${CITIES.length}`;
     byId("city-hint").textContent = `${state.releases.length} 期官方辅助指数 · 选择城市查看`;
-    updateCityCoverage(observedCities);
+    updateCityCoverage(observationCounts, expectedReleaseCount);
     renderSelectedCity();
   } else {
-    updateCityCoverage(new Set(), true);
+    updateCityCoverage(new Map(), expectedReleaseCount, true);
     byId("index-coverage").textContent = "— / 11";
     byId("latest-mom").textContent = "暂不可用";
     byId("latest-mom").classList.add("muted-value");
@@ -244,7 +251,7 @@ async function loadReleases() {
 
 renderCityControls();
 loadReleases().catch((error) => {
-  updateCityCoverage(new Set(), true);
+  updateCityCoverage(new Map(), 0, true);
   byId("index-coverage").textContent = "— / 11";
   byId("latest-mom").textContent = "暂不可用";
   byId("latest-mom").classList.add("muted-value");
