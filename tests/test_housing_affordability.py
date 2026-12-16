@@ -148,6 +148,24 @@ class AffordabilityTests(unittest.TestCase):
             housing_price_income_ratio(15000, 90, 60000, income_basis="household",
                                        household_size=2.5, household_evidence=EVIDENCE)
 
+    def test_code_matches_but_names_contradict_rejected(self):
+        e = HouseholdEvidence(source="s", source_url="u", locator="l",
+                              region="重庆", year=2024, size_value=2.5,
+                              size_unit="人/户", area_code="510104")
+        with self.assertRaisesRegex(ValueError, "名称矛盾"):
+            housing_price_income_ratio(15000, 90, 60000, income_basis="household",
+                                       household_evidence=e,
+                                       region="成都", area_code="510104")
+
+    def test_code_and_alias_name_accepted(self):
+        e = HouseholdEvidence(source="s", source_url="u", locator="l",
+                              region="成都市", year=2024, size_value=2.5,
+                              size_unit="人/户", area_code="510100")
+        r = housing_price_income_ratio(15000, 90, 60000, income_basis="household",
+                                       household_evidence=e,
+                                       region="成都", area_code="510100")
+        self.assertAlmostEqual(9.0, r.ratio)
+
     def test_caliber_areas_preserved(self):
         self.assertEqual((70, 90, 120), CALIBER_AREAS)
 

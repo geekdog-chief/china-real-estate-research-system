@@ -253,6 +253,111 @@ class EventChainTests(unittest.TestCase):
             self.assertTrue(any("序号不连续" in e or "前序哈希失配" in e for e in errors))
 
 
+class StrictStateMachineTests(unittest.TestCase):
+    """P1-02：严格状态机约束的正向与负向测试。"""
+
+    def _registered(self, tmp):
+        release = make_release(tmp)
+        ledger = tmp / "ledger.jsonl"
+        evidence.append_events(ledger, evidence.build_events([release], [], NOW))
+        return release, ledger
+
+    def _change_file(self, release):
+        data = json.loads(release.read_text(encoding="utf-8"))
+        data["published_on"] = "2026-12-16"
+        release.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+    def test_forged_second_registration_rejected(self):
+        """伪造第二条 registration 试图替换已确认正式哈希，必须失败。"""
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            release, ledger = self._registered(tmp)
+            self._change_file(release)
+            forged = evidence.build_registration(release, None, NOW)
+            evidence.append_events(ledger, [forged])
+            errors = checker.verify_ledger(ledger, tmp)
+            self.assertTrue(any("重复 registration" in e for e in errors))
+
+    def test_revision_old_sha_must_equal_confirmed(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            release, ledger = self._registered(tmp)
+            self._change_file(release)
+            events = evidence.load_events(ledger)
+            evidence.append_events(ledger, evidence.build_events([release], events, NOW))
+            good = evidence.load_events(ledger)
+            rev = [e for e in good if e["type"] == "revision"][0]
+            self.assertEqual(good[0]["transcription_sha256"], rev["old_sha256"])
+            # 篡改 old_sha256（链字段同步重算）→ 状态机必须失败
+            bad_rev = evidence.build_revision(
+                rev["release_file"], "0" * 64, rev["new_sha256"], NOW)
+            # 删除原 revision 事件，替换为篡改版，保持链连续
+            lines = ledger.read_text(encoding="utf-8").splitlines()
+            lines[1] = json.dumps(bad_rev, ensure_ascii=False)
+            ledger.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            # 手工修复链字段（模拟攻击者具备重算能力）
+            events = evidence.load_events(ledger)
+            ledger.unlink()
+            for i, event in enumerate(events, 1):
+                event["event_sequence"] = i
+                event["previous_event_hash"] = events[i - 2]["event_chain_hash"] if i > 1 else "GENESIS"
+                body = {k: v for k, v in event.items() if k != "event_chain_hash"}
+                body["event_id"] = evidence.canonical_id(event)
+                event["event_id"] = body["event_id"]
+                event["event_chain_hash"] = hashlib.sha256(
+                    json.dumps(body, sort_keys=True, ensure_ascii=False).encode("utf-8")
+                ).hexdigest()
+            ledger.write_text("\n".join(json.dumps(e, ensure_ascii=False) for e in events) + "\n",
+                              encoding="utf-8")
+            errors = checker.verify_ledger(ledger, tmp)
+            self.assertTrue(any("old_sha256 与已确认正式哈希不符" in e for e in errors))
+
+    def test_duplicate_confirmation_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            release, ledger = self._registered(tmp)
+            self._change_file(release)
+            evidence.append_events(ledger,
+                                   evidence.build_events([release], evidence.load_events(ledger), NOW))
+            rev = [e for e in evidence.load_events(ledger) if e["type"] == "revision"][0]
+            evidence.confirm_revision(ledger, rev["release_file"], rev["event_id"],
+                                    confirmer="user", confirmed_at="T1", basis="核对")
+            evidence.confirm_revision(ledger, rev["release_file"], rev["event_id"],
+                                      confirmer="user", confirmed_at="T2", basis="重复确认")
+            errors = checker.verify_ledger(ledger, tmp)
+            self.assertTrue(any("不允许重复确认" in e or "非 pending" in e for e in errors))
+
+    def test_cross_file_confirmation_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            release, ledger = self._registered(tmp)
+            release2 = make_release(tmp, "nbs-test-2.json")
+            evidence.append_events(ledger,
+                                   evidence.build_events([release2], evidence.load_events(ledger), NOW))
+            self._change_file(release2)
+            evidence.append_events(ledger,
+                                   evidence.build_events([release2], evidence.load_events(ledger), NOW))
+            rev2 = [e for e in evidence.load_events(ledger)
+                    if e["type"] == "revision" and "nbs-test-2" in e["release_file"]][0]
+            evidence.confirm_revision(ledger, "data/auxiliary/nbs-test.json",
+                                      rev2["event_id"], confirmer="user",
+                                      confirmed_at="T1", basis="跨文件")
+            errors = checker.verify_ledger(ledger, tmp)
+            self.assertTrue(any("跨文件引用" in e for e in errors))
+
+    def test_revision_while_pending_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            release, ledger = self._registered(tmp)
+            self._change_file(release)
+            evidence.append_events(ledger,
+                                   evidence.build_events([release], evidence.load_events(ledger), NOW))
+            self._change_file(release)
+            # 待确认期间再次变更：build_events 不应生成新修订
+            self.assertEqual([], evidence.build_events(
+                [release], evidence.load_events(ledger), NOW))
+
+
 class LedgerIntegrityCheckTests(unittest.TestCase):
     def _setup(self, tmp):
         release = make_release(tmp)

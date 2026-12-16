@@ -213,7 +213,11 @@ def reject_revision(path, release_file, revision_event_id, rejector, reason):
 
 
 def build_events(files, events, now):
-    """对比磁盘文件与既有事件，生成待追加的 registration/revision 事件。"""
+    """对比磁盘文件与既有事件，生成待追加的 registration/revision 事件。
+
+    规则：revision.old_sha256 必须等于当前已确认正式哈希；存在待确认
+    修订期间文件再次变更时，不自动生成新修订，提示先人工处理。
+    """
     state = latest_state(events)
     out = []
     for path in sorted(files):
@@ -222,10 +226,14 @@ def build_events(files, events, now):
         known = state.get(key)
         if known is None or known["sha256"] is None:
             out.append(build_registration(path, (known or {}).get("review"), now))
-        else:
-            baseline = known["pending"] or known["sha256"]
-            if sha != baseline:
-                out.append(build_revision(key, baseline, sha, now))
+            continue
+        if sha == known["sha256"] or sha == known.get("pending"):
+            continue
+        if known.get("pending"):
+            print(f"警告：{path.name} 在待确认修订期间再次变更，"
+                  f"请先人工确认或拒绝既有修订", file=sys.stderr)
+            continue
+        out.append(build_revision(key, known["sha256"], sha, now))
     return out
 
 

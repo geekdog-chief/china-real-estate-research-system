@@ -15,6 +15,12 @@ import math
 
 CALIBER_AREAS = (70, 90, 120)  # C3：90 为主口径，70/120 为参考
 
+# 区域名称标准映射：仅在代码一致的前提下，用于消除全称/简称差异。
+# 条目必须来自官方区划来源；新增条目须注明出处。
+STANDARD_REGION_ALIASES = {
+    "成都市": "成都",
+}
+
 
 @dataclass(frozen=True)
 class HouseholdEvidence:
@@ -71,8 +77,13 @@ def _check_evidence(evidence):
         raise ValueError("household evidence area_code must be non-empty when provided (C4)")
 
 
+def _resolve_region(name):
+    return STANDARD_REGION_ALIASES.get(name, name)
+
+
 def _check_region_match(evidence, region, study_area_code):
-    """区域匹配：行政区代码优先，严格一致；无代码时名称严格相等。
+    """区域匹配：行政区代码优先，严格一致；代码一致时名称也必须一致
+    （或经标准映射确认一致）；无代码时名称严格相等。
 
     禁止字符串包含匹配——"成都市"不得用于"成都市锦江区"的计算。
     """
@@ -82,6 +93,10 @@ def _check_region_match(evidence, region, study_area_code):
             raise ValueError(
                 "证据区域不匹配：行政区代码不一致"
                 f"（证据 {evidence.area_code}，研究 {study_area_code}）（C4）")
+        if region is not None and _resolve_region(evidence.region) != _resolve_region(region):
+            raise ValueError(
+                "证据区域不匹配：行政区代码一致但区域名称矛盾"
+                f"（证据 {evidence.region}，研究 {region}）（C4）")
         return
     if region is not None and evidence.region != region:
         raise ValueError(
