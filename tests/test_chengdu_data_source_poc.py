@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,9 +35,17 @@ class ChengduDataSourcePocRegressionTests(unittest.TestCase):
         self.assertIn("参考价并非实际成交记录", self.text)
         self.assertIn("指数不提供目标行政区实际成交均价", self.text)
 
-    def test_no_market_values_are_added_to_the_data_directory(self):
-        data_files = [p for p in (ROOT / "data").rglob("*") if p.is_file() and p.name != "README.md"]
-        self.assertEqual([], data_files)
+    def test_only_provenanced_auxiliary_index_is_in_data_directory(self):
+        data_files = {p.relative_to(ROOT).as_posix() for p in (ROOT / "data").rglob("*")
+                      if p.is_file() and p.name != "README.md"}
+        self.assertEqual({"data/auxiliary/nbs-resale-price-index-2026-11.json"}, data_files)
+        record = json.loads((ROOT / "data/auxiliary/nbs-resale-price-index-2026-11.json")
+                            .read_text(encoding="utf-8-sig"))
+        self.assertEqual("previous_period=100", record["unit"])
+        observation = record["observations"][0]
+        self.assertEqual("成都", observation["city"])
+        self.assertTrue(observation["source_url"].startswith("https://www.stats.gov.cn/"))
+        self.assertIn("非行政区成交均价", observation["coverage_note"])
 
 
 if __name__ == "__main__":

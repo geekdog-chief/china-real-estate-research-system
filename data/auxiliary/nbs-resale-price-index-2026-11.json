@@ -1,0 +1,19 @@
+{
+  "metric": "existing_residential_sale_price_index",
+  "series_type": "auxiliary_official_price_index",
+  "unit": "previous_period=100",
+  "observations": [
+    {
+      "city": "成都",
+      "reference_month": "2026-11",
+      "published_on": "2026-12-15",
+      "month_on_month_index": 99.6,
+      "year_on_year_index": 95.3,
+      "year_to_date_index": 94.3,
+      "source_url": "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966077.html",
+      "source_table": "表2：70个大中城市二手住宅销售价格指数",
+      "transcription": "manual",
+      "coverage_note": "成都市级调查指数；非行政区成交均价，不是逐笔成交记录"
+    }
+  ]
+}
