@@ -35,7 +35,7 @@ def validate_repository(root: Path) -> list[str]:
             if month in seen_months:
                 errors.append(f"{path}: duplicate reference month {month}")
             seen_months.add(month)
-        except (OSError, ValueError, json.JSONDecodeError) as error:
+        except (OSError, UnicodeError, ValueError, json.JSONDecodeError) as error:
             errors.append(f"{path}: {error}")
 
     if seen_months:
@@ -54,7 +54,7 @@ def validate_repository(root: Path) -> list[str]:
         schema = json.loads(schema_path.read_text(encoding="utf-8-sig"))
         if not isinstance(schema, dict) or schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
             errors.append(f"{schema_path}: invalid or unsupported JSON Schema document")
-    except (OSError, json.JSONDecodeError) as error:
+    except (OSError, UnicodeError, json.JSONDecodeError) as error:
         errors.append(f"{schema_path}: {error}")
 
     for path in sorted((root / "data" / "reference").glob("administrative-areas*.json")):
@@ -62,7 +62,7 @@ def validate_repository(root: Path) -> list[str]:
             continue
         try:
             load_dataset(path)
-        except (OSError, ValueError, json.JSONDecodeError) as error:
+        except (OSError, UnicodeError, ValueError, json.JSONDecodeError) as error:
             errors.append(f"{path}: {error}")
     return errors
 

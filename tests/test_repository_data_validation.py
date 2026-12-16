@@ -66,6 +66,23 @@ class RepositoryDataValidationTests(unittest.TestCase):
         self.assertEqual(1, len(errors))
         self.assertIn("unsupported schema_version", errors[0])
 
+    def test_malformed_utf8_release_is_reported_without_crashing(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            auxiliary = root / "data" / "auxiliary"
+            reference = root / "data" / "reference"
+            auxiliary.mkdir(parents=True)
+            reference.mkdir(parents=True)
+            (auxiliary / "nbs-resale-price-index-2026-11.json").write_bytes(b"{\xff}")
+            shutil.copy2(ROOT / "data/reference/administrative-areas.schema.json",
+                         reference / "administrative-areas.schema.json")
+
+            errors = validate_repository(root)
+
+        self.assertEqual(1, len(errors))
+        self.assertIn("nbs-resale-price-index-2026-11.json", errors[0])
+        self.assertIn("utf-8", errors[0])
+
 
 if __name__ == "__main__":
     unittest.main()
