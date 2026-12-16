@@ -116,6 +116,8 @@ def housing_price_income_ratio(unit_price_sqm, area_sqm, annual_income_per_capit
         raise ValueError(f"unknown income_basis: {income_basis}")
 
     _check_evidence(household_evidence)
+    if region is None and area_code is None:
+        raise ValueError("household 模式必须提供 region 或 area_code 之一（C4）")
     evidence = household_evidence
     if household_size is not None:
         stated = _positive_finite(household_size, "household_size")

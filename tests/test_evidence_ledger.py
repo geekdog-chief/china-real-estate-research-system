@@ -100,6 +100,159 @@ class LedgerAppendOnlyTests(unittest.TestCase):
             self.assertEqual("not_independently_reviewed", event["review"]["status"])
 
 
+class RevisionStateMachineTests(unittest.TestCase):
+    def _registered(self, tmp):
+        release = make_release(tmp)
+        ledger = tmp / "ledger.jsonl"
+        evidence.append_events(ledger, evidence.build_events([release], [], NOW))
+        return release, ledger
+
+    def test_pending_revision_never_updates_confirmed_hash(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            release, ledger = self._registered(tmp)
+            registered_sha = hashlib.sha256(release.read_bytes()).hexdigest()
+            data = json.loads(release.read_text(encoding="utf-8"))
+            data["published_on"] = "2026-12-16"
+            release.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            events = evidence.load_events(ledger)
+            evidence.append_events(ledger, evidence.build_events([release], events, NOW))
+            state = evidence.latest_state(evidence.load_events(ledger))
+            key = f"data/auxiliary/{release.name}"
+            self.assertEqual(registered_sha, state[key]["sha256"])   # 正式哈希未变
+            self.assertEqual(hashlib.sha256(release.read_bytes()).hexdigest(),
+                             state[key]["pending"])                  # 挂起槽位记录新版本
+
+    def test_pending_revision_blocks_ci(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            release, ledger = self._registered(tmp)
+            data = json.loads(release.read_text(encoding="utf-8"))
+            data["published_on"] = "2026-12-16"
+            release.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            evidence.append_events(ledger,
+                                   evidence.build_events([release], evidence.load_events(ledger), NOW))
+            errors = checker.verify_ledger(ledger, tmp)
+            self.assertTrue(any("不一致" in e or "未确认" in e for e in errors))
+
+    def test_confirmed_revision_updates_hash_and_passes_ci(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            release, ledger = self._registered(tmp)
+            data = json.loads(release.read_text(encoding="utf-8"))
+            data["observations"][0]["year_on_year_index"] = 99.9
+            release.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            events = evidence.load_events(ledger)
+            evidence.append_events(ledger, evidence.build_events([release], events, NOW))
+            revision = [e for e in evidence.load_events(ledger) if e["type"] == "revision"][0]
+            evidence.confirm_revision(ledger, revision["release_file"],
+                                      revision["event_id"], confirmer="user",
+                                      confirmed_at="2026-12-17T01:00:00+00:00",
+                                      basis="人工核对统计局官网后确认")
+            state = evidence.latest_state(evidence.load_events(ledger))
+            self.assertEqual(hashlib.sha256(release.read_bytes()).hexdigest(),
+                             state[revision["release_file"]]["sha256"])
+            self.assertEqual([], checker.verify_ledger(ledger, tmp))
+
+    def test_confirmed_without_confirmer_fails(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            release, ledger = self._registered(tmp)
+            data = json.loads(release.read_text(encoding="utf-8"))
+            data["published_on"] = "2026-12-16"
+            release.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            evidence.append_events(ledger,
+                                   evidence.build_events([release], evidence.load_events(ledger), NOW))
+            revision = [e for e in evidence.load_events(ledger) if e["type"] == "revision"][0]
+            # 伪造无确认人的 confirmation（未知确认人不得自动填充）
+            bad_confirm = evidence.build_confirmation(
+                revision["release_file"], revision["event_id"],
+                confirmer=None, confirmed_at="2026-12-17T01:00:00+00:00",
+                basis="人工核对")
+            evidence.append_events(ledger, [bad_confirm])
+            errors = checker.verify_ledger(ledger, tmp)
+            self.assertTrue(any("确认凭据缺失" in e for e in errors))
+
+    def test_rejected_revision_excluded_from_formal_data(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            release, ledger = self._registered(tmp)
+            registered_sha = hashlib.sha256(release.read_bytes()).hexdigest()
+            data = json.loads(release.read_text(encoding="utf-8"))
+            data["published_on"] = "2026-12-16"
+            release.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            evidence.append_events(ledger,
+                                   evidence.build_events([release], evidence.load_events(ledger), NOW))
+            revision = [e for e in evidence.load_events(ledger) if e["type"] == "revision"][0]
+            evidence.reject_revision(ledger, revision["release_file"],
+                                     revision["event_id"], rejector="user",
+                                     reason="误操作回滚")
+            state = evidence.latest_state(evidence.load_events(ledger))
+            self.assertEqual(registered_sha,
+                             state[revision["release_file"]]["sha256"])
+            self.assertIsNone(state[revision["release_file"]]["pending"])
+
+
+class EventChainTests(unittest.TestCase):
+    def _healthy(self, tmp):
+        release = make_release(tmp)
+        ledger = tmp / "ledger.jsonl"
+        evidence.append_events(ledger, evidence.build_events([release], [], NOW))
+        return release, ledger
+
+    def test_genesis_first_event(self):
+        with tempfile.TemporaryDirectory() as td:
+            _, ledger = self._healthy(Path(td))
+            first = evidence.load_events(ledger)[0]
+            self.assertEqual("GENESIS", first["previous_event_hash"])
+            self.assertEqual(1, first["event_sequence"])
+
+    def test_delete_middle_event_fails(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            release, ledger = self._healthy(tmp)
+            for name in ("nbs-test-2.json", "nbs-test-3.json"):
+                r = make_release(tmp, name)
+                evidence.append_events(
+                    ledger, evidence.build_events([r], evidence.load_events(ledger), NOW))
+            lines = ledger.read_text(encoding="utf-8").splitlines()
+            ledger.write_text("\n".join([lines[0], lines[2]]) + "\n",
+                                encoding="utf-8")  # 删除中间事件
+            errors = checker.verify_ledger(ledger, tmp)
+            self.assertTrue(any("序号不连续" in e or "前序哈希" in e for e in errors))
+
+    def test_reorder_events_fails(self):
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            _, ledger = self._healthy(tmp)
+            release2 = make_release(tmp, "nbs-test-2.json")
+            evidence.append_events(ledger, evidence.build_events([release2], evidence.load_events(ledger), NOW))
+            lines = ledger.read_text(encoding="utf-8").splitlines()
+            ledger.write_text("\n".join(reversed(lines)) + "\n", encoding="utf-8")
+            errors = checker.verify_ledger(ledger, tmp)
+            self.assertTrue(any("前序哈希失配" in e for e in errors))
+
+    def test_naive_insert_event_fails(self):
+        """插入未重算链字段的事件必须失败。
+
+        安全边界：哈希链可检测未重算链的插入/删除/调换/篡改；
+        对整条链完整重算的伪造历史，仅靠链无法区分，须依赖 Git
+        提交历史作为外部证据（本测试不声称防御该攻击）。
+        """
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            _, ledger = self._healthy(tmp)
+            release2 = make_release(tmp, "nbs-test-2.json")
+            evidence.append_events(
+                ledger, evidence.build_events([release2], evidence.load_events(ledger), NOW))
+            lines = ledger.read_text(encoding="utf-8").splitlines()
+            naive_copy = json.dumps(json.loads(lines[0]), ensure_ascii=False)  # 原样复制
+            lines.insert(1, naive_copy)  # 未重算序号与前序哈希
+            ledger.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            errors = checker.verify_ledger(ledger, tmp)
+            self.assertTrue(any("序号不连续" in e or "前序哈希失配" in e for e in errors))
+
+
 class LedgerIntegrityCheckTests(unittest.TestCase):
     def _setup(self, tmp):
         release = make_release(tmp)
@@ -127,7 +280,7 @@ class LedgerIntegrityCheckTests(unittest.TestCase):
             data["published_on"] = "2026-12-16"
             release.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
             errors = checker.verify_ledger(ledger, Path(td))
-            self.assertTrue(any("哈希不一致" in e for e in errors))
+            self.assertTrue(any("不一致" in e for e in errors))
 
     def test_tampered_history_event_fails(self):
         with tempfile.TemporaryDirectory() as td:

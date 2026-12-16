@@ -23,7 +23,8 @@ EVIDENCE = HouseholdEvidence(
 class AffordabilityTests(unittest.TestCase):
     def test_household_ratio_hand_computable(self):
         r = housing_price_income_ratio(15000, 90, 60000, income_basis="household",
-                                       household_size=2.5, household_evidence=EVIDENCE)
+                                       household_size=2.5, household_evidence=EVIDENCE,
+                                       region="成都")
         self.assertAlmostEqual(9.0, r.ratio)  # 1350000 / 150000
 
     def test_per_capita_mode_produces_no_family_ratio(self):
@@ -60,7 +61,8 @@ class AffordabilityTests(unittest.TestCase):
             with self.subTest(bad=bad):
                 with self.assertRaisesRegex(ValueError, "C4"):
                     housing_price_income_ratio(15000, 90, 60000, income_basis="household",
-                                               household_size=2.5, household_evidence=bad)
+                                               household_size=2.5, household_evidence=bad,
+                                               region="成都")
 
     def test_region_mismatch_rejected(self):
         with self.assertRaisesRegex(ValueError, "区域不匹配"):
@@ -87,18 +89,20 @@ class AffordabilityTests(unittest.TestCase):
                                   region="成都", year=2024, size_value=3.1,
                                   size_unit="人/户")
         ok = housing_price_income_ratio(15000, 90, 60000, income_basis="household",
-                                        household_size=3.1, household_evidence=e31)
+                                        household_size=3.1, household_evidence=e31,
+                                        region="成都")
         self.assertAlmostEqual(ok.ratio, 1350000 / (60000 * 3.1))
         with self.assertRaisesRegex(ValueError, "不一致"):
             housing_price_income_ratio(15000, 90, 60000, income_basis="household",
-                                       household_size=2.5, household_evidence=e31)
+                                       household_size=2.5, household_evidence=e31,
+                                       region="成都")
 
     def test_size_defaults_to_evidence_value(self):
         e31 = HouseholdEvidence(source="s", source_url="u", locator="l",
                                 region="成都", year=2024, size_value=3.1,
                                 size_unit="人/户")
         r = housing_price_income_ratio(15000, 90, 60000, income_basis="household",
-                                       household_evidence=e31)
+                                       household_evidence=e31, region="成都")
         self.assertAlmostEqual(3.1, r.household_size)
         self.assertIn("3.1人/户", r.caliber)
 
@@ -138,6 +142,11 @@ class AffordabilityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "不匹配"):
             housing_price_income_ratio(15000, 90, 60000, income_basis="household",
                                        household_evidence=e, region="成都市锦江区")
+
+    def test_region_and_area_code_both_missing_rejected(self):
+        with self.assertRaisesRegex(ValueError, "必须提供 region 或 area_code"):
+            housing_price_income_ratio(15000, 90, 60000, income_basis="household",
+                                       household_size=2.5, household_evidence=EVIDENCE)
 
     def test_caliber_areas_preserved(self):
         self.assertEqual((70, 90, 120), CALIBER_AREAS)
