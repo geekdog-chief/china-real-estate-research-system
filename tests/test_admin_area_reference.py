@@ -100,6 +100,39 @@ class AdministrativeAreaReferenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "digit string"):
             validate_dataset(bad)
 
+    def test_rejects_non_ascii_digits_in_administrative_codes(self):
+        bad = copy.deepcopy(self.dataset)
+        bad["areas"][1]["administrative_codes"][0]["code"] = "５１０００１"
+        with self.assertRaisesRegex(ValueError, "digit string"):
+            validate_dataset(bad)
+
+    def test_rejects_fields_outside_the_declared_schema(self):
+        mutations = (
+            (lambda data: data.update({"extra": "value"}), "dataset contains unknown field"),
+            (lambda data: data["sources"][0].update({"extra": "value"}), "sources\\[0\\] contains unknown field"),
+            (lambda data: data["areas"][1]["names"][0].update({"extra": "value"}), "areas\\[1\\]\\.names contains unknown field"),
+            (lambda data: data["source_mappings"][0].update({"extra": "value"}), "source_mappings\\[0\\] contains unknown field"),
+        )
+        for mutate, message in mutations:
+            with self.subTest(message=message):
+                bad = copy.deepcopy(self.dataset)
+                mutate(bad)
+                with self.assertRaisesRegex(ValueError, message):
+                    validate_dataset(bad)
+
+    def test_rejects_non_string_notes_and_malformed_https_urls(self):
+        bad_notes = copy.deepcopy(self.dataset)
+        bad_notes["areas"][0]["notes"] = 42
+        with self.assertRaisesRegex(ValueError, "notes must be a string"):
+            validate_dataset(bad_notes)
+
+        for url in ("https://", "https://@example.invalid/path", "https://example.invalid/a b"):
+            with self.subTest(url=url):
+                bad_url = copy.deepcopy(self.dataset)
+                bad_url["sources"][0]["url"] = url
+                with self.assertRaisesRegex(ValueError, "url must use HTTPS"):
+                    validate_dataset(bad_url)
+
     def test_rejects_missing_history_fields_required_by_schema(self):
         bad = copy.deepcopy(self.dataset)
         del bad["areas"][1]["names"][0]["valid_from"]

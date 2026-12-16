@@ -3,6 +3,7 @@ from datetime import date
 import json
 from pathlib import Path
 import re
+from urllib.parse import urlsplit
 
 SCHEMA_VERSION = "1.0.0"
 KINDS = {"statutory_area", "functional_area"}
@@ -28,6 +29,12 @@ def _required_fields(row, fields, label):
     missing = [field for field in fields if field not in row]
     if missing:
         raise ValueError(f"{label} is missing required fields: {', '.join(missing)}")
+
+
+def _reject_unknown_fields(row, fields, label):
+    unknown = sorted(set(row) - set(fields))
+    if unknown:
+        raise ValueError(f"{label} contains unknown field(s): {', '.join(unknown)}")
 
 
 def _valid_period(row, label):
@@ -61,6 +68,9 @@ def validate_dataset(dataset):
     """Validate core invariants without third-party runtime dependencies."""
     if not isinstance(dataset, dict):
         raise ValueError("dataset must be an object")
+    _reject_unknown_fields(dataset, {
+        "schema_version", "dataset_kind", "as_of_date", "sources", "areas", "source_mappings",
+    }, "dataset")
     if dataset.get("schema_version") != SCHEMA_VERSION:
         raise ValueError("unsupported schema_version")
     if dataset.get("dataset_kind") != "administrative_area_reference":
@@ -76,6 +86,9 @@ def validate_dataset(dataset):
     for index, source in enumerate(sources):
         label = f"sources[{index}]"
         _required_fields(source, ("source_id", "authority", "url", "retrieved_on", "version"), label)
+        _reject_unknown_fields(source, {
+            "source_id", "authority", "url", "published_on", "retrieved_on", "version", "notes",
+        }, label)
         source_id = source.get("source_id")
         if not isinstance(source_id, str) or not source_id:
             raise ValueError(f"{label}.source_id is required")
@@ -84,12 +97,22 @@ def validate_dataset(dataset):
         if not isinstance(source.get("authority"), str) or not source["authority"].strip():
             raise ValueError(f"{label}.authority is required")
         url = source.get("url")
-        if not isinstance(url, str) or not url.startswith("https://"):
+        if not isinstance(url, str) or any(character.isspace() for character in url):
             raise ValueError(f"{label}.url must use HTTPS")
+        try:
+            parsed_url = urlsplit(url)
+            if (parsed_url.scheme != "https" or not parsed_url.hostname
+                    or parsed_url.username is not None or parsed_url.password is not None):
+                raise ValueError(f"{label}.url must use HTTPS")
+            parsed_url.port
+        except ValueError:
+            raise ValueError(f"{label}.url must use HTTPS") from None
         _date(source.get("published_on"), f"{label}.published_on", nullable=True)
         _date(source.get("retrieved_on"), f"{label}.retrieved_on")
         if not isinstance(source.get("version"), str) or not source["version"].strip():
             raise ValueError(f"{label}.version is required")
+        if "notes" in source and not isinstance(source["notes"], str):
+            raise ValueError(f"{label}.notes must be a string")
         source_by_id[source_id] = source
 
     area_by_id = {}
@@ -97,6 +120,12 @@ def validate_dataset(dataset):
     for index, area in enumerate(areas):
         label = f"areas[{index}]"
         _required_fields(area, ("area_id", "kind", "level", "valid_from", "valid_to", "names", "parents", "administrative_codes", "source_ids"), label)
+        _reject_unknown_fields(area, {
+            "area_id", "kind", "level", "valid_from", "valid_to", "names", "parents",
+            "administrative_codes", "source_ids", "notes",
+        }, label)
+        if "notes" in area and not isinstance(area["notes"], str):
+            raise ValueError(f"{label}.notes must be a string")
         area_id = area.get("area_id")
         if not isinstance(area_id, str) or not area_id:
             raise ValueError(f"{label}.area_id is required")
@@ -115,13 +144,19 @@ def validate_dataset(dataset):
         if not area["names"] or not area["parents"]:
             raise ValueError(f"{label} must have name and parent history")
         for name_version in area["names"]:
-            _required_fields(name_version, ("name", "valid_from", "valid_to", "source_ids"), f"{label}.names")
+            name_label = f"{label}.names"
+            _required_fields(name_version, ("name", "valid_from", "valid_to", "source_ids"), name_label)
+            _reject_unknown_fields(name_version, {"name", "valid_from", "valid_to", "source_ids"}, name_label)
             if not isinstance(name_version.get("name"), str) or not name_version["name"].strip():
                 raise ValueError(f"{label}.names contains an invalid name")
             _valid_period(name_version, f"{label}.names")
             _source_refs(name_version.get("source_ids"), f"{label}.names.source_ids", source_by_id)
         for parent_version in area["parents"]:
-            _required_fields(parent_version, ("parent_area_id", "valid_from", "valid_to", "source_ids"), f"{label}.parents")
+            parent_label = f"{label}.parents"
+            _required_fields(parent_version, ("parent_area_id", "valid_from", "valid_to", "source_ids"), parent_label)
+            _reject_unknown_fields(parent_version, {
+                "parent_area_id", "valid_from", "valid_to", "source_ids",
+            }, parent_label)
             _valid_period(parent_version, f"{label}.parents")
             parent_id = parent_version.get("parent_area_id")
             if parent_id is not None and (not isinstance(parent_id, str) or not parent_id):
@@ -132,9 +167,11 @@ def validate_dataset(dataset):
         if kind == "functional_area" and area["administrative_codes"]:
             raise ValueError(f"{label} functional areas cannot carry statutory administrative codes")
         for code_version in area["administrative_codes"]:
-            _required_fields(code_version, ("code", "valid_from", "valid_to", "source_id"), f"{label}.administrative_codes")
+            code_label = f"{label}.administrative_codes"
+            _required_fields(code_version, ("code", "valid_from", "valid_to", "source_id"), code_label)
+            _reject_unknown_fields(code_version, {"code", "valid_from", "valid_to", "source_id"}, code_label)
             code = code_version.get("code")
-            if not isinstance(code, str) or not code.isdigit():
+            if not isinstance(code, str) or not re.fullmatch(r"[0-9]+", code):
                 raise ValueError(f"{label}.administrative_codes code must be a digit string")
             _valid_period(code_version, f"{label}.administrative_codes")
             if code_version.get("source_id") not in source_by_id:
@@ -172,6 +209,11 @@ def validate_dataset(dataset):
     for index, mapping in enumerate(mappings):
         label = f"source_mappings[{index}]"
         _required_fields(mapping, ("source_id", "source_area_code", "area_id", "valid_from", "valid_to", "label"), label)
+        _reject_unknown_fields(mapping, {
+            "source_id", "source_area_code", "area_id", "valid_from", "valid_to", "label", "notes",
+        }, label)
+        if "notes" in mapping and not isinstance(mapping["notes"], str):
+            raise ValueError(f"{label}.notes must be a string")
         source_id = mapping.get("source_id")
         area_id = mapping.get("area_id")
         code = mapping.get("source_area_code")
