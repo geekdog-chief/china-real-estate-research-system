@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/geekdog-chief/china-real-estate-research-system/blob/main/data/reference/administrative-areas.schema.json",
+  "title": "Administrative Area Reference Dataset",
+  "description": "Versioned statutory administrative areas, separate functional areas, and source-specific geographic mappings.",
+  "type": "object",
+  "required": ["schema_version", "dataset_kind", "as_of_date", "sources", "areas", "source_mappings"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "dataset_kind": {"const": "administrative_area_reference"},
+    "as_of_date": {"type": "string", "format": "date"},
+    "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}, "uniqueItems": true},
+    "areas": {"type": "array", "items": {"$ref": "#/$defs/area"}, "uniqueItems": true},
+    "source_mappings": {"type": "array", "items": {"$ref": "#/$defs/sourceMapping"}, "uniqueItems": true}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "dateOrNull": {"oneOf": [{"type": "string", "format": "date"}, {"type": "null"}]},
+    "source": {
+      "type": "object",
+      "required": ["source_id", "authority", "url", "retrieved_on", "version"],
+      "properties": {
+        "source_id": {"type": "string", "minLength": 1},
+        "authority": {"type": "string", "minLength": 1},
+        "url": {"type": "string", "format": "uri", "pattern": "^https://"},
+        "published_on": {"$ref": "#/$defs/dateOrNull"},
+        "retrieved_on": {"type": "string", "format": "date"},
+        "version": {"type": "string", "minLength": 1},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "area": {
+      "type": "object",
+      "required": ["area_id", "kind", "level", "valid_from", "valid_to", "names", "parents", "administrative_codes", "source_ids"],
+      "properties": {
+        "area_id": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["statutory_area", "functional_area"]},
+        "level": {"enum": ["province", "prefecture", "county", "township", "functional"]},
+        "valid_from": {"$ref": "#/$defs/dateOrNull"},
+        "valid_to": {"$ref": "#/$defs/dateOrNull"},
+        "names": {"type": "array", "items": {"$ref": "#/$defs/nameVersion"}, "minItems": 1},
+        "parents": {"type": "array", "items": {"$ref": "#/$defs/parentVersion"}, "minItems": 1},
+        "administrative_codes": {"type": "array", "items": {"$ref": "#/$defs/codeVersion"}},
+        "source_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true},
+        "notes": {"type": "string"}
+      },
+      "allOf": [{
+        "if": {"properties": {"kind": {"const": "functional_area"}}},
+        "then": {"properties": {"level": {"const": "functional"}}},
+        "else": {"properties": {"level": {"enum": ["province", "prefecture", "county", "township"]}}}
+      }],
+      "additionalProperties": false
+    },
+    "nameVersion": {
+      "type": "object",
+      "required": ["name", "valid_from", "valid_to", "source_ids"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "valid_from": {"$ref": "#/$defs/dateOrNull"},
+        "valid_to": {"$ref": "#/$defs/dateOrNull"},
+        "source_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true}
+      },
+      "additionalProperties": false
+    },
+    "parentVersion": {
+      "type": "object",
+      "required": ["parent_area_id", "valid_from", "valid_to", "source_ids"],
+      "properties": {
+        "parent_area_id": {"type": ["string", "null"]},
+        "valid_from": {"$ref": "#/$defs/dateOrNull"},
+        "valid_to": {"$ref": "#/$defs/dateOrNull"},
+        "source_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 1, "uniqueItems": true}
+      },
+      "additionalProperties": false
+    },
+    "codeVersion": {
+      "type": "object",
+      "required": ["code", "valid_from", "valid_to", "source_id"],
+      "properties": {
+        "code": {"type": "string", "pattern": "^[0-9]+$"},
+        "valid_from": {"$ref": "#/$defs/dateOrNull"},
+        "valid_to": {"$ref": "#/$defs/dateOrNull"},
+        "source_id": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "sourceMapping": {
+      "type": "object",
+      "required": ["source_id", "source_area_code", "area_id", "valid_from", "valid_to", "label"],
+      "properties": {
+        "source_id": {"type": "string", "minLength": 1},
+        "source_area_code": {"type": "string", "minLength": 1},
+        "area_id": {"type": "string", "minLength": 1},
+        "valid_from": {"$ref": "#/$defs/dateOrNull"},
+        "valid_to": {"$ref": "#/$defs/dateOrNull"},
+        "label": {"type": "string", "minLength": 1},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

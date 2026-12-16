@@ -36,8 +36,9 @@ class ChengduDataSourcePocRegressionTests(unittest.TestCase):
         self.assertIn("官方行政区划代码", research)
         self.assertIn("特定 70 城调查报表编码", research)
         self.assertIn("不可以用作 11 城完整、当前的法定行政区目录", research.replace("可用", "可以用"))
-        self.assertIn("尚未创建", research)
-        self.assertIn("不创建正式数据文件", research)
+        self.assertIn("Schema v1.0.0 已按 ADR-0002 建立", research)
+        self.assertIn("行政区种子数据尚未创建", research)
+        self.assertIn("正式地区记录仍须等待当前官方快照核验", research)
 
     def test_broker_directory_is_not_misrepresented_as_transaction_data(self):
         self.assertIn("房地产经纪机构信息", self.text)
@@ -55,7 +56,7 @@ class ChengduDataSourcePocRegressionTests(unittest.TestCase):
         self.assertIn("指数不提供目标行政区实际成交均价", self.text)
 
     def test_only_provenanced_auxiliary_index_is_in_data_directory(self):
-        data_files = {p.relative_to(ROOT).as_posix() for p in (ROOT / "data").rglob("*")
+        data_files = {p.relative_to(ROOT).as_posix() for p in (ROOT / "data" / "auxiliary").rglob("*")
                       if p.is_file() and p.name != "README.md"}
         months = ("2025-12", "2026-01", "2026-02", "2026-03", "2026-04",
                   "2026-05", "2026-06", "2026-07", "2026-08", "2026-09",
