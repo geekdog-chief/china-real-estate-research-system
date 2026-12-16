@@ -46,6 +46,9 @@ class StaticResearchSiteTests(unittest.TestCase):
         self.assertIn('tabindex="0"', app)
         self.assertIn('event.key === "Enter"', app)
         self.assertIn('event.key === " "', app)
+        for csv_label in ("导出本市辅助指数 CSV", "统计期", "来源URL", "UNKNOWN", "非逐笔成交价"):
+            with self.subTest(csv_label=csv_label):
+                self.assertIn(csv_label, html + app)
 
     def test_dashboard_covers_exact_eleven_research_cities_and_explains_mianyang(self):
         app = (SITE / "app.js").read_text(encoding="utf-8")

@@ -76,6 +76,7 @@ function renderSelectedCity() {
 
   byId("trend-city").textContent = city;
   if (observations.length === 0) {
+    byId("export-csv").disabled = true;
     byId("trace-jump").hidden = true;
     byId("source-trace").hidden = true;
     byId("latest-mom").textContent = "未纳入调查";
@@ -90,6 +91,7 @@ function renderSelectedCity() {
   }
 
   const latest = observations[observations.length - 1];
+  byId("export-csv").disabled = false;
   byId("trace-jump").hidden = false;
   byId("source-trace").hidden = false;
   const change = latest.observation.month_on_month_index - 100;
@@ -151,9 +153,54 @@ function renderTrace(release, observation) {
   byId("trace-content").replaceChildren(list, sourceLink);
 }
 
+function csvCell(value) {
+  const text = value === undefined || value === null ? "" : String(value);
+  return `"${text.replaceAll('"', '""')}"`;
+}
+
+function exportSelectedSeriesCsv() {
+  const headers = ["城市", "统计期", "指标", "序列类型", "环比指数原始值", "环比指数单位", "环比变化(%)",
+    "同比指数原始值", "年内累计指数原始值", "发布时间", "采集时间", "来源机构", "来源表", "来源URL",
+    "可信等级", "覆盖类型", "覆盖范围说明", "基期说明", "转录方式", "审核状态", "修订号", "口径说明", "仓库原始文件"];
+  const releases = state.releases
+    .map((release) => ({ release, observation: observationFor(release, state.selectedCity) }))
+    .filter((item) => item.observation)
+    .sort((a, b) => a.release.reference_month.localeCompare(b.release.reference_month));
+  if (!releases.length) return;
+
+  const rows = releases.map(({ release, observation }) => {
+    const month = observation.reference_month || release.reference_month || "UNKNOWN";
+    const publishedOn = observation.published_on || release.published_on || release.source.published_on || "UNKNOWN";
+    const monthlyUnit = typeof release.unit === "string" ? release.unit : release.unit.month_on_month;
+    return [
+      observation.city, month, release.metric, release.series_type,
+      observation.month_on_month_index, monthlyUnit,
+      (observation.month_on_month_index - 100).toFixed(1),
+      observation.year_on_year_index, observation.year_to_date_index,
+      publishedOn, "UNKNOWN", "国家统计局", release.source.table, release.source.url,
+      "A", "SAMPLE", release.coverage_note || "UNKNOWN",
+      release.base_period_note || release.index_base_note || "UNKNOWN",
+      release.source.transcription || "UNKNOWN", "仓库程序规则校验通过；未声明独立人工复核",
+      "UNKNOWN", "官方调查价格指数；非逐笔成交价或元/平方米均价；环比变化=环比指数−100",
+      release.repository_path || "UNKNOWN",
+    ];
+  });
+  const csv = [headers, ...rows].map((row) => row.map(csvCell).join(",")).join("\r\n");
+  const blob = new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" });
+  const downloadUrl = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = downloadUrl;
+  link.download = `nbs-resale-price-index-${state.selectedCity}.csv`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+}
+
 byId("trace-jump").addEventListener("click", () => {
   byId("source-trace").open = true;
 });
+byId("export-csv").addEventListener("click", exportSelectedSeriesCsv);
 
 function drawChart(rows) {
   const wrap = byId("chart-wrap");
