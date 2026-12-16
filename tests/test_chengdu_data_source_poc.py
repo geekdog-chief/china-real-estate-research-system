@@ -58,6 +58,13 @@ class ChengduDataSourcePocRegressionTests(unittest.TestCase):
         self.assertIn("不能当作开放数据", self.text)
         self.assertIn("授权前不导出", self.text)
 
+    def test_mianyang_internal_transaction_system_is_not_misrepresented_as_public_data(self):
+        self.assertIn("网签合同、楼盘表、竣工验收备案", self.text)
+        self.assertIn("官方方案曾安排这些业务数据域", self.text)
+        self.assertIn("不能证明相关系统按计划建成并仍在运行", self.text)
+        self.assertIn("不证明这些数据公开可下载", self.text)
+        self.assertIn("当前仍无可导入的绵阳二手住宅成交数据源", self.text)
+
     def test_price_reference_and_price_index_are_not_misrepresented(self):
         self.assertIn("参考价并非实际成交记录", self.text)
         self.assertIn("指数不提供目标行政区实际成交均价", self.text)
