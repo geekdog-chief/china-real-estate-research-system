@@ -16,6 +16,11 @@ class ChengduDataSourcePocRegressionTests(unittest.TestCase):
             with self.subTest(label=label):
                 self.assertIn(label, self.text)
 
+    def test_mianyang_new_home_statistics_are_not_substituted_for_resale_prices(self):
+        self.assertIn("绵阳不在国家统计局 70 城住宅价格调查范围", self.text)
+        self.assertIn("不得用新建商品房销售", self.text)
+        self.assertIn("UNKNOWN / 未找到可核验公开来源", self.text)
+
     def test_unverified_sources_are_not_claimed_as_automated(self):
         self.assertIn("不具备实施依据", self.text)
         self.assertIn("未验证", self.text)
