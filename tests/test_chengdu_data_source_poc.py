@@ -46,6 +46,13 @@ class ChengduDataSourcePocRegressionTests(unittest.TestCase):
         self.assertIn("HTTP 412", self.text)
         self.assertIn("未绕过限制", self.text)
 
+    def test_judicial_auction_publication_is_not_misrepresented_as_reuse_permission(self):
+        auction = (ROOT / "docs" / "POC_JUDICIAL_AUCTIONS_CHENGDU_2026-12-16.md").read_text(encoding="utf-8")
+        self.assertIn("不证明第三方获得了批量下载/API", auction)
+        self.assertIn("本系统不采集、不存储身份信息", auction)
+        self.assertIn("未知税费/欠费/腾退/维修成本不得填零", auction)
+        self.assertIn("成都具体平台页面", auction)
+
     def test_restricted_database_is_not_treated_as_open_data(self):
         self.assertIn("已购资源", self.text)
         self.assertIn("不能当作开放数据", self.text)
