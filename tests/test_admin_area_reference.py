@@ -6,7 +6,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from admin_area_reference import load_dataset, validate_dataset
+from admin_area_reference import FIELD_CONTRACTS, load_dataset, validate_dataset
 
 
 class AdministrativeAreaReferenceTests(unittest.TestCase):
@@ -75,6 +75,19 @@ class AdministrativeAreaReferenceTests(unittest.TestCase):
         self.assertIn("valid_from", area)
         self.assertIn("administrative_codes", area)
         self.assertIn("names", area)
+        schema_contracts = {
+            "dataset": (schema["properties"], schema["required"]),
+            "source": (schema["$defs"]["source"]["properties"], schema["$defs"]["source"]["required"]),
+            "area": (schema["$defs"]["area"]["properties"], schema["$defs"]["area"]["required"]),
+            "name_version": (schema["$defs"]["nameVersion"]["properties"], schema["$defs"]["nameVersion"]["required"]),
+            "parent_version": (schema["$defs"]["parentVersion"]["properties"], schema["$defs"]["parentVersion"]["required"]),
+            "code_version": (schema["$defs"]["codeVersion"]["properties"], schema["$defs"]["codeVersion"]["required"]),
+            "source_mapping": (schema["$defs"]["sourceMapping"]["properties"], schema["$defs"]["sourceMapping"]["required"]),
+        }
+        for name, (properties, required) in schema_contracts.items():
+            with self.subTest(contract=name):
+                self.assertEqual(set(properties), FIELD_CONTRACTS[name][0])
+                self.assertEqual(set(required), set(FIELD_CONTRACTS[name][1]))
 
     def test_accepts_valid_demo_fixture_without_treating_it_as_real_data(self):
         validate_dataset(self.dataset)
