@@ -31,6 +31,14 @@ class ChengduDataSourcePocRegressionTests(unittest.TestCase):
         self.assertIn("## 本记录的限制", self.text)
         self.assertGreaterEqual(self.text.count("https://"), 8)
 
+    def test_admin_area_research_keeps_official_codes_and_survey_codes_separate(self):
+        research = (ROOT / "docs" / "ADMIN_AREA_SOURCE_RESEARCH_2026-12-16.md").read_text(encoding="utf-8")
+        self.assertIn("官方行政区划代码", research)
+        self.assertIn("特定 70 城调查报表编码", research)
+        self.assertIn("不可以用作 11 城完整、当前的法定行政区目录", research.replace("可用", "可以用"))
+        self.assertIn("尚未创建", research)
+        self.assertIn("不创建正式数据文件", research)
+
     def test_broker_directory_is_not_misrepresented_as_transaction_data(self):
         self.assertIn("房地产经纪机构信息", self.text)
         self.assertIn("不能用作交易价格数据", self.text)
