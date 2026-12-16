@@ -31,6 +31,12 @@ class ChengduDataSourcePocRegressionTests(unittest.TestCase):
         self.assertIn("## 本记录的限制", self.text)
         self.assertGreaterEqual(self.text.count("https://"), 8)
 
+    def test_broker_directory_is_not_misrepresented_as_transaction_data(self):
+        self.assertIn("房地产经纪机构信息", self.text)
+        self.assertIn("不能用作交易价格数据", self.text)
+        self.assertIn("HTTP 412", self.text)
+        self.assertIn("未绕过限制", self.text)
+
     def test_restricted_database_is_not_treated_as_open_data(self):
         self.assertIn("已购资源", self.text)
         self.assertIn("不能当作开放数据", self.text)
