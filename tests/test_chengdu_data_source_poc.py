@@ -43,8 +43,10 @@ class ChengduDataSourcePocRegressionTests(unittest.TestCase):
     def test_only_provenanced_auxiliary_index_is_in_data_directory(self):
         data_files = {p.relative_to(ROOT).as_posix() for p in (ROOT / "data").rglob("*")
                       if p.is_file() and p.name != "README.md"}
+        months = ("2025-12", "2026-01", "2026-02", "2026-03", "2026-04",
+                  "2026-05", "2026-11")
         expected_files = {f"data/auxiliary/nbs-resale-price-index-{month}.json"
-                          for month in ("2025-12", "2026-01", "2026-11")}
+                          for month in months}
         self.assertEqual(expected_files, data_files)
         record = json.loads((ROOT / "data/auxiliary/nbs-resale-price-index-2026-11.json")
                             .read_text(encoding="utf-8-sig"))
@@ -58,6 +60,17 @@ class ChengduDataSourcePocRegressionTests(unittest.TestCase):
         self.assertTrue(record["source"]["url"].startswith("https://www.stats.gov.cn/"))
         self.assertIn("非行政区", record["coverage_note"])
         self.assertIn("2025年", record["index_base_note"])
+
+    def test_each_new_month_has_ten_provenanced_focus_city_records(self):
+        focus_cities = {"北京", "上海", "广州", "深圳", "成都", "重庆",
+                        "郑州", "青岛", "厦门", "温州"}
+        for month in ("2026-02", "2026-03", "2026-04", "2026-05"):
+            with self.subTest(month=month):
+                record = json.loads((ROOT / f"data/auxiliary/nbs-resale-price-index-{month}.json")
+                                    .read_text(encoding="utf-8-sig"))
+                self.assertEqual(month, record["reference_month"])
+                self.assertEqual(focus_cities, {row["city"] for row in record["observations"]})
+                self.assertTrue(record["source"]["url"].startswith("https://www.stats.gov.cn/"))
 
     def test_official_index_observations_keep_the_2026_base_break(self):
         december = json.loads((ROOT / "data/auxiliary/nbs-resale-price-index-2025-12.json")
