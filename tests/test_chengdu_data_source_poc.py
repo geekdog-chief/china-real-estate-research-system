@@ -151,6 +151,12 @@ class BeijingDataSourcePocRegressionTests(unittest.TestCase):
         self.assertIn("门牌号、业务编号", self.text)
         self.assertGreaterEqual(self.text.count("https://"), 5)
 
+    def test_download_login_response_is_not_misreported_as_dataset(self):
+        self.assertIn("直接下载链接返回登录页", self.text)
+        self.assertIn("服务器返回了“个人中心”登录页面", self.text)
+        self.assertIn("不得绕过登录或验证码", self.text)
+        self.assertIn("没有创建账号凭据", self.text)
+
 
 if __name__ == "__main__":
     unittest.main()

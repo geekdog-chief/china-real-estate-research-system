@@ -17,7 +17,7 @@
 
 - 研究城市范围：北京、上海、广州、深圳、成都、重庆、郑州、青岛、厦门、绵阳、温州
 - 数据源 POC：成都公开来源初步调查已记录；未验证到可直接用于正式自动采集的来源（见 [`docs/DATA_SOURCE_POC_CHENGDU_2026-12-16.md`](docs/DATA_SOURCE_POC_CHENGDU_2026-12-16.md)）
-- 北京数据源 POC：已发现市住建委公开网签统计和公共数据目录；区级住宅口径及连续价格数据尚未验证，不作为核心价格数据（见 [`docs/DATA_SOURCE_POC_BEIJING_2026-12-16.md`](docs/DATA_SOURCE_POC_BEIJING_2026-12-16.md)）
+- 北京数据源 POC：已发现市住建委公开网签统计和公共数据目录；价位数据资源标注开放，但直接下载返回登录页；区级住宅口径及连续价格数据尚未验证（见 [`docs/DATA_SOURCE_POC_BEIJING_2026-12-16.md`](docs/DATA_SOURCE_POC_BEIJING_2026-12-16.md)）
 - 真实数据：已人工转录国家统计局 2025-12、2026-01至11期研究范围内可查到的城市指数（独立辅助序列；2026-06至10已补录；2026基期变化断开；非真实成交均价；绵阳不在70城调查中），见 `data/auxiliary/`
 - 导入校验：月度指数 JSON 可由 `src/nbs_price_index.py` 载入并检查来源、10 城覆盖、字段单位和数值范围
 - 仓库数据检查：运行 `python scripts/validate_repository_data.py`，核验全部月度指数记录、文件月份/连续性和行政区数据结构
