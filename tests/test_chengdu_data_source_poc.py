@@ -62,6 +62,14 @@ class ChengduDataSourcePocRegressionTests(unittest.TestCase):
         self.assertIn("参考价并非实际成交记录", self.text)
         self.assertIn("指数不提供目标行政区实际成交均价", self.text)
 
+    def test_rent_level_publications_are_not_misrepresented_as_executed_rents(self):
+        self.assertIn("官方参考租金水平", self.text)
+        self.assertIn("不能称为实际成交租金、已签约租金或市场挂牌租金", self.text)
+        self.assertIn("统计方法、样本量与代表性", self.text)
+        self.assertIn("批量下载/API及再利用许可", self.text)
+        self.assertIn("不转录报道图片中的数值", self.text)
+        self.assertIn("条例第三十二条", self.text)
+
     def test_only_provenanced_auxiliary_index_is_in_data_directory(self):
         data_files = {p.relative_to(ROOT).as_posix() for p in (ROOT / "data" / "auxiliary").rglob("*")
                       if p.is_file() and p.name != "README.md"}
