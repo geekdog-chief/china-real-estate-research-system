@@ -41,6 +41,10 @@ class StaticResearchSiteTests(unittest.TestCase):
             with self.subTest(field_label=field_label):
                 self.assertIn(field_label, app)
         self.assertIn("source-trace", html)
+        self.assertIn('role="button"', app)
+        self.assertIn('tabindex="0"', app)
+        self.assertIn('event.key === "Enter"', app)
+        self.assertIn('event.key === " "', app)
 
     def test_dashboard_covers_exact_eleven_research_cities_and_explains_mianyang(self):
         app = (SITE / "app.js").read_text(encoding="utf-8")

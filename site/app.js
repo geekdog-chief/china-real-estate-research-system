@@ -107,15 +107,18 @@ function renderSelectedCity() {
 }
 
 function renderTrace(release, observation) {
+  const referenceMonth = observation.reference_month || release.reference_month || "UNKNOWN / 未记录";
+  state.selectedTraceMonth = referenceMonth;
+  byId("trace-period-label").textContent = `${state.selectedTraceMonth} `;
   const unit = typeof release.unit === "string" ? release.unit : release.unit.month_on_month;
   const publishedOn = release.published_on || release.source.published_on || "UNKNOWN / 未记录";
   const change = observation.month_on_month_index - 100;
   const fields = [
-    ["原始观测", `${observation.city} · ${observation.reference_month}`],
+    ["原始观测", `${observation.city} · ${referenceMonth}`],
     ["官方环比指数", `${observation.month_on_month_index} (${unit})`],
     ["页面换算", `${change > 0 ? "+" : ""}${change.toFixed(1)}% · 指数减 100`],
     ["数据指标", release.metric],
-    ["统计时间", observation.reference_month],
+    ["统计时间", referenceMonth],
     ["发布时间", publishedOn],
     ["采集时间", "UNKNOWN / 原始记录未提供"],
     ["来源机构", "国家统计局"],
@@ -169,7 +172,11 @@ function drawChart(rows) {
   const grid = ticks.map((tick) => `<g><line class="${tick === 0 ? "chart-zero" : "chart-gridline"}" x1="${margin.left}" y1="${y(tick)}" x2="${width - margin.right}" y2="${y(tick)}"></line><text class="chart-label" x="${margin.left - 8}" y="${y(tick) + 3}" text-anchor="end">${tick > 0 ? "+" : ""}${tick.toFixed(1)}%</text></g>`).join("");
   const labels = rows.map(({ release }, index) => index % 2 === 0 || index === rows.length - 1
     ? `<text class="chart-label" x="${x(index)}" y="${height - 4}" text-anchor="middle">${monthLabel(release.reference_month)}</text>` : "").join("");
-  const circles = points.map(([px, py], index) => `<circle class="chart-point" cx="${px}" cy="${py}" r="3.4"><title>${rows[index].release.reference_month}: ${values[index] > 0 ? "+" : ""}${values[index].toFixed(1)}%</title></circle>`).join("");
+  const circles = points.map(([px, py], index) => {
+    const selected = rows[index].release.reference_month === state.selectedTraceMonth;
+    const label = `${state.selectedCity} ${rows[index].release.reference_month}: 查看原始指数记录`;
+    return `<circle class="chart-point${selected ? " is-selected" : ""}" cx="${px}" cy="${py}" r="3.4" tabindex="0" role="button" aria-pressed="${selected}" aria-label="${label}" data-row-index="${index}"><title>${rows[index].release.reference_month}: ${values[index] > 0 ? "+" : ""}${values[index].toFixed(1)}%</title></circle>`;
+  }).join("");
 
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("class", "chart-svg");
@@ -178,6 +185,25 @@ function drawChart(rows) {
   svg.setAttribute("aria-label", `${state.selectedCity} ${rows[0].release.reference_month} 至 ${rows[rows.length - 1].release.reference_month} 官方二手住宅价格指数环比变化折线图`);
   svg.innerHTML = `<defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#62d6b4" stop-opacity=".17"></stop><stop offset="100%" stop-color="#62d6b4" stop-opacity="0"></stop></linearGradient></defs>${grid}<path class="chart-area" d="${area}"></path><path class="chart-line" d="${line}"></path>${circles}${labels}`;
   wrap.replaceChildren(svg);
+  svg.querySelectorAll(".chart-point").forEach((point) => {
+    const selectPoint = () => {
+      const row = rows[Number(point.dataset.rowIndex)];
+      renderTrace(row.release, row.observation);
+      svg.querySelectorAll(".chart-point").forEach((item) => {
+        const selected = item === point;
+        item.classList.toggle("is-selected", selected);
+        item.setAttribute("aria-pressed", String(selected));
+      });
+      byId("source-trace").open = true;
+    };
+    point.addEventListener("click", selectPoint);
+    point.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        selectPoint();
+      }
+    });
+  });
 }
 
 async function loadReleases() {

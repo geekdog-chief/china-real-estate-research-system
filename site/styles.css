@@ -68,7 +68,7 @@ h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
 .chart-svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .chart-gridline { stroke: #2a3540; stroke-width: 1; }.chart-zero { stroke: #53616b; stroke-width: 1; stroke-dasharray: 4 5; }
 .chart-line { fill: none; stroke: var(--mint); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.chart-area { fill: url(#chartFill); }.chart-point { fill: #17242b; stroke: var(--mint); stroke-width: 2; }
+.chart-area { fill: url(#chartFill); }.chart-point { fill: #17242b; stroke: var(--mint); stroke-width: 2; cursor: pointer; }.chart-point.is-selected { fill: var(--mint); stroke: #d4fff2; stroke-width: 2.4; }.chart-point:focus-visible { outline: none; filter: drop-shadow(0 0 4px var(--mint)); }
 .chart-label { fill: #798894; font: 9px var(--font-mono); }.chart-value { fill: #b8c5ca; font: 9px var(--font-mono); }
 .chart-empty, .chart-loading { height: 100%; display: grid; place-items: center; color: var(--muted); font-size: 12px; }
 .chart-footer { display: flex; justify-content: space-between; padding-top: 1px; color: var(--dim); font: 9px var(--font-mono); }
