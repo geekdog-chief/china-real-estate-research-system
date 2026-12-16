@@ -2,15 +2,61 @@ from datetime import date
 import sys
 from pathlib import Path
 import unittest
+import json
+import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from nbs_price_index import observation_from_release
+from nbs_price_index import observation_from_release, observations_from_release_file
 
 
 NBS_URL = "https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966077.html"
 
 
 class NbsPriceIndexTests(unittest.TestCase):
+    def test_all_repository_monthly_records_load_with_ten_provenanced_observations(self):
+        files = sorted((Path(__file__).resolve().parents[1] / "data" / "auxiliary").glob("*.json"))
+        expected_months = ["2025-12"] + [f"2026-{month:02d}" for month in range(1, 12)]
+        self.assertEqual(expected_months,
+                         [path.stem.removeprefix("nbs-resale-price-index-") for path in files])
+        for path in files:
+            with self.subTest(file=path.name):
+                items = observations_from_release_file(path)
+                self.assertEqual(10, len(items))
+                self.assertEqual(1, len({item.reference_month for item in items}))
+                self.assertEqual(10, len({item.city for item in items}))
+                self.assertEqual(path.stem.removeprefix("nbs-resale-price-index-"),
+                                 items[0].reference_month)
+
+    def test_loader_rejects_duplicate_or_missing_city_coverage(self):
+        path = Path(__file__).resolve().parents[1] / "data/auxiliary/nbs-resale-price-index-2026-06.json"
+        payload = json.loads(path.read_text(encoding="utf-8-sig"))
+        payload["observations"][0]["city"] = payload["observations"][1]["city"]
+        with tempfile.TemporaryDirectory() as directory:
+            candidate = Path(directory) / "bad.json"
+            candidate.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "city coverage"):
+                observations_from_release_file(candidate)
+
+    def test_loader_rejects_index_table_or_month_metadata_conflicts(self):
+        path = Path(__file__).resolve().parents[1] / "data/auxiliary/nbs-resale-price-index-2026-06.json"
+        payload = json.loads(path.read_text(encoding="utf-8-sig"))
+        payload["observations"][0]["reference_month"] = "2026-05"
+        with tempfile.TemporaryDirectory() as directory:
+            candidate = Path(directory) / "bad.json"
+            candidate.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "conflicts"):
+                observations_from_release_file(candidate)
+
+    def test_loader_reports_invalid_numeric_observations_as_data_errors(self):
+        path = Path(__file__).resolve().parents[1] / "data/auxiliary/nbs-resale-price-index-2026-06.json"
+        payload = json.loads(path.read_text(encoding="utf-8-sig"))
+        payload["observations"][0]["month_on_month_index"] = None
+        with tempfile.TemporaryDirectory() as directory:
+            candidate = Path(directory) / "bad.json"
+            candidate.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "invalid index observation"):
+                observations_from_release_file(candidate)
+
     def test_constructs_auxiliary_index_with_explicit_unit(self):
         item = observation_from_release(
             "成都", "2026-11", date(2026, 12, 15), 99.6, 95.3, 94.3, NBS_URL
