@@ -48,6 +48,15 @@ class PopulationTests(unittest.TestCase):
             self.assertAlmostEqual(value, districts.get(known), places=1)
         self.assertGreaterEqual(len(districts), 6)  # 郫都/成华/青羊/锦江/武侯/龙泉驿
 
+    def test_tier1_cities_2025_present(self):
+        for city in ("北京", "上海", "广州", "深圳"):
+            self.assertIn("2025", {r["stat_period"] for r in RECORDS
+                                   if r["city"] == city and r["district"] is None})
+
+    def test_beijing_chaoyang_district_first(self):
+        cy = next(r for r in RECORDS if r.get("district") == "朝阳区")
+        self.assertAlmostEqual(341.9, cy["value_std"], places=1)
+
     def test_chengdu_city_two_periods(self):
         periods = sorted({r["stat_period"] for r in RECORDS if r["city"] == "成都"
                           and r["district"] is None})

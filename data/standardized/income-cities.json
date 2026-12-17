@@ -909,5 +909,129 @@
   "revision": 1,
   "supersedes": null,
   "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-广州-2025-resident",
+  "city": "广州",
+  "district": null,
+  "indicator": "resident_income_per_capita",
+  "value_raw": 80591,
+  "value_std": 80591.0,
+  "unit": "元",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "广州市统计局2025年经济运行情况",
+   "url": "https://tjj.gz.gov.cn/stats_newtjyw/sjjd/content/post_10669102.html",
+   "evidence": "广州市统计局2025年经济运行情况：2025年广州居民人均可支配收入80591元，同比增长3.6%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-广州-2025-urban",
+  "city": "广州",
+  "district": null,
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 86069,
+  "value_std": 86069.0,
+  "unit": "元",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "广州市统计局",
+   "url": "https://tjj.gz.gov.cn/stats_newtjyw/sjjd/content/post_10669102.html",
+   "evidence": "广州市统计局：2025年城镇居民人均可支配收入86069元，增长3.2%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-花都区-2025-resident",
+  "city": "广州",
+  "district": "花都区",
+  "indicator": "resident_income_per_capita",
+  "value_raw": 64097,
+  "value_std": 64097.0,
+  "unit": "元",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "2025年广州市花都区统计公报",
+   "url": "https://www.huadu.gov.cn/xxgk/tjxx/tjnb/content/post_10871753.html",
+   "evidence": "2025年广州市花都区统计公报：全年全区居民人均可支配收入64097元，同比增长5.4%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-番禺区-2025-urban",
+  "city": "广州",
+  "district": "番禺区",
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 81913,
+  "value_std": 81913.0,
+  "unit": "元",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "2025年广州市番禺区统计公报",
+   "url": "https://www.panyu.gov.cn/gzpytj/gkmlpt/content/10/10856/post_10856330.html",
+   "evidence": "2025年广州市番禺区统计公报：全年城镇居民人均可支配收入81913元，增长2.9%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
  }
 ]

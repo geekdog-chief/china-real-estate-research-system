@@ -773,5 +773,129 @@
   "revision": 1,
   "supersedes": null,
   "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-北京-2025",
+  "city": "北京",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 2180.0,
+  "value_std": 2180.0,
+  "unit": "万人",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "北京市2025年国民经济和社会发展统计公报",
+   "url": "https://www.beijing.gov.cn/zhengce/zhengcefagui/202603/t20260325_4565678.html",
+   "evidence": "北京市2025年国民经济和社会发展统计公报：年末全市常住人口2180.0万人，比上年末减少3.2万人；城镇人口1924.9万人，占88.3%；自然增长率-0.73‰"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-朝阳区-2025",
+  "city": "北京",
+  "district": "朝阳区",
+  "indicator": "resident_population_year_end",
+  "value_raw": 341.9,
+  "value_std": 341.9,
+  "unit": "万人",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "北京朝阳区",
+   "url": "https://www.bjchy.gov.cn/affair/tjxx/compile/4028805a9d13d033019d3c56e4da1c94.html",
+   "evidence": "北京朝阳区：据市统计局反馈的全国1%人口抽样调查推算，2025年末常住人口341.9万人，比上年末减少2.0万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-上海-2025",
+  "city": "上海",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 2485.41,
+  "value_std": 2485.41,
+  "unit": "万人",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "上海市2025年统计公报（红黑库转述）",
+   "url": "https://www.hongheiku.com/shijirenkou/1082.html",
+   "evidence": "上海市2025年统计公报（红黑库转述）：2025年末常住人口2485.41万人，城镇化率89.94%；自然增长率-2.3‰"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "C级转述公报，原文 tjj.sh.gov.cn 待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "C级转述公报，原文 tjj.sh.gov.cn 待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-广州-2025",
+  "city": "广州",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 1910.1,
+  "value_std": 1910.1,
+  "unit": "万人",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "广州市2025年统计公报",
+   "url": "https://www.gz.gov.cn/zwgk/sjfb/tjgb/content/post_10804075.html",
+   "evidence": "广州市2025年统计公报：年末全市常住人口1910.10万人，比上年末增加12.30万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
  }
 ]
