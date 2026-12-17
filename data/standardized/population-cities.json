@@ -1,0 +1,219 @@
+[
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-北京-2024",
+  "city": "北京",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 2183.2,
+  "value_std": 2183.2,
+  "unit": "万人",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "北京市2024年国民经济和社会发展统计公报",
+   "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202503/t20250319_4038820.html",
+   "evidence": "北京市2024年国民经济和社会发展统计公报：年末全市常住人口2183.2万人，比上年末减少2.6万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "统计公报原文照抄；成都/重庆经一财转述，原文链接待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "年末常住人口；净流入=与上年差分（上年记录补齐后计算）"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-上海-2024",
+  "city": "上海",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 2480.26,
+  "value_std": 2480.26,
+  "unit": "万人",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "上海市2024年国民经济和社会发展统计公报",
+   "url": "https://www.thepaper.cn/newsDetail_forward_30481821",
+   "evidence": "2024年上海市国民经济和社会发展统计公报（澎湃转载）：至2024年末，全市常住人口为2480.26万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "统计公报原文照抄；成都/重庆经一财转述，原文链接待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "年末常住人口；净流入=与上年差分（上年记录补齐后计算）"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-广州-2024",
+  "city": "广州",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 1897.8,
+  "value_std": 1897.8,
+  "unit": "万人",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "广州市2024年国民经济和社会发展统计公报",
+   "url": "https://www.gz.gov.cn/zwgk/sjfb/tjgb/content/post_10203564.html",
+   "evidence": "2024年广州市国民经济和社会发展统计公报：年末常住人口1897.80万人，比上年末增加15.10万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "统计公报原文照抄；成都/重庆经一财转述，原文链接待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "年末常住人口；净流入=与上年差分（上年记录补齐后计算）"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-深圳-2024",
+  "city": "深圳",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 1798.95,
+  "value_std": 1798.95,
+  "unit": "万人",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "深圳市2024年国民经济和社会发展统计公报",
+   "url": "https://www.sz.gov.cn/zfgb/2025/gb1374/content/post_12212437.html",
+   "evidence": "深圳市2024年国民经济和社会发展统计公报：全市年末常住人口1798.95万人，比上年末增加19.94万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "统计公报原文照抄；成都/重庆经一财转述，原文链接待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "年末常住人口；净流入=与上年差分（上年记录补齐后计算）"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-成都-2024",
+  "city": "成都",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 2147.4,
+  "value_std": 2147.4,
+  "unit": "万人",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "成都市2024年国民经济和社会发展统计公报",
+   "url": "https://m.cyzone.cn/article/794360.html",
+   "evidence": "成都市统计局发布（第一财经整理，2025-03-29）：2024年末常住人口2147.4万人，比上年末增加7.1万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "统计公报原文照抄；成都/重庆经一财转述，原文链接待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "年末常住人口；净流入=与上年差分（上年记录补齐后计算）"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-重庆-2024",
+  "city": "重庆",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 3190.47,
+  "value_std": 3190.47,
+  "unit": "万人",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "重庆市2024年国民经济和社会发展统计公报",
+   "url": "https://m.cyzone.cn/article/794360.html",
+   "evidence": "重庆市2024年统计公报（第一财经整理）：2024年年末常住人口3190.47万人；直辖市全域口径"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "统计公报原文照抄；成都/重庆经一财转述，原文链接待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "年末常住人口；净流入=与上年差分（上年记录补齐后计算）"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-深圳-2025",
+  "city": "深圳",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 1824.85,
+  "value_std": 1824.85,
+  "unit": "万人",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "深圳市2025年国民经济和社会发展统计公报（财新转述）",
+   "url": "https://www.caixin.com/2026-05-29/102448733.html",
+   "evidence": "财新：2025年末深圳常住人口达到1824.85万人，首次突破1800万大关，较上年末增加25.90万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "财新报道转述公报；原文链接待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "年末常住人口；深圳2024→2025差分=+25.90万，已可验证"
+ }
+]
