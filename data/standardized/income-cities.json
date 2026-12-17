@@ -878,5 +878,36 @@
   "revision": 1,
   "supersedes": null,
   "notes": "C级转述公报，原文待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-安州区-2025-urban",
+  "city": "绵阳",
+  "district": "安州区",
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 49431,
+  "value_std": 49431.0,
+  "unit": "元",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "2025年绵阳市安州区统计公报",
+   "url": "https://www.anzhou.gov.cn/anzhou/c104114/202606/3c58fac94f0142a096c21974abf16bd2.shtml",
+   "evidence": "2025年绵阳市安州区统计公报：2025年，城镇居民人均可支配收入49431元，同比增长5.0%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
  }
 ]

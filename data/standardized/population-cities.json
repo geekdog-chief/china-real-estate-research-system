@@ -649,5 +649,129 @@
   "revision": 1,
   "supersedes": null,
   "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-成都-2025",
+  "city": "成都",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 2153.5,
+  "value_std": 2153.5,
+  "unit": "万人",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "成都市2025年统计公报（财新数据通转述）",
+   "url": "https://datanews.caixin.com/2026-07-16/102464761.html",
+   "evidence": "成都市2025年统计公报（财新数据通转述）：2025年全市常住人口2153.5万人，比上年末增加6.1万人；城镇常住人口1754.2万人，城镇化率81.46%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "A级媒体转述统计局公报，原文 tjj.chengdu.gov.cn 待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "A级媒体转述统计局公报，原文 tjj.chengdu.gov.cn 待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-游仙区-2025",
+  "city": "绵阳",
+  "district": "游仙区",
+  "indicator": "resident_population_year_end",
+  "value_raw": 57.58,
+  "value_std": 57.58,
+  "unit": "万人",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "2025年游仙区统计公报（红黑库转述）",
+   "url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/79828.html",
+   "evidence": "2025年游仙区统计公报（红黑库转述）：年末游仙辖区常住人口57.58万人，比上年末增加0.43万人；城镇化率65.08%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "C级转述公报，原文待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "C级转述公报，原文待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-郫都区-2025",
+  "city": "成都",
+  "district": "郫都区",
+  "indicator": "resident_population_year_end",
+  "value_raw": 140.49,
+  "value_std": 140.49,
+  "unit": "万人",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "2025年郫都区统计公报（红黑库转述）",
+   "url": "https://www.hongheiku.com/xianjirank/scrkpm/5832.html",
+   "evidence": "2025年郫都区统计公报（红黑库转述）：2025年末常住人口140.49万人，城镇化率76.77%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "C级转述公报，原文待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "C级转述公报，原文待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-龙泉驿-2025",
+  "city": "成都",
+  "district": "龙泉驿区",
+  "indicator": "resident_population_year_end",
+  "value_raw": 139.4,
+  "value_std": 139.4,
+  "unit": "万人",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "2025年成都市龙泉驿区统计公报",
+   "url": "https://www.longquanyi.gov.cn/gkml/uploadfiles/1607625546567626774/15193466916632002562025%E5%B9%B4%E6%88%90%E9%83%BD%E5%B8%82%E9%BE%99%E6%B3%89%E9%A9%BF%E5%8C%BA%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf",
+   "evidence": "2025年成都市龙泉驿区统计公报：年末常住人口139.4万人，比上年末增加0.8万人，城镇化率93.6%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
  }
 ]

@@ -43,10 +43,15 @@ class PopulationTests(unittest.TestCase):
     def test_chengdu_district_populations(self):
         districts = {r["district"]: r["value_raw"] for r in RECORDS
                      if r["city"] == "成都" and r.get("district")}
-        self.assertEqual({"郫都区": None, "成华区": 142.4, "青羊区": 98.3,
-                          "锦江区": 92.6, "武侯区": 193.0},
-                         {k: districts.get(k) for k in
-                          ("郫都区", "成华区", "青羊区", "锦江区", "武侯区")})
+        for known, value in {"成华区": 142.4, "青羊区": 98.3, "锦江区": 92.6,
+                             "武侯区": 193.0, "龙泉驿区": 139.4}.items():
+            self.assertAlmostEqual(value, districts.get(known), places=1)
+        self.assertGreaterEqual(len(districts), 6)  # 郫都/成华/青羊/锦江/武侯/龙泉驿
+
+    def test_chengdu_city_two_periods(self):
+        periods = sorted({r["stat_period"] for r in RECORDS if r["city"] == "成都"
+                          and r["district"] is None})
+        self.assertEqual(["2024", "2025"], periods)
 
     def test_shenzhen_growth_verifiable(self):
         sz2024 = next(r for r in RECORDS if r["city"] == "深圳" and r["stat_period"] == "2024")
