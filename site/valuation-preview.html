@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>保守估值研究预览 · 成都</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0d1117; color: #e6edf3;
+         font: 14px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  header { padding: 20px 28px; background: #010409; border-bottom: 1px solid #30363d; }
+  h1 { font-size: 18px; margin: 0 0 6px; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 10px;
+           background: #2d2616; color: #e3b341; font-size: 12px; }
+  main { max-width: 860px; margin: 24px auto; padding: 0 20px; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 8px;
+          padding: 16px 20px; margin-bottom: 16px; }
+  .answer { font-size: 20px; font-weight: 700; color: #3fb950; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: right; padding: 6px 10px; border-bottom: 1px solid #21262d; }
+  th:first-child, td:first-child { text-align: left; }
+  .neg { color: #3fb950; } .pos { color: #f85149; } .muted { color: #8b949e; }
+  .caveats li { margin: 4px 0; color: #8b949e; }
+  .err { color: #f85149; padding: 40px; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>保守估值研究预览 · 成都</h1>
+  <span class="badge">research_preview · 非正式估值</span>
+</header>
+<main>
+  <div id="content"><p class="muted" style="padding:40px;text-align:center">读取中…</p></div>
+</main>
+<script>
+const URL = "../data/summary/valuation-preview-chengdu.json";
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function fmt(n){ return Number(n).toLocaleString("zh-CN", {maximumFractionDigits: 0}); }
+function render(p){
+  const rows = p.yield_sensitivity.map(r => {
+    const dev = r.deal_price_to_value_deviation * 100;
+    return `<tr><td>${(r.assumed_gross_yield*100).toFixed(1)}%</td>
+      <td>${fmt(r.conservative_value_per_sqm)}</td>
+      <td class="${dev < 0 ? "neg" : "pos"}">${dev > 0 ? "+" : ""}${dev.toFixed(1)}%</td></tr>`;
+  }).join("");
+  document.getElementById("content").innerHTML = `
+    <div class="card">
+      <div class="answer">${esc(p.question_one_answer)}</div>
+      <p class="muted">成交价 ${fmt(p.inputs.deal_price_avg_sqm.value)} 元/㎡（${esc(p.inputs.deal_price_avg_sqm.note)}）
+      ÷ 保守估值 ${fmt(p.conservative_value_per_sqm)} 元/㎡（年化租金 ${fmt(p.annual_rent_per_sqm)} ÷ 假设 ${p.inputs.assumed_gross_yield.value*100}%）</p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">收益率敏感性（裁决用）</h3>
+      <table><thead><tr><th>假设毛租金回报率</th><th>保守估值（元/㎡）</th><th>成交价偏离</th></tr></thead>
+      <tbody>${rows}</tbody></table>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">输入数据质量</h3>
+      <p class="muted">租金：${esc(p.inputs.monthly_rent_avg_sqm.note)}（A级官方公示，${p.inputs.monthly_rent_avg_sqm.value} 元/㎡·月）<br>
+      成交价：${esc(p.inputs.deal_price_avg_sqm.note)}（C级监测）<br>
+      收益率：${esc(p.inputs.assumed_gross_yield.note)}</p>
+      <ul class="caveats">${p.caveats.map(c => `<li>${esc(c)}</li>`).join("")}</ul>
+    </div>`;
+}
+fetch(URL, {cache: "no-store"})
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(render)
+  .catch(e => { document.getElementById("content").innerHTML =
+    `<div class="err">无法读取估值预览数据（${esc(e.message)}）<br>
+     请先运行 python scripts/valuation_preview_chengdu.py</div>`; });
+</script>
+</body>
+</html>
