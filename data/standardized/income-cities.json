@@ -289,5 +289,67 @@
   "revision": 1,
   "supersedes": null,
   "notes": "行政区级收入首例；成都市辖区收入序列可从此类区政府公报逐区补录"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-郑州-2024-resident",
+  "city": "郑州",
+  "district": null,
+  "indicator": "resident_income_per_capita",
+  "value_raw": 45994.2,
+  "value_std": 45994.2,
+  "unit": "元",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "郑州市2024年国民经济和社会发展统计公报（m12333转述）",
+   "url": "https://m12333.cn/policy/pykzr.html",
+   "evidence": "郑州市2024年公报：全年居民人均可支配收入45994.2元，增长5.0%；城镇50494.3元，农村31932.5元"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "B级转述，公报原文 tjj.zhengzhou.gov.cn 待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "全体口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-郑州-2024-urban",
+  "city": "郑州",
+  "district": null,
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 50494.3,
+  "value_std": 50494.3,
+  "unit": "元",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "郑州市2024年统计公报（同上报源）",
+   "url": "https://m12333.cn/policy/pykzr.html",
+   "evidence": "郑州市2024年公报：城镇居民人均可支配收入50494.3元，增长3.6%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "城镇口径"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "城镇口径，与全体记录分离"
  }
 ]

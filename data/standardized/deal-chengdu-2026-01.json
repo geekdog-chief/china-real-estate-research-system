@@ -1,0 +1,33 @@
+[
+ {
+  "schema_version": "1.0",
+  "record_id": "deal-chengdu-2026-01-avg",
+  "city": "成都",
+  "district": null,
+  "indicator": "secondhand_residential_deal_price_avg",
+  "value_raw": 12200,
+  "value_std": 12200.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-01",
+  "published_at": "2026-01-15",
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "克而瑞监测（澎湃新闻转述）",
+   "url": "https://www.thepaper.cn/newsDetail_forward_32389935",
+   "evidence": "澎湃《2025年哪个城市卖房最多？成都！》：「目前成都二手房成交均价1.22万元/平方米，较2025年年初下跌约2000元/平方米」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "C级机构监测经A级媒体转述；贝壳B级板块数据为后续主源"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "监测口径非全量备案；与挂牌价分离；估值偏离度计算的分子候选"
+ }
+]
