@@ -27,6 +27,7 @@ NBS_SCHEMAS = {
     "current": ROOT / "data/schema/nbs-resale-price-index.schema.json",
 }
 ADMIN_SCHEMA = ROOT / "data/reference/administrative-areas.schema.json"
+OBS_SCHEMA = ROOT / "data/schema/observation.schema.json"
 
 
 def detect_nbs_format(payload):
@@ -73,7 +74,9 @@ def admin_area_data_files():
 def main():
     validators = {name: load_validator(path) for name, path in NBS_SCHEMAS.items()}
     admin_validator = load_validator(ADMIN_SCHEMA)
+    obs_validator = load_validator(OBS_SCHEMA)
     print(f"schema ok: {ADMIN_SCHEMA.relative_to(ROOT)}")
+    print(f"schema ok: {OBS_SCHEMA.relative_to(ROOT)}")
     for path in NBS_SCHEMAS.values():
         print(f"schema ok: {path.relative_to(ROOT)}")
 
@@ -90,6 +93,11 @@ def main():
     for area_file in area_files:
         admin_validator.validate(json.loads(area_file.read_text(encoding="utf-8-sig")))
         print(f"area data ok (schema): {area_file.name}")
+    standardized = ROOT / "data/standardized"
+    if standardized.exists():
+        for obs_file in sorted(standardized.glob("*.json")):
+            obs_validator.validate(json.loads(obs_file.read_text(encoding="utf-8-sig")))
+            print(f"observation ok (schema): {obs_file.name}")
     print("JSON Schema contracts passed.")
 
 
