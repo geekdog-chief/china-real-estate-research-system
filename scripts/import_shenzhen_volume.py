@@ -1,86 +1,108 @@
-"""深圳官方二手房成交量导入器（阶段二首个 A 级管道）。
+"""深圳官方二手房成交量导入器（v2，按真实接口字段重写）。
 
 数据源：深圳市政府数据开放平台「二手房成交信息（按日统计）」
-数据集 ID 29200_01903513，数源单位深圳市住房和建设局，按日更新，
-无条件开放。API 需注册申请密钥——从环境变量 SZ_OPEN_DATA_KEY 读取，
-禁止硬编码（宪法 E3）。
+数据集 ID 29200_01903513，数源单位深圳市住房和建设局，按日更新。
+接口实测字段（2026-12-17 用户实测返回）：
+  TJ_DATE(yyyy-MM-dd), CJ_NUM(套), CJ_AREA(㎡),
+  ZONE(全市/南山/宝安/…), HOUSE_USAGE2(住宅/商业/办公/其他/全部)
+鉴权：appKey 为请求参数（官方请求示例参数名 appKey，大小写敏感）。
 
-口径：观测 Schema 的 stat_period 为月度粒度（宪法 8.2），导入器将
-官方按日行聚合为月度成交量（求和规则写入 notes，可复算）。
-输出：data/standardized/shenzhen-volume-YYYY-MM.json，观测记录数组，
-trust_tier=A，coverage=COMPLETE（全市口径），review_status=pending
-（首批数据须人工核对样本后转 approved）。
+口径纪律：
+- 只取 HOUSE_USAGE2=「住宅」；
+- ZONE=「全市」为市级汇总行，与各区分行平行存在，**不得跨 ZONE 求和**
+  （双计陷阱），市级记录 district=null，区级记录 district=ZONE；
+- 观测 Schema 月度粒度：按 (月, ZONE) 聚合求和，规则写入 notes 可复算。
+输出 A 级 COMPLETE pending 观测记录。
 """
 import hashlib
 import json
 import os
 from datetime import date
 from pathlib import Path
-import sys
+import time
+import urllib.error
 import urllib.request
 
 DATASET_ID = "29200_01903513"
 API_PATH = ("https://opendata.sz.gov.cn/api/29200_01903513/1/service.xhtml"
-            "?page=1&rows=500")  # 官方请求示例参数名为 appKey（大写K），大小写敏感
+            "?page={page}&rows={rows}")
+PAGE_SIZE = 1000  # 官方上限每页10000，取1000避免单次过大
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def fetch_rows(api_key):
-    """调用开放平台接口。需要合法注册密钥；无密钥直接报错退出。"""
+def _open(url):
+    """先试 GET，405/400 时改 POST（平台测试页默认 post）。"""
+    try:
+        with urllib.request.urlopen(url, timeout=30) as response:
+            return response.read()
+    except urllib.error.HTTPError as error:
+        if error.code in (400, 405):
+            request = urllib.request.Request(url, method="POST")
+            with urllib.request.urlopen(request, timeout=30) as response:
+                return response.read()
+        raise
+
+
+def fetch_all_rows(api_key):
     if not api_key:
-        raise SystemExit("缺少 SZ_OPEN_DATA_KEY 环境变量；请到 "
-                           "opendata.sz.gov.cn 注册申请数据集 API 密钥")
-    url = API_PATH + "&appKey=" + api_key
-    with urllib.request.urlopen(url, timeout=30) as response:
-        payload = json.loads(response.read().decode("utf-8"))
-    rows = payload.get("data") or payload.get("rows") or []
-    if not rows:
-        raise SystemExit(f"接口返回空数据：{payload}")
+        raise SystemExit("缺少 SZ_OPEN_DATA_KEY 环境变量；平台个人中心获取 appKey")
+    rows, page, total = [], 1, None
+    while total is None or len(rows) < total:
+        url = (API_PATH.format(page=page, rows=PAGE_SIZE)
+               + "&appKey=" + api_key)
+        payload = json.loads(_open(url).decode("utf-8"))
+        data = payload.get("data") or []
+        if total is None:
+            total = payload.get("total", 0)
+            if not total:
+                raise SystemExit(f"接口返回 total=0：{payload}")
+        rows.extend(data)
+        page += 1
+        time.sleep(0.2)  # 温和限速
     return rows
 
 
-def _iso_day(row):
-    day = str(row.get("日期") or row.get("date") or row.get("rq") or "")
-    if len(day) == 8 and day.isdigit():
-        return f"{day[:4]}-{day[4:6]}-{day[6:]}"
-    return day
-
-
 def rows_to_monthly_records(rows, collected_at=None):
-    """官方按日行 → 月度聚合记录（求和规则，可复算）。"""
+    """官方按日行 → (月, ZONE) 聚合。只取住宅；全市行不跨 ZONE 求和。"""
     collected_at = collected_at or date.today().isoformat()
     monthly = {}
     for row in rows:
-        day = _iso_day(row)
+        if row.get("HOUSE_USAGE2") != "住宅":
+            continue
+        day = str(row.get("TJ_DATE") or "")
         month = day[:7]
-        count = row.get("套数") or row.get("count") or row.get("ts") or 0
-        monthly.setdefault(month, {"total": 0, "days": 0})
-        monthly[month]["total"] += int(count)
-        monthly[month]["days"] += 1
+        zone = row.get("ZONE") or "全市"
+        count = int(row.get("CJ_NUM") or 0)
+        monthly.setdefault((month, zone), 0)
+        monthly[(month, zone)] += count
     records = []
-    for month in sorted(monthly):
-        total = monthly[month]["total"]
+    for (month, zone) in sorted(monthly):
+        total = monthly[(month, zone)]
         record_id = hashlib.sha256(
-            f"sz-volume-{month}-{total}".encode("utf-8")).hexdigest()[:16]
+            f"sz-residential-{month}-{zone}-{total}".encode("utf-8")
+        ).hexdigest()[:16]
         records.append({
             "schema_version": "1.0",
             "record_id": record_id,
-            "city": "深圳", "district": None,
-            "indicator": "secondhand_deal_count_monthly",
+            "city": "深圳",
+            "district": None if zone == "全市" else zone,
+            "indicator": "secondhand_residential_deal_count_monthly",
             "value_raw": total, "value_std": float(total),
             "unit": "套", "stat_period": month,
             "published_at": None,
             "collected_at": collected_at,
             "source": {"name": "深圳市政府数据开放平台·二手房成交信息（按日统计）",
                        "url": "https://opendata.sz.gov.cn/data/dataSet/toDataDetails/29200_01903513",
-                       "evidence": f"数据集 {DATASET_ID}；聚合规则=当月各日套数求和"},
+                       "evidence": f"数据集 {DATASET_ID}；筛选 HOUSE_USAGE2=住宅；"
+                                   f"ZONE={zone}；聚合规则=当月各日求和"},
             "trust_tier": "A", "coverage_type": "COMPLETE",
             "review_status": "pending",
             "review_log": [{"step": "import", "by": "shenzhen-importer",
-                            "note": "A级官方接口直采；按日聚合为月度；"
+                            "note": "A级官方接口直采；全市行与区行平行不跨区求和；"
                                     "人工核对样本后转 approved"}],
             "revision": 1, "supersedes": None,
-            "notes": "全市口径；聚合规则=当月各日套数求和，可复算；"
+            "notes": "住宅口径（已排除商业/办公/其他/全部）；"
+                     "聚合规则=当月各日 CJ_NUM 求和，可复算；"
                      "官方量数据与任何 B/C 级价格数据不混算单价",
         })
     return records
@@ -88,13 +110,16 @@ def rows_to_monthly_records(rows, collected_at=None):
 
 def main():
     api_key = os.environ.get("SZ_OPEN_DATA_KEY", "")
-    rows = fetch_rows(api_key)
+    rows = fetch_all_rows(api_key)
     records = rows_to_monthly_records(rows)
-    month = records[0]["stat_period"]
-    out = ROOT / "data/standardized/shenzhen-volume-{0}.json".format(month)
+    months = sorted({r["stat_period"] for r in records})
+    out = ROOT / "data/standardized/shenzhen-residential-{0}.json".format(
+        months[-1])
     out.write_text(json.dumps(records, ensure_ascii=False, indent=1),
                    encoding="utf-8")
-    print(f"导入 {len(records)} 条月度记录 → {out.relative_to(ROOT)}")
+    print(f"原始 {len(rows)} 行 → {len(records)} 条月度记录 "
+          f"（{len(months)} 个月，{months[0]} 至 {months[-1]}）"
+          f" → {out.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
