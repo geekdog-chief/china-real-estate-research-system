@@ -11,28 +11,28 @@ DOCS = ROOT / "docs"
 POCS = {
     "POC_SHANGHAI_2026-12-17.md": [
         "https://www.fangdi.com.cn/",
-        "二手房备案系统",
+        "便民查询",
         "2025-08-14",          # 链家隐藏成交价时点
-        "可导入",
+        "待验证",
         "仅参考",
     ],
     "POC_GUANGZHOU_2026-12-17.md": [
         "https://zfcj.gz.gov.cn/zfcj/fyxx/surplusHouseDetail/",
         "不得用作二手房成交依据",
         "拟转让价格",
-        "可导入",
+        "挂牌价格",
     ],
     "POC_SHENZHEN_2026-12-17.md": [
-        "zjj.sz.gov.cn",
-        "只有「量」没有「价」",
+        "opendata.sz.gov.cn",
+        "量与价必须分开",
         "参考价≠成交价",
-        "可导入",
+        "可导入（优先）",
     ],
     "POC_CHONGQING_2026-12-17.md": [
         "已隐藏",
-        "NULL",
-        "待核实",
-        "zfcxjw.cq.gov.cn",
+        "不断言缺失",
+        "待验证",
+        "data.cq.gov.cn",
     ],
 }
 
