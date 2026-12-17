@@ -125,6 +125,7 @@ def main():
     months = sorted({r["stat_period"] for r in records})
     out = ROOT / "data/standardized/shenzhen-residential-{0}.json".format(
         months[-1])
+    out.parent.mkdir(parents=True, exist_ok=True)  # 首次运行目录可能不存在
     out.write_text(json.dumps(records, ensure_ascii=False, indent=1),
                    encoding="utf-8")
     print(f"原始 {len(rows)} 行 → {len(records)} 条月度记录 "
