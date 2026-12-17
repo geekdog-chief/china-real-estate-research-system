@@ -26,7 +26,7 @@ class IncomeTests(unittest.TestCase):
                 self.validator.validate(record)
 
     def test_six_cities_present(self):
-        self.assertEqual({"北京", "上海", "广州", "深圳", "重庆", "成都", "郑州"}, PRESENT)
+        self.assertEqual({"北京", "上海", "广州", "深圳", "重庆", "成都", "郑州", "厦门", "青岛"}, PRESENT)
 
     def test_guangzhou_has_both_calibers(self):
         indicators = {r["indicator"] for r in RECORDS if r["city"] == "广州"}
@@ -42,7 +42,7 @@ class IncomeTests(unittest.TestCase):
         self.assertIn("城镇口径", gz["notes"])
 
     def test_six_cities_absent_not_fabricated(self):
-        for city in ("青岛", "厦门", "温州", "绵阳"):
+        for city in ("温州", "绵阳"):
             self.assertNotIn(city, PRESENT)
 
     def test_chengdu_present_multi_caliber(self):
@@ -55,6 +55,13 @@ class IncomeTests(unittest.TestCase):
         pidu = next(r for r in RECORDS if r.get("district") == "郫都区")
         self.assertEqual(52124, pidu["value_raw"])
         self.assertEqual(pidu["city"], "成都")
+
+    def test_chengdu_five_districts_2025_urban(self):
+        districts = {r["district"]: r["value_raw"] for r in RECORDS
+                     if r["city"] == "成都" and r["stat_period"] == "2025"
+                     and "urban" in r["indicator"]}
+        self.assertEqual({"锦江区": 63100, "武侯区": 63501,
+                          "青羊区": 62762, "双流区": 61989}, districts)
 
     def test_median_not_faked(self):
         for record in RECORDS:

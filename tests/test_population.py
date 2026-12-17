@@ -13,7 +13,7 @@ spec.loader.exec_module(vjs)
 RECORDS = json.loads(
     (ROOT / "data/standardized/population-cities.json").read_text(encoding="utf-8"))
 PRESENT = {r["city"] for r in RECORDS}
-ABSENT = ["郑州", "青岛", "厦门", "温州", "绵阳"]
+ABSENT = ["郑州", "青岛", "温州"]
 
 
 class PopulationTests(unittest.TestCase):
@@ -26,13 +26,26 @@ class PopulationTests(unittest.TestCase):
             with self.subTest(record=record["record_id"]):
                 self.validator.validate(record)
 
-    def test_six_cities_two_shenzhen_periods(self):
-        self.assertEqual({"北京", "上海", "广州", "深圳", "成都", "重庆"}, PRESENT)
+    def test_eight_cities_two_shenzhen_periods(self):
+        self.assertEqual({"北京", "上海", "广州", "深圳", "成都", "重庆",
+                          "厦门", "绵阳"}, PRESENT)
         self.assertEqual(2, sum(1 for r in RECORDS if r["city"] == "深圳"))
+
+    def test_mianyang_census_linkage(self):
+        my = next(r for r in RECORDS if r["city"] == "绵阳")
+        self.assertEqual(492.2, my["value_std"])
 
     def test_absent_cities_not_fabricated(self):
         for city in ABSENT:
             self.assertNotIn(city, PRESENT)
+
+    def test_chengdu_district_populations(self):
+        districts = {r["district"]: r["value_raw"] for r in RECORDS
+                     if r["city"] == "成都" and r.get("district")}
+        self.assertEqual({"郫都区": None, "成华区": 142.4, "青羊区": 98.3,
+                          "锦江区": 92.6, "武侯区": 193.0},
+                         {k: districts.get(k) for k in
+                          ("郫都区", "成华区", "青羊区", "锦江区", "武侯区")})
 
     def test_shenzhen_growth_verifiable(self):
         sz2024 = next(r for r in RECORDS if r["city"] == "深圳" and r["stat_period"] == "2024")

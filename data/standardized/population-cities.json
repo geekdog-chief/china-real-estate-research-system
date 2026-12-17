@@ -215,5 +215,191 @@
   "revision": 1,
   "supersedes": null,
   "notes": "年末常住人口；深圳2024→2025差分=+25.90万，已可验证"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-成华区-2025",
+  "city": "成都",
+  "district": "成华区",
+  "indicator": "resident_population_year_end",
+  "value_raw": 142.4,
+  "value_std": 142.4,
+  "unit": "万人",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "成都市成华区2025年统计公报",
+   "url": "https://www.chenghua.gov.cn/chqrmzf/c169545/2026-05/14/content_216707f584954c059e6e2caeee8ae561.shtml",
+   "evidence": "成都市成华区2025年统计公报：年末全区常住人口142.4万人，城镇化率100%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-青羊区-2025",
+  "city": "成都",
+  "district": "青羊区",
+  "indicator": "resident_population_year_end",
+  "value_raw": 98.3,
+  "value_std": 98.3,
+  "unit": "万人",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "青羊区2025年统计公报（红黑人口库转述）",
+   "url": "https://www.hongheiku.com/lishishuju/28166.html",
+   "evidence": "青羊区2025年统计公报（红黑人口库转述）：常住人口98.3万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "C级转述公报，区政府原文待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "C级转述公报，区政府原文待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-锦江区-2024",
+  "city": "成都",
+  "district": "锦江区",
+  "indicator": "resident_population_year_end",
+  "value_raw": 92.6,
+  "value_std": 92.6,
+  "unit": "万人",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "锦江区2024年统计公报（红黑人口库转述）",
+   "url": "https://www.hongheiku.com/lishishuju/22518.html",
+   "evidence": "锦江区2024年统计公报（红黑人口库转述）：常住人口92.6万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "C级转述公报，区政府原文待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "C级转述公报，区政府原文待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-武侯区-2025",
+  "city": "成都",
+  "district": "武侯区",
+  "indicator": "resident_population_year_end",
+  "value_raw": 193.0,
+  "value_std": 193.0,
+  "unit": "万人",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "武侯区宏观数据（gotohui汇总）",
+   "url": "https://www.gotohui.com/area/2891",
+   "evidence": "武侯区宏观数据（gotohui汇总）：常住人口193.00万人（2025）"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "B级汇总站，公报原文待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "B级汇总站，公报原文待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-厦门-2024",
+  "city": "厦门",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 532.7,
+  "value_std": 532.7,
+  "unit": "万人",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "厦门市2024年公报（央广网发布）",
+   "url": "https://xm.cnr.cn/yw/20250326/t20250326_527112613.shtml",
+   "evidence": "厦门市2024年公报（央广网发布）：全市常住人口532.70万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-绵阳-2024",
+  "city": "绵阳",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 492.2,
+  "value_std": 492.2,
+  "unit": "万人",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "绵阳市2024年人口数据（红黑人口库据《统计公报2024+统计年鉴2025》）",
+   "url": "https://www.hongheiku.com/lishishuju/20629.html",
+   "evidence": "绵阳市2024年人口数据（红黑人口库据《统计公报2024+统计年鉴2025》）：2024年绵阳市常住人口总数为492.2万人，城镇化率56.93%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "C级转述，公报原文 tjj.my.gov.cn 待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "C级转述，公报原文 tjj.my.gov.cn 待补"
  }
 ]

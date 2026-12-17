@@ -351,5 +351,315 @@
   "revision": 1,
   "supersedes": null,
   "notes": "城镇口径，与全体记录分离"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-锦江-2025-urban",
+  "city": "成都",
+  "district": "锦江区",
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 63100,
+  "value_std": 63100.0,
+  "unit": "元",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "2025年成都市锦江区统计公报",
+   "url": "https://www.cdjinjiang.gov.cn/gkml/gmjjhshfztjxx/1512454699045879808.shtml",
+   "evidence": "2025年成都市锦江区统计公报：全年城镇居民人均可支配收入63100元，增长4.7%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-武侯-2025-urban",
+  "city": "成都",
+  "district": "武侯区",
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 63501,
+  "value_std": 63501.0,
+  "unit": "元",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "2025年成都市武侯区统计公报",
+   "url": "https://www.cdwh.gov.cn/gkml/gmjjhshfztjxx/1516022894331691008.shtml",
+   "evidence": "2025年成都市武侯区统计公报：全年城镇居民人均可支配收入63501元，增长4.9%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-武侯-2024-urban",
+  "city": "成都",
+  "district": "武侯区",
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 60535,
+  "value_std": 60535.0,
+  "unit": "元",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "2024年成都市武侯区统计公报",
+   "url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/64372.html",
+   "evidence": "2024年成都市武侯区统计公报：全年城镇居民人均可支配收入60535元，增长5%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "hongheiku转述公报，区政府原文待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "hongheiku转述公报，区政府原文待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-青羊-2025-urban",
+  "city": "成都",
+  "district": "青羊区",
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 62762,
+  "value_std": 62762.0,
+  "unit": "元",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "青羊区2025年统计公报",
+   "url": "https://maptable.com/tjgb/2025/成都市/青羊区/report/cheng-du-shi-qing-yang-qu-2025-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao",
+   "evidence": "青羊区2025年统计公报：全年城镇居民人均可支配收入62762元，增长4.8%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "Maptable转载公报，区政府原文待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "Maptable转载公报，区政府原文待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-双流-2025-urban",
+  "city": "成都",
+  "district": "双流区",
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 61989,
+  "value_std": 61989.0,
+  "unit": "元",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "2025年成都市双流区统计公报",
+   "url": "https://www.shuangliu.gov.cn/gkml/uploadfiles/1607625547058360337/15073726550182461442025%E5%B9%B4%E6%88%90%E9%83%BD%E5%B8%82%E5%8F%8C%E6%B5%81%E5%8C%BA%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf",
+   "evidence": "2025年成都市双流区统计公报：全区城镇居民人均可支配收入61989元，增长4.3%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-深圳-2025-resident",
+  "city": "深圳",
+  "district": null,
+  "indicator": "resident_income_per_capita",
+  "value_raw": 84945,
+  "value_std": 84945.0,
+  "unit": "元",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "深圳市2025年统计公报",
+   "url": "https://tjj.sz.gov.cn/zwgk/zfxxgkml/tjsj/tjgb/content/post_12803919.html",
+   "evidence": "深圳市2025年统计公报：全年全市居民人均可支配收入84945元，增长4.7%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-厦门-2024-resident",
+  "city": "厦门",
+  "district": null,
+  "indicator": "resident_income_per_capita",
+  "value_raw": 74249,
+  "value_std": 74249.0,
+  "unit": "元",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "厦门市2024年国民经济和社会发展统计公报（央广网发布）",
+   "url": "https://xm.cnr.cn/yw/20250326/t20250326_527112613.shtml",
+   "evidence": "厦门市2024年国民经济和社会发展统计公报（央广网发布）：2024年我市全体居民人均可支配收入74249元，同比增长4.5%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-厦门-2024-urban",
+  "city": "厦门",
+  "district": null,
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 76118,
+  "value_std": 76118.0,
+  "unit": "元",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "厦门市2024年公报",
+   "url": "https://xm.cnr.cn/yw/20250326/t20250326_527112613.shtml",
+   "evidence": "厦门市2024年公报：全年城镇居民人均可支配收入76118元，比上年增长4.4%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-青岛-2024-resident",
+  "city": "青岛",
+  "district": null,
+  "indicator": "resident_income_per_capita",
+  "value_raw": 59922,
+  "value_std": 59922.0,
+  "unit": "元",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "青岛市2024年国民经济和社会发展统计公报",
+   "url": "https://m12333.cn/policy/pyrzw.html",
+   "evidence": "青岛市2024年国民经济和社会发展统计公报：全年全市居民人均可支配收入59922元，比上年增长5.2%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "B级转述公报，原文 tjj.qingdao.gov.cn 待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "B级转述公报，原文 tjj.qingdao.gov.cn 待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-青岛-2024-urban",
+  "city": "青岛",
+  "district": null,
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 68813,
+  "value_std": 68813.0,
+  "unit": "元",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "青岛市2024年公报",
+   "url": "https://m12333.cn/policy/pyrzw.html",
+   "evidence": "青岛市2024年公报：全年城镇居民人均可支配收入68813元，增长4.7%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "B级转述公报，原文待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "B级转述公报，原文待补"
  }
 ]
