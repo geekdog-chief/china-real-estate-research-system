@@ -13,7 +13,7 @@ spec.loader.exec_module(vjs)
 RECORDS = json.loads(
     (ROOT / "data/standardized/population-cities.json").read_text(encoding="utf-8"))
 PRESENT = {r["city"] for r in RECORDS}
-ABSENT = ["郑州", "青岛"]
+ABSENT = []  # 11城全覆盖后无缺席城市
 
 
 class PopulationTests(unittest.TestCase):
@@ -26,9 +26,10 @@ class PopulationTests(unittest.TestCase):
             with self.subTest(record=record["record_id"]):
                 self.validator.validate(record)
 
-    def test_nine_cities_two_shenzhen_periods(self):
+    def test_all_eleven_cities_present(self):
         self.assertEqual({"北京", "上海", "广州", "深圳", "成都", "重庆",
-                          "厦门", "绵阳", "温州"}, PRESENT)
+                          "郑州", "青岛", "厦门", "温州", "绵阳"}, PRESENT)
+        self.assertEqual(0, len(ABSENT))
         self.assertEqual(2, sum(1 for r in RECORDS if r["city"] == "深圳"))
 
     def test_mianyang_census_linkage(self):

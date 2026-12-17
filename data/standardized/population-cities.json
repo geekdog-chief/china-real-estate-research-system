@@ -463,5 +463,160 @@
   "revision": 1,
   "supersedes": null,
   "notes": "NA级聚合站转述公报，原文待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-郑州-2024",
+  "city": "郑州",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 1308.6,
+  "value_std": 1308.6,
+  "unit": "万人",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "郑州市2024年国民经济和社会发展统计公报",
+   "url": "https://tjj.zhengzhou.gov.cn/tjgb/9230847.jhtml",
+   "evidence": "郑州市2024年国民经济和社会发展统计公报：年末全市常住人口1308.6万人，城镇化率81%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-郑州-2025",
+  "city": "郑州",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 1313.8,
+  "value_std": 1313.8,
+  "unit": "万人",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "郑州市2025年统计公报（红黑库转述）",
+   "url": "https://tjgb.hongheiku.com/djs/69360.html",
+   "evidence": "郑州市2025年统计公报（红黑库转述）：2025年年末全市常住人口1313.8万人，比上年增加5.2万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "C级转述公报，原文待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "C级转述公报，原文待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-青岛-2024",
+  "city": "青岛",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 1044.25,
+  "value_std": 1044.25,
+  "unit": "万人",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "2024年青岛市统计公报（新华网发布）",
+   "url": "https://www.sd.news.cn/20250409/d093b2d861a243c9a8560f384aab28c8/c.html",
+   "evidence": "2024年青岛市统计公报（新华网发布）：2024年末全市常住人口1044.25万人，比上年增加7.10万人，城镇化率78.87%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-青岛-2025",
+  "city": "青岛",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 1051.55,
+  "value_std": 1051.55,
+  "unit": "万人",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "青岛市2025年统计公报（红黑库转述）",
+   "url": "https://tjgb.hongheiku.com/djs/68442.html",
+   "evidence": "青岛市2025年统计公报（红黑库转述）：年末全市常住人口1051.55万人，比上年增加7.30万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "C级转述公报，原文待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "C级转述公报，原文待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-李沧区-2024",
+  "city": "青岛",
+  "district": "李沧区",
+  "indicator": "resident_population_year_end",
+  "value_raw": 78.03,
+  "value_std": 78.03,
+  "unit": "万人",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "李沧区2024年统计公报（Maptable转载）",
+   "url": "https://maptable.com/tjgb/2024/青岛市/李沧区/report/qing-dao-shi-2024-nian-li-cang-qu-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao",
+   "evidence": "李沧区2024年统计公报（Maptable转载）：年末全区常住人口78.03万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "区级首例（青岛）；NA级转载，区政府原文待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "区级首例（青岛）；NA级转载，区政府原文待补"
  }
 ]

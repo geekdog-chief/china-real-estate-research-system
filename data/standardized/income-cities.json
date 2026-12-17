@@ -754,5 +754,36 @@
   "revision": 1,
   "supersedes": null,
   "notes": "hongheiku转述公报"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-李沧区-2024-urban",
+  "city": "青岛",
+  "district": "李沧区",
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 73323,
+  "value_std": 73323.0,
+  "unit": "元",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "李沧区2024年统计公报",
+   "url": "https://maptable.com/tjgb/2024/青岛市/李沧区/report/qing-dao-shi-2024-nian-li-cang-qu-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao",
+   "evidence": "李沧区2024年统计公报：城镇居民人均可支配收入73323元，比上年增长4.8%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "区级首例（青岛）；NA级转载，原文待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "区级首例（青岛）；NA级转载，原文待补"
  }
 ]
