@@ -196,5 +196,98 @@
   "revision": 1,
   "supersedes": null,
   "notes": "全体口径，与城镇口径记录并行存在，禁止混算"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-成都-2025-resident",
+  "city": "成都",
+  "district": null,
+  "indicator": "resident_income_per_capita",
+  "value_raw": 54363,
+  "value_std": 54363.0,
+  "unit": "元",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "成都市2025年国民经济和社会发展统计公报（新浪财经转述）",
+   "url": "https://finance.sina.cn/2026-04-15/detail-inhupeis3814625.d.html",
+   "evidence": "2025年成都市统计公报：全年全体居民人均可支配收入54363元，比上年增长4.5%；城镇59509元"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "B级转述，公报原文 tjj.chengdu.gov.cn 待补（H-22 部分解决）"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "2025年全体口径；2024年公报仅披露增速未披露绝对值，不反推"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-成都-2024-urban",
+  "city": "成都",
+  "district": null,
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 57023,
+  "value_std": 57023.0,
+  "unit": "元",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "CEIC 成都城镇人均可支配收入（源自成都市统计局）",
+   "url": "https://www.ceicdata.com/zh-hans/china/disposable-income-per-capita-prefecture-level-city-urban/disposable-income-per-capita-urban-sichuan-chengdu",
+   "evidence": "CEIC：成都城镇人均可支配收入2024-12-01为57023.15人民币"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "CEIC数据库（A级，数据源统计局）；数值取整数部分"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "城镇口径；与2025全体记录口径不同，禁止混算"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-郫都区-2024-resident",
+  "city": "成都",
+  "district": "郫都区",
+  "indicator": "resident_income_per_capita",
+  "value_raw": 52124,
+  "value_std": 52124.0,
+  "unit": "元",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "成都市郫都区2024年国民经济和社会发展统计公报（区政府官网PDF）",
+   "url": "https://www.pidu.gov.cn/gkml/uploadfiles/1607625547167412242/14780643288075468802024%E5%B9%B4%E6%88%90%E9%83%BD%E5%B8%82%E9%83%AB%E9%83%BD%E5%8C%BA%E5%9B%BD%E6%B0%91%E7%BB%8F%E6%B5%8E%E5%92%8C%E7%A4%BE%E4%BC%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5.pdf",
+   "evidence": "郫都区2024年公报：全年全体居民人均可支配收入52124元，增长5.0%；城镇57416元，农村35647元"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "区政府官方PDF（S级）；区级粒度首例"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "行政区级收入首例；成都市辖区收入序列可从此类区政府公报逐区补录"
  }
 ]
