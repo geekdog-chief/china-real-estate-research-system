@@ -25,8 +25,14 @@ class IncomeTests(unittest.TestCase):
             with self.subTest(record=record["record_id"]):
                 self.validator.validate(record)
 
-    def test_six_cities_present(self):
-        self.assertEqual({"北京", "上海", "广州", "深圳", "重庆", "成都", "郑州", "厦门", "青岛", "温州"}, PRESENT)
+    def test_eleven_cities_present(self):
+        self.assertEqual({"北京", "上海", "广州", "深圳", "重庆", "成都", "郑州",
+                          "厦门", "青岛", "温州", "绵阳"}, PRESENT)
+
+    def test_mianyang_district_level_only(self):
+        my = [r for r in RECORDS if r["city"] == "绵阳"]
+        self.assertTrue(all(r["district"] for r in my))
+        self.assertFalse(any(r["district"] is None for r in my))
 
     def test_guangzhou_has_both_calibers(self):
         indicators = {r["indicator"] for r in RECORDS if r["city"] == "广州"}
@@ -41,9 +47,6 @@ class IncomeTests(unittest.TestCase):
                   if r["city"] == "广州" and r["indicator"] == "urban_resident_income_per_capita")
         self.assertIn("城镇口径", gz["notes"])
 
-    def test_six_cities_absent_not_fabricated(self):
-        for city in ("绵阳",):
-            self.assertNotIn(city, PRESENT)
 
     def test_wenzhou_two_periods(self):
         periods = sorted({r["stat_period"] for r in RECORDS

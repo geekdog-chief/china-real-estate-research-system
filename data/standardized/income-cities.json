@@ -785,5 +785,98 @@
   "revision": 1,
   "supersedes": null,
   "notes": "区级首例（青岛）；NA级转载，原文待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-安州区-2024-urban",
+  "city": "绵阳",
+  "district": "安州区",
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 47064,
+  "value_std": 47064.0,
+  "unit": "元",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "2024年绵阳市安州区统计公报",
+   "url": "https://www.anzhou.gov.cn/anzhou/c106114/202505/cdff825e655845209cd7a0ad0ccc9d50.shtml",
+   "evidence": "2024年绵阳市安州区统计公报：2024年，城镇居民人均可支配收入47064元，同比增长5.0%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-游仙-2024-urban",
+  "city": "绵阳",
+  "district": "游仙区",
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 55399,
+  "value_std": 55399.0,
+  "unit": "元",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "2024年游仙区统计公报",
+   "url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/66353.html",
+   "evidence": "2024年游仙区统计公报：辖区城镇居民人均可支配收入55399元，增长5.4%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "C级转述公报，原文待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "C级转述公报，原文待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-游仙-2025-urban",
+  "city": "绵阳",
+  "district": "游仙区",
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 56540,
+  "value_std": 56540.0,
+  "unit": "元",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "2025年游仙区统计公报",
+   "url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/79828.html",
+   "evidence": "2025年游仙区统计公报：辖区城镇居民人均可支配收入56540元，增长2.1%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "C级转述公报，原文待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "C级转述公报，原文待补"
  }
 ]

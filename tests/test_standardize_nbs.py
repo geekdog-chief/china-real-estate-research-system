@@ -51,6 +51,18 @@ class StandardizeNbsTests(unittest.TestCase):
         for record in self.all_records:
             self.assertRegex(record["collected_at"], r"^\d{4}-\d{2}-\d{2}$")
 
+    def test_ledger_fallback_marked_not_faked(self):
+        # H-09：台账日期缺失 → 用处理日期并在 review_log 显式标注
+        import datetime
+        path = sorted(AUX.glob("nbs-resale-price-index-*.json"))[0]
+        records = std.standardize_file(path, "")
+        today = datetime.date.today().isoformat()
+        for record in records[:3]:
+            self.assertEqual(today, record["collected_at"])
+            notes = " ".join(entry.get("note", "")
+                             for entry in record["review_log"])
+            self.assertIn("台账缺失", notes)
+
 
 if __name__ == "__main__":
     unittest.main()

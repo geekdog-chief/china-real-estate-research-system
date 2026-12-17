@@ -11,6 +11,7 @@ docs/OBSERVATION-SCHEMA-NBS-MAPPING.md 映射为观测记录：
 输出：data/standardized/nbs-price-index.json（记录数组，自动进 Schema 校验链）。
 """
 import json
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,6 +53,11 @@ def load_release(path):
 
 
 def standardize_file(path, collected_at):
+    fallback_note = ""
+    if not collected_at:
+        # H-09：台账日期缺失时不得伪装转录日期，用处理日期并标注
+        collected_at = date.today().isoformat()
+        fallback_note = "（台账缺失，采集时间为入库处理时间）"
     base_note, coverage, source, observations = load_release(path)
     records = []
     for month, published, row in observations:
@@ -73,7 +79,8 @@ def standardize_file(path, collected_at):
                 "trust_tier": "A", "coverage_type": "SAMPLE",
                 "review_status": "pending",
                 "review_log": [{"step": "standardize", "by": "standardize_nbs",
-                                "note": "双格式映射；独立复核未声明，保持 pending"}],
+                                "note": "双格式映射；独立复核未声明，保持 pending"
+                                        + fallback_note}],
                 "revision": 1, "supersedes": None,
                 "notes": (coverage + "；" + base_note)[:400],
             })
@@ -84,7 +91,7 @@ def main():
     ledger_dates = _ledger_dates()
     all_records = []
     for path in sorted((ROOT / "data/auxiliary").glob("nbs-resale-price-index-*.json")):
-        collected = ledger_dates.get(path.name) or "2026-12-16"
+        collected = ledger_dates.get(path.name)
         all_records.extend(standardize_file(path, collected))
     out = ROOT / "data/standardized/nbs-price-index.json"
     out.write_text(json.dumps(all_records, ensure_ascii=False, indent=1),
