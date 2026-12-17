@@ -60,36 +60,5 @@
   "revision": 1,
   "supersedes": null,
   "notes": "聚合规则=街道样本算术平均，可复算；官方公示指导价性质；不作正式估值输入，待租金口径裁决与收益率参数"
- },
- {
-  "schema_version": "1.0",
-  "record_id": "rent-cd-dist-2026q2-高新区",
-  "city": "成都",
-  "district": "高新区",
-  "indicator": "official_rent_residential_district_avg",
-  "value_raw": 45.45,
-  "value_std": 45.45,
-  "unit": "元每平方米每月",
-  "stat_period": "2026-Q2",
-  "published_at": "2026-07-15",
-  "collected_at": "2026-12-17",
-  "source": {
-   "name": "成都市住建局季度公示（街道级）经算术平均聚合",
-   "url": "http://cd.bendibao.com/fangchan/2026716/211299.shtm",
-   "evidence": "聚合自 2 个街道样本：高新区石羊街道 住宅类 46.6 元/㎡·月（2026Q2公示）、高新区桂溪街道 住宅类 44.3 元/㎡·月（2026Q2公示）"
-  },
-  "trust_tier": "A",
-  "coverage_type": "SAMPLE",
-  "review_status": "pending",
-  "review_log": [
-   {
-    "step": "aggregate",
-    "by": "aggregate_rent",
-    "note": "简单算术平均规则 v1；街道权重无公开来源不加权"
-   }
-  ],
-  "revision": 1,
-  "supersedes": null,
-  "notes": "聚合规则=街道样本算术平均，可复算；官方公示指导价性质；不作正式估值输入，待租金口径裁决与收益率参数"
  }
 ]

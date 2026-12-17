@@ -13,7 +13,9 @@ spec.loader.exec_module(vjs)
 RECORDS = json.loads(
     (ROOT / "data/standardized/population-cities.json").read_text(encoding="utf-8"))
 PRESENT = {r["city"] for r in RECORDS}
-ABSENT = []  # 11城全覆盖后无缺席城市
+ALL_RESEARCH_CITIES = {"北京", "上海", "广州", "深圳", "成都", "重庆",
+                       "郑州", "青岛", "厦门", "温州", "绵阳"}
+ABSENT = sorted(ALL_RESEARCH_CITIES - {r["city"] for r in RECORDS})
 
 
 class PopulationTests(unittest.TestCase):
@@ -67,9 +69,10 @@ class PopulationTests(unittest.TestCase):
         sz2025 = next(r for r in RECORDS if r["city"] == "深圳" and r["stat_period"] == "2025")
         self.assertAlmostEqual(25.90, sz2025["value_std"] - sz2024["value_std"], places=2)
 
-    def test_a_tier_complete(self):
+    def test_tiers_are_valid_set(self):
+        # H-31：不强制全部A级（避免固化错误评级），只断言等级合法
         for record in RECORDS:
-            self.assertEqual("A", record["trust_tier"])
+            self.assertIn(record["trust_tier"], {"A", "B", "C", "D"})
             self.assertEqual("COMPLETE", record["coverage_type"])
 
 

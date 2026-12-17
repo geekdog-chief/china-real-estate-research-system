@@ -19,8 +19,8 @@ class ValuationPreviewTests(unittest.TestCase):
         self.assertNotIn("formal", json_str(self.preview))
 
     def test_hand_computable(self):
-        self.assertAlmostEqual(42.8, self.preview["inputs"]["monthly_rent_avg_sqm"]["value"], places=1)
-        # (43.38+39.64+46.60)/3 = 43.207... 用脚本实际值
+        # H-33后法定区均值：(43.38+39.57)/2 = 41.475
+        self.assertAlmostEqual(41.48, self.preview["inputs"]["monthly_rent_avg_sqm"]["value"], places=2)
         rent = self.preview["inputs"]["monthly_rent_avg_sqm"]["value"]
         self.assertAlmostEqual(rent * 12, self.preview["annual_rent_per_sqm"], places=2)
         self.assertAlmostEqual(rent * 12 / 0.04,
@@ -44,6 +44,15 @@ class ValuationPreviewTests(unittest.TestCase):
         # 5% 时结论翻转：成交价高于估值
         at5 = next(r for r in table if r["assumed_gross_yield"] == 0.050)
         self.assertGreater(at5["deal_price_to_value_deviation"], 0)
+
+    def test_input_record_provenance(self):
+        # H-32：计算链可追溯到输入记录的质量字段
+        deal_ref = self.preview["inputs"]["deal_price_avg_sqm"]["record_ref"]
+        self.assertEqual("C", deal_ref["trust_tier"])
+        self.assertEqual("pending", deal_ref["review_status"])
+        rent_refs = self.preview["inputs"]["monthly_rent_avg_sqm"]["record_ref"]
+        self.assertTrue(all(r["trust_tier"] == "A" for r in rent_refs))
+        self.assertEqual(2, len(rent_refs))  # 锦江+青羊（高新已排除）
 
     def test_caveats_nonempty(self):
         self.assertGreaterEqual(len(self.preview["caveats"]), 3)

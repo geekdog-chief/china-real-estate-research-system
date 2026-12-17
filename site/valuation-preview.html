@@ -56,8 +56,8 @@ function render(p){
     </div>
     <div class="card">
       <h3 style="margin-top:0">输入数据质量</h3>
-      <p class="muted">租金：${esc(p.inputs.monthly_rent_avg_sqm.note)}（A级官方公示，${p.inputs.monthly_rent_avg_sqm.value} 元/㎡·月）<br>
-      成交价：${esc(p.inputs.deal_price_avg_sqm.note)}（C级监测）<br>
+      <p class="muted">租金：${esc(p.inputs.monthly_rent_avg_sqm.note)}（${p.inputs.monthly_rent_avg_sqm.tier}级，${p.inputs.monthly_rent_avg_sqm.value} 元/㎡·月）<br>
+      成交价：${esc(p.inputs.deal_price_avg_sqm.note)}（${p.inputs.deal_price_avg_sqm.tier}级监测）<br>
       收益率：${esc(p.inputs.assumed_gross_yield.note)}</p>
       <ul class="caveats">${p.caveats.map(c => `<li>${esc(c)}</li>`).join("")}</ul>
     </div>`;

@@ -12,9 +12,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+FUNCTIONAL_DISTRICTS = {"高新区"}  # H-33：功能区不与法定区混合统计
+
+
 def aggregate(rows):
     by_district = {}
     for record in rows:
+        if record["district"] in FUNCTIONAL_DISTRICTS:
+            continue  # 高新区单独观察，不进法定区均值
         by_district.setdefault(record["district"], []).append(record)
     out = []
     for district in sorted(by_district):

@@ -7,21 +7,41 @@
    "value": 12200.0,
    "tier": "C",
    "period": "2026-01",
-   "note": "克而瑞监测（澎湃新闻转述）"
+   "note": "克而瑞监测（澎湃新闻转述）",
+   "record_ref": {
+    "record_id": "deal-chengdu-2026-01-avg",
+    "trust_tier": "C",
+    "review_status": "pending",
+    "coverage_type": "SAMPLE"
+   }
   },
   "monthly_rent_avg_sqm": {
-   "value": 42.8,
+   "value": 41.48,
    "tier": "A",
-   "note": "官方公示 3 区算术平均"
+   "note": "官方公示法定区算术平均（2区，已排除功能区）",
+   "record_ref": [
+    {
+     "record_id": "rent-cd-dist-2026q2-锦江区",
+     "trust_tier": "A",
+     "review_status": "pending",
+     "coverage_type": "SAMPLE"
+    },
+    {
+     "record_id": "rent-cd-dist-2026q2-青羊区",
+     "trust_tier": "A",
+     "review_status": "pending",
+     "coverage_type": "SAMPLE"
+    }
+   ]
   },
   "assumed_gross_yield": {
    "value": 0.04,
    "note": "研究假设（二线区间下限4%），未经批准"
   }
  },
- "annual_rent_per_sqm": 513.6,
- "conservative_value_per_sqm": 12839.999999999998,
- "deal_price_to_value_deviation": -0.0498,
+ "annual_rent_per_sqm": 497.76,
+ "conservative_value_per_sqm": 12444.0,
+ "deal_price_to_value_deviation": -0.0196,
  "interpretation": "成交均价比保守估值低",
  "caveats": [
   "租金三区平均不代表全市12区",
@@ -32,39 +52,39 @@
  "yield_sensitivity": [
   {
    "assumed_gross_yield": 0.03,
-   "conservative_value_per_sqm": 17120.0,
-   "deal_price_to_value_deviation": -0.2874
+   "conservative_value_per_sqm": 16592.0,
+   "deal_price_to_value_deviation": -0.2647
   },
   {
    "assumed_gross_yield": 0.035,
-   "conservative_value_per_sqm": 14674.0,
-   "deal_price_to_value_deviation": -0.1686
+   "conservative_value_per_sqm": 14222.0,
+   "deal_price_to_value_deviation": -0.1422
   },
   {
    "assumed_gross_yield": 0.04,
-   "conservative_value_per_sqm": 12840.0,
-   "deal_price_to_value_deviation": -0.0498
+   "conservative_value_per_sqm": 12444.0,
+   "deal_price_to_value_deviation": -0.0196
   },
   {
    "assumed_gross_yield": 0.045,
-   "conservative_value_per_sqm": 11413.0,
-   "deal_price_to_value_deviation": 0.0689
+   "conservative_value_per_sqm": 11061.0,
+   "deal_price_to_value_deviation": 0.1029
   },
   {
    "assumed_gross_yield": 0.05,
-   "conservative_value_per_sqm": 10272.0,
-   "deal_price_to_value_deviation": 0.1877
+   "conservative_value_per_sqm": 9955.0,
+   "deal_price_to_value_deviation": 0.2255
   },
   {
    "assumed_gross_yield": 0.055,
-   "conservative_value_per_sqm": 9338.0,
-   "deal_price_to_value_deviation": 0.3065
+   "conservative_value_per_sqm": 9050.0,
+   "deal_price_to_value_deviation": 0.348
   },
   {
    "assumed_gross_yield": 0.06,
-   "conservative_value_per_sqm": 8560.0,
-   "deal_price_to_value_deviation": 0.4252
+   "conservative_value_per_sqm": 8296.0,
+   "deal_price_to_value_deviation": 0.4706
   }
  ],
- "question_one_answer": "按研究假设，成都二手住宅成交均价较保守估值低 5.0%"
+ "question_one_answer": "按研究假设，成都二手住宅成交均价较保守估值低 2.0%"
 }

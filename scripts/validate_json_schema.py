@@ -73,6 +73,22 @@ def admin_area_data_files():
                   if not path.name.endswith(".schema.json"))
 
 
+
+def validate_observation_file(path, validator):
+    """单对象文件验证单条；数组文件逐条验证（H-37）。
+
+    规则：数组中出现非 object 元素→报错；空数组→报错（静默跳过不允许）。
+    """
+    payload = json.loads(path.read_text(encoding="utf-8-sig"))
+    items = payload if isinstance(payload, list) else [payload]
+    if not items:
+        raise ValueError(f"{path.name}: 空数组，不符合数据契约")
+    for index, item in enumerate(items):
+        if not isinstance(item, dict):
+            raise ValueError(f"{path.name}: 第 {index + 1} 项不是 object")
+        validator.validate(item)
+
+
 def main():
     validators = {name: load_validator(path) for name, path in NBS_SCHEMAS.items()}
     admin_validator = load_validator(ADMIN_SCHEMA)
@@ -98,7 +114,7 @@ def main():
     standardized = ROOT / "data/standardized"
     if standardized.exists():
         for obs_file in sorted(standardized.glob("*.json")):
-            obs_validator.validate(json.loads(obs_file.read_text(encoding="utf-8-sig")))
+            validate_observation_file(obs_file, obs_validator)
             print(f"observation ok (schema): {obs_file.name}")
     print("JSON Schema contracts passed.")
 

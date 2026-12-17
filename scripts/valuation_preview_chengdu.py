@@ -26,6 +26,7 @@ def build_preview():
     rents = json.loads(
         (ROOT / "data/standardized/rent-chengdu-district-2026q2.json")
         .read_text(encoding="utf-8"))
+    # H-33：聚合输出已排除高新区，此处为法定区均值
     rent_avg = round(sum(r["value_std"] for r in rents) / len(rents), 2)
     estimate = conservative_unit_price(rent_avg, ASSUMED_YIELD, "RESEARCHED")
     deal_price = float(deal["value_raw"])
@@ -37,9 +38,18 @@ def build_preview():
         "inputs": {
             "deal_price_avg_sqm": {"value": deal_price, "tier": "C",
                                    "period": deal["stat_period"],
-                                   "note": deal["source"]["name"]},
+                                   "note": deal["source"]["name"],
+                                   "record_ref": {"record_id": deal["record_id"],
+                                                  "trust_tier": deal["trust_tier"],
+                                                  "review_status": deal["review_status"],
+                                                  "coverage_type": deal["coverage_type"]}},
             "monthly_rent_avg_sqm": {"value": rent_avg, "tier": "A",
-                                     "note": f"官方公示 {len(rents)} 区算术平均"},
+                                     "note": f"官方公示法定区算术平均（{len(rents)}区，已排除功能区）",
+                                     "record_ref": [{"record_id": r["record_id"],
+                                                     "trust_tier": r["trust_tier"],
+                                                     "review_status": r["review_status"],
+                                                     "coverage_type": r["coverage_type"]}
+                                                    for r in rents]},
             "assumed_gross_yield": {"value": ASSUMED_YIELD,
                                     "note": "研究假设（二线区间下限4%），未经批准"},
         },

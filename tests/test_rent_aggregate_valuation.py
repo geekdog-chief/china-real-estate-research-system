@@ -37,10 +37,9 @@ class RentAggregateTests(unittest.TestCase):
         # 少于2街道样本的区（武侯/成华/高新/龙泉驿固件中各1条）不得出聚合值
         districts = {r["district"] for r in self.out}
         # 固件中武侯/成华/龙泉驿各 1 个街道样本（<2 不出聚合值）；
-        # 高新区有 2 个街道样本（石羊、桂溪），正常聚合
-        for small in ("武侯区", "成华区", "龙泉驿区"):
+        # H-33：高新区为功能区，不得与法定区混合，聚合输出中排除
+        for small in ("武侯区", "成华区", "龙泉驿区", "高新区"):
             self.assertNotIn(small, districts)
-        self.assertIn("高新区", districts)
 
     def test_aggregation_rule_documented(self):
         for record in self.out:
