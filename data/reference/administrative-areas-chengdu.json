@@ -1,0 +1,576 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_kind": "administrative_area_reference",
+  "as_of_date": "2026-12-17",
+  "sources": [
+    {
+      "source_id": "MCA-2022-CODES",
+      "authority": "中华人民共和国民政部",
+      "url": "https://www.mca.gov.cn/mzsj/xzqh/2022/202201xzqh.html",
+      "published_on": "2022-01-01",
+      "retrieved_on": "2026-12-17",
+      "version": "2022年县以上行政区划代码",
+      "notes": "县以上行政区划代码官方发布；含成都市全部县级代码"
+    },
+    {
+      "source_id": "CD-GOV-2026",
+      "authority": "成都市人民政府",
+      "url": "https://www.chengdu.gov.cn/cdsrmzf/c169549/2026-02/27/content_e04b664b1d044641862d4a1cf9c3a987.shtml",
+      "published_on": "2026-02-27",
+      "retrieved_on": "2026-12-17",
+      "version": "成都市情-区划人口（2026-02）",
+      "notes": "佐证12区5县级市3县的现行数量与名称"
+    }
+  ],
+  "areas": [
+    {
+      "area_id": "AREA-510000",
+      "kind": "statutory_area",
+      "level": "province",
+      "valid_from": null,
+      "valid_to": null,
+      "names": [
+        {
+          "name": "四川省",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "parents": [
+        {
+          "parent_area_id": null,
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "administrative_codes": [
+        {
+          "code": "510000",
+          "valid_from": null,
+          "valid_to": null,
+          "source_id": "MCA-2022-CODES"
+        }
+      ],
+      "source_ids": [
+        "MCA-2022-CODES",
+        "CD-GOV-2026"
+      ],
+      "notes": "省级起点；设立沿革久远，valid_from 未核实暂缺"
+    },
+    {
+      "area_id": "AREA-510100",
+      "kind": "statutory_area",
+      "level": "prefecture",
+      "valid_from": null,
+      "valid_to": null,
+      "names": [
+        {
+          "name": "成都市",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "parents": [
+        {
+          "parent_area_id": "AREA-510000",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "administrative_codes": [
+        {
+          "code": "510100",
+          "valid_from": null,
+          "valid_to": null,
+          "source_id": "MCA-2022-CODES"
+        }
+      ],
+      "source_ids": [
+        "MCA-2022-CODES",
+        "CD-GOV-2026"
+      ]
+    },
+    {
+      "area_id": "AREA-510104",
+      "kind": "statutory_area",
+      "level": "county",
+      "valid_from": null,
+      "valid_to": null,
+      "names": [
+        {
+          "name": "锦江区",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "parents": [
+        {
+          "parent_area_id": "AREA-510100",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "administrative_codes": [
+        {
+          "code": "510104",
+          "valid_from": null,
+          "valid_to": null,
+          "source_id": "MCA-2022-CODES"
+        }
+      ],
+      "source_ids": [
+        "MCA-2022-CODES",
+        "CD-GOV-2026"
+      ]
+    },
+    {
+      "area_id": "AREA-510105",
+      "kind": "statutory_area",
+      "level": "county",
+      "valid_from": null,
+      "valid_to": null,
+      "names": [
+        {
+          "name": "青羊区",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "parents": [
+        {
+          "parent_area_id": "AREA-510100",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "administrative_codes": [
+        {
+          "code": "510105",
+          "valid_from": null,
+          "valid_to": null,
+          "source_id": "MCA-2022-CODES"
+        }
+      ],
+      "source_ids": [
+        "MCA-2022-CODES",
+        "CD-GOV-2026"
+      ]
+    },
+    {
+      "area_id": "AREA-510106",
+      "kind": "statutory_area",
+      "level": "county",
+      "valid_from": null,
+      "valid_to": null,
+      "names": [
+        {
+          "name": "金牛区",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "parents": [
+        {
+          "parent_area_id": "AREA-510100",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "administrative_codes": [
+        {
+          "code": "510106",
+          "valid_from": null,
+          "valid_to": null,
+          "source_id": "MCA-2022-CODES"
+        }
+      ],
+      "source_ids": [
+        "MCA-2022-CODES",
+        "CD-GOV-2026"
+      ]
+    },
+    {
+      "area_id": "AREA-510107",
+      "kind": "statutory_area",
+      "level": "county",
+      "valid_from": null,
+      "valid_to": null,
+      "names": [
+        {
+          "name": "武侯区",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "parents": [
+        {
+          "parent_area_id": "AREA-510100",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "administrative_codes": [
+        {
+          "code": "510107",
+          "valid_from": null,
+          "valid_to": null,
+          "source_id": "MCA-2022-CODES"
+        }
+      ],
+      "source_ids": [
+        "MCA-2022-CODES",
+        "CD-GOV-2026"
+      ]
+    },
+    {
+      "area_id": "AREA-510108",
+      "kind": "statutory_area",
+      "level": "county",
+      "valid_from": null,
+      "valid_to": null,
+      "names": [
+        {
+          "name": "成华区",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "parents": [
+        {
+          "parent_area_id": "AREA-510100",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "administrative_codes": [
+        {
+          "code": "510108",
+          "valid_from": null,
+          "valid_to": null,
+          "source_id": "MCA-2022-CODES"
+        }
+      ],
+      "source_ids": [
+        "MCA-2022-CODES",
+        "CD-GOV-2026"
+      ]
+    },
+    {
+      "area_id": "AREA-510112",
+      "kind": "statutory_area",
+      "level": "county",
+      "valid_from": null,
+      "valid_to": null,
+      "names": [
+        {
+          "name": "龙泉驿区",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "parents": [
+        {
+          "parent_area_id": "AREA-510100",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "administrative_codes": [
+        {
+          "code": "510112",
+          "valid_from": null,
+          "valid_to": null,
+          "source_id": "MCA-2022-CODES"
+        }
+      ],
+      "source_ids": [
+        "MCA-2022-CODES",
+        "CD-GOV-2026"
+      ]
+    },
+    {
+      "area_id": "AREA-510113",
+      "kind": "statutory_area",
+      "level": "county",
+      "valid_from": null,
+      "valid_to": null,
+      "names": [
+        {
+          "name": "青白江区",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "parents": [
+        {
+          "parent_area_id": "AREA-510100",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "administrative_codes": [
+        {
+          "code": "510113",
+          "valid_from": null,
+          "valid_to": null,
+          "source_id": "MCA-2022-CODES"
+        }
+      ],
+      "source_ids": [
+        "MCA-2022-CODES",
+        "CD-GOV-2026"
+      ]
+    },
+    {
+      "area_id": "AREA-510114",
+      "kind": "statutory_area",
+      "level": "county",
+      "valid_from": null,
+      "valid_to": null,
+      "names": [
+        {
+          "name": "新都区",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "parents": [
+        {
+          "parent_area_id": "AREA-510100",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "administrative_codes": [
+        {
+          "code": "510114",
+          "valid_from": null,
+          "valid_to": null,
+          "source_id": "MCA-2022-CODES"
+        }
+      ],
+      "source_ids": [
+        "MCA-2022-CODES",
+        "CD-GOV-2026"
+      ]
+    },
+    {
+      "area_id": "AREA-510115",
+      "kind": "statutory_area",
+      "level": "county",
+      "valid_from": null,
+      "valid_to": null,
+      "names": [
+        {
+          "name": "温江区",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "parents": [
+        {
+          "parent_area_id": "AREA-510100",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "administrative_codes": [
+        {
+          "code": "510115",
+          "valid_from": null,
+          "valid_to": null,
+          "source_id": "MCA-2022-CODES"
+        }
+      ],
+      "source_ids": [
+        "MCA-2022-CODES",
+        "CD-GOV-2026"
+      ]
+    },
+    {
+      "area_id": "AREA-510116",
+      "kind": "statutory_area",
+      "level": "county",
+      "valid_from": null,
+      "valid_to": null,
+      "names": [
+        {
+          "name": "双流区",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "parents": [
+        {
+          "parent_area_id": "AREA-510100",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "administrative_codes": [
+        {
+          "code": "510116",
+          "valid_from": null,
+          "valid_to": null,
+          "source_id": "MCA-2022-CODES"
+        }
+      ],
+      "source_ids": [
+        "MCA-2022-CODES",
+        "CD-GOV-2026"
+      ]
+    },
+    {
+      "area_id": "AREA-510117",
+      "kind": "statutory_area",
+      "level": "county",
+      "valid_from": null,
+      "valid_to": null,
+      "names": [
+        {
+          "name": "郫都区",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "parents": [
+        {
+          "parent_area_id": "AREA-510100",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "administrative_codes": [
+        {
+          "code": "510117",
+          "valid_from": null,
+          "valid_to": null,
+          "source_id": "MCA-2022-CODES"
+        }
+      ],
+      "source_ids": [
+        "MCA-2022-CODES",
+        "CD-GOV-2026"
+      ]
+    },
+    {
+      "area_id": "AREA-510118",
+      "kind": "statutory_area",
+      "level": "county",
+      "valid_from": null,
+      "valid_to": null,
+      "names": [
+        {
+          "name": "新津区",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "parents": [
+        {
+          "parent_area_id": "AREA-510100",
+          "valid_from": null,
+          "valid_to": null,
+          "source_ids": [
+            "MCA-2022-CODES"
+          ]
+        }
+      ],
+      "administrative_codes": [
+        {
+          "code": "510118",
+          "valid_from": null,
+          "valid_to": null,
+          "source_id": "MCA-2022-CODES"
+        }
+      ],
+      "source_ids": [
+        "MCA-2022-CODES",
+        "CD-GOV-2026"
+      ],
+      "notes": "新津区系2020年撤县设区（前身新津县510132），批复日期未逐日核实，valid_from 暂缺；旧代码沿革待专项补录"
+    }
+  ],
+  "source_mappings": []
+}
