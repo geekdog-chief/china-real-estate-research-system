@@ -29,5 +29,42 @@
   "C级成交价监测口径非全量备案",
   "假设收益率未经批准，正式估值须等 A2 参数批准"
  ],
+ "yield_sensitivity": [
+  {
+   "assumed_gross_yield": 0.03,
+   "conservative_value_per_sqm": 17120.0,
+   "deal_price_to_value_deviation": -0.2874
+  },
+  {
+   "assumed_gross_yield": 0.035,
+   "conservative_value_per_sqm": 14674.0,
+   "deal_price_to_value_deviation": -0.1686
+  },
+  {
+   "assumed_gross_yield": 0.04,
+   "conservative_value_per_sqm": 12840.0,
+   "deal_price_to_value_deviation": -0.0498
+  },
+  {
+   "assumed_gross_yield": 0.045,
+   "conservative_value_per_sqm": 11413.0,
+   "deal_price_to_value_deviation": 0.0689
+  },
+  {
+   "assumed_gross_yield": 0.05,
+   "conservative_value_per_sqm": 10272.0,
+   "deal_price_to_value_deviation": 0.1877
+  },
+  {
+   "assumed_gross_yield": 0.055,
+   "conservative_value_per_sqm": 9338.0,
+   "deal_price_to_value_deviation": 0.3065
+  },
+  {
+   "assumed_gross_yield": 0.06,
+   "conservative_value_per_sqm": 8560.0,
+   "deal_price_to_value_deviation": 0.4252
+  }
+ ],
  "question_one_answer": "按研究假设，成都二手住宅成交均价较保守估值低 5.0%"
 }

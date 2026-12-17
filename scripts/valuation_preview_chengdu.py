@@ -53,6 +53,13 @@ def build_preview():
             "C级成交价监测口径非全量备案",
             "假设收益率未经批准，正式估值须等 A2 参数批准",
         ],
+        "yield_sensitivity": [
+            {"assumed_gross_yield": round(y / 1000, 3),
+             "conservative_value_per_sqm": round(rent_avg * 12 / (y / 1000), 0),
+             "deal_price_to_value_deviation": round(
+                 deal_price / (rent_avg * 12 / (y / 1000)) - 1, 4)}
+            for y in [30, 35, 40, 45, 50, 55, 60]  # 3.0%~6.0%，步长0.5pp（千分数）
+        ],
         "question_one_answer": ("按研究假设，成都二手住宅成交均价较保守估值"
                                 f"{'低' if deviation < 0 else '高'} {abs(deviation)*100:.1f}%"),
     }
