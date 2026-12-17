@@ -7,10 +7,10 @@
       "source_id": "MCA-2022-CODES",
       "authority": "中华人民共和国民政部",
       "url": "https://www.mca.gov.cn/mzsj/xzqh/2022/202201xzqh.html",
-      "published_on": "2022-01-01",
+      "published_on": null,
       "retrieved_on": "2026-12-17",
       "version": "2022年县以上行政区划代码",
-      "notes": "县以上行政区划代码官方发布；含成都市全部县级代码"
+      "notes": "县以上行政区划代码官方发布；含成都市全部县级代码；官方页面未标注具体发布日期，published_on 置空"
     },
     {
       "source_id": "CD-GOV-2026",

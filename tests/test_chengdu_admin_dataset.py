@@ -42,16 +42,28 @@ class ChengduAdministrativeDatasetTests(unittest.TestCase):
             self.assertNotIn(excluded, names)  # 县级市/县按宪法 2.2 不录入
         self.assertNotIn("成都高新区", names)  # 功能区不进法定主表（ADR-0002）
 
-    def test_parent_chain_complete(self):
+    def test_parent_chain_complete_and_acyclic(self):
+        """完整父级链校验：省级无父级；成都→四川；12区→成都；
+        无断裂引用；无循环引用（逐区域沿父链走到根）。"""
         by_id = {a["area_id"]: a for a in self.dataset["areas"]}
-        for area in self.dataset["areas"]:
+        province = next(a for a in self.dataset["areas"] if a["level"] == "province")
+        self.assertIsNone(province["parents"][0]["parent_area_id"])  # 省级节点无父级
+        city = by_id["AREA-510100"]
+        self.assertEqual("AREA-510000", city["parents"][0]["parent_area_id"])  # 成都父级=四川
+        districts = [a for a in self.dataset["areas"] if a["level"] == "county"]
+        self.assertEqual(12, len(districts))
+        for district in districts:
+            self.assertEqual("AREA-510100",
+                             district["parents"][0]["parent_area_id"])  # 12区父级=成都
+        for area in self.dataset["areas"]:  # 无断裂引用 + 无循环
+            seen = {area["area_id"]}
             parent = area["parents"][0]["parent_area_id"]
-            if parent is None:
-                self.assertEqual("province", area["level"])
-            else:
-                self.assertIn(parent, by_id)
-        self.assertIn("AREA-510100", by_id["AREA-510104"]["parents"][0].values())
-        self.assertIn("AREA-510000", by_id["AREA-510100"]["parents"][0].values())
+            while parent is not None:
+                self.assertIn(parent, by_id)  # 断裂引用
+                self.assertNotIn(parent, seen)  # 循环引用
+                seen.add(parent)
+                parent = by_id[parent]["parents"][0]["parent_area_id"]
+            self.assertIn(province["area_id"], seen)  # 所有链终止于省级根
 
     def test_codes_are_strings_with_official_values(self):
         for area in self.dataset["areas"]:
