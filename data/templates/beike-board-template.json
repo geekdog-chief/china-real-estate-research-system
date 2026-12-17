@@ -1,0 +1,34 @@
+{
+ "_comment": "贝壳板块采集模板：按 docs/SOP_BEIKE_BOARD_CAPTURE.md 采集后，每个板块填一组，删除此注释后存入 data/standardized/beike-board-YYYY-MM.json 并跑 check_all.py",
+ "template": {
+  "schema_version": "1.0",
+  "record_id": "beike-成都-{板块名}-YYYY-MM",
+  "city": "成都",
+  "district": "{所属行政区，如武侯区}",
+  "indicator": "beike_deal_price_board",
+  "value_raw": "{板块成交均价，元/㎡，数字}",
+  "value_std": "{同上数字}",
+  "unit": "元每平方米",
+  "stat_period": "YYYY-MM",
+  "published_at": "{贝壳页面统计周期结束日}",
+  "collected_at": "{采集当天YYYY-MM-DD}",
+  "source": {
+   "name": "贝壳小区行情周报（板块）",
+   "url": null,
+   "evidence": "{页面原文摘录：板块名+成交均价数字+统计周期}"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-capture",
+    "by": "你的名字",
+    "note": "截图存档文件名：{xxx.png}（已打码）"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌均价与成交均价分别记录，禁止混填此字段"
+ }
+}
