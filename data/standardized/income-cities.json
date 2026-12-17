@@ -661,5 +661,98 @@
   "revision": 1,
   "supersedes": null,
   "notes": "B级转述公报，原文待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-温州-2024-resident",
+  "city": "温州",
+  "district": null,
+  "indicator": "resident_income_per_capita",
+  "value_raw": 70829,
+  "value_std": 70829.0,
+  "unit": "元",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "2024年温州市国民经济和社会发展统计公报",
+   "url": "https://tjgb.hongheiku.com/djs/57364.html",
+   "evidence": "2024年温州市国民经济和社会发展统计公报：全市居民人均可支配收入70829元，比上年增长5.1%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "hongheiku转述公报，原文 tjj.wenzhou.gov.cn 待补；温州网B级佐证"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "hongheiku转述公报，原文 tjj.wenzhou.gov.cn 待补；温州网B级佐证"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-温州-2024-urban",
+  "city": "温州",
+  "district": null,
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 81527,
+  "value_std": 81527.0,
+  "unit": "元",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "2024年温州市公报",
+   "url": "https://tjgb.hongheiku.com/djs/57364.html",
+   "evidence": "2024年温州市公报：城镇居民人均可支配收入81527元，增长4.6%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "hongheiku转述公报"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "hongheiku转述公报"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-温州-2025-resident",
+  "city": "温州",
+  "district": null,
+  "indicator": "resident_income_per_capita",
+  "value_raw": 73660,
+  "value_std": 73660.0,
+  "unit": "元",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "2025年温州市国民经济和社会发展统计公报",
+   "url": "https://tjgb.hongheiku.com/djs/69549.html",
+   "evidence": "2025年温州市国民经济和社会发展统计公报：全市居民人均可支配收入73660元，比上年增长4.0%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "hongheiku转述公报"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "hongheiku转述公报"
  }
 ]

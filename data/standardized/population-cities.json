@@ -401,5 +401,67 @@
   "revision": 1,
   "supersedes": null,
   "notes": "C级转述，公报原文 tjj.my.gov.cn 待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-温州-2024",
+  "city": "温州",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 985.2,
+  "value_std": 985.2,
+  "unit": "万人",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "小宇宙播客文稿（温州统计局数据）",
+   "url": "https://www.xiaoyuzhoufm.com/episode/67da7ba6dd11f9c8c1a8a0a5",
+   "evidence": "小宇宙播客文稿（温州统计局数据）：2024年温州年末常住人口985.2万人，比上年增加9.1万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "B级播客转述，公报原文待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "B级播客转述，公报原文待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-温州-2025",
+  "city": "温州",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 990.2,
+  "value_std": 990.2,
+  "unit": "万人",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "ChinaCiv（2025年温州市统计公报）",
+   "url": "https://chinaciv.ai/c/330300/",
+   "evidence": "ChinaCiv（2025年温州市统计公报）：2025年年末常住人口990.2万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "NA级聚合站转述公报，原文待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "NA级聚合站转述公报，原文待补"
  }
 ]
