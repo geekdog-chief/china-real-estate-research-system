@@ -13,6 +13,14 @@ const CITIES = [
 ];
 
 const STANDARDIZED_URL = "../data/standardized/nbs-price-index.json";
+const SUMMARY_URL = "../data/standardized/city-summary.json";
+
+function tileSubtitle(summaryEntry) {
+  if (!summaryEntry || summaryEntry.status !== "ok") return "";
+  const yoy = summaryEntry.yoy_change_pct;
+  if (yoy === null || yoy === undefined) return "";
+  return `同比 ${yoy > 0 ? "+" : ""}${yoy}%`;
+}
 const state = { releases: [], selectedCity: "成都" };
 const byId = (id) => document.getElementById(id);
 
@@ -30,7 +38,7 @@ function renderCityControls() {
     button.className = "city-tile";
     button.dataset.city = city.name;
     button.setAttribute("aria-pressed", String(city.name === state.selectedCity));
-    button.innerHTML = `<span class="city-name"></span><span class="city-tier"></span><span class="city-coverage"></span>`;
+    button.innerHTML = `<span class="city-name"></span><span class="city-tier"></span><span class="city-coverage"></span><span class="city-sub"></span>`;
     button.querySelector(".city-name").textContent = city.name;
     button.querySelector(".city-tier").textContent = city.tier;
     button.querySelector(".city-coverage").textContent = "指数读取中";
@@ -345,6 +353,19 @@ async function loadReleases() {
     byId("city-hint").textContent = `${records.length} 条标准化观测记录 · 选择城市查看`;
     updateCityCoverage(observationCounts, expectedReleaseCount);
     renderSelectedCity();
+    fetch(SUMMARY_URL, { cache: "no-store" }).then((r) => r.ok ? r.json() : null)
+      .then((summary) => {
+        if (!summary) return;
+        document.querySelectorAll(".city-tile").forEach((tile) => {
+          const sub = tileSubtitle(summary.cities?.[tile.dataset.city]);
+          const node = tile.querySelector(".city-sub");
+          if (node && sub) {
+            node.textContent = sub;
+            node.style.cssText = "display:block;font-size:11px;color:#8b949e;margin-top:2px;";
+          }
+        });
+      })
+      .catch(() => {});
   } else {
     updateCityCoverage(new Map(), expectedReleaseCount, true);
     byId("index-coverage").textContent = "— / 11";

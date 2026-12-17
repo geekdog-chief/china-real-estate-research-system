@@ -31,9 +31,9 @@ sandbox.window = sandbox;
 vm.createContext(sandbox);
 vm.runInContext(source + `
 ;globalThis.__exports = {
-  standardizedToReleases, comparisonBaseKey, csvCell, monthLabel,
+  standardizedToReleases, comparisonBaseKey, csvCell, monthLabel, tileSubtitle,
 };`, sandbox);
-const { standardizedToReleases, comparisonBaseKey, csvCell } = sandbox.__exports;
+const { standardizedToReleases, comparisonBaseKey, csvCell, tileSubtitle } = sandbox.__exports;
 
 let failures = 0;
 function assert(cond, msg) {
@@ -69,6 +69,11 @@ assert(comparisonBaseKey(releases[1]) === "2026", "中文基期注释解析 2026
 assert(comparisonBaseKey(releases[0]) !== comparisonBaseKey(releases[1]), "基期断点可检测");
 assert(csvCell('=1+1').startsWith('"') && csvCell('=1+1').includes("'=1+1"), "CSV 公式注入防护（= 前缀）");
 assert(csvCell("正常文本") === "\"正常文本\"", "普通文本不加前缀");
+
+assert(tileSubtitle({ status: "ok", yoy_change_pct: -4.7 }) === "同比 -4.7%", "瓦片副标题：负同比");
+assert(tileSubtitle({ status: "ok", yoy_change_pct: 1.2 }) === "同比 +1.2%", "瓦片副标题：正同比带+号");
+assert(tileSubtitle({ status: "no_data" }) === "", "无数据城市无副标题");
+assert(tileSubtitle({ status: "ok", yoy_change_pct: null }) === "", "同比缺失无副标题");
 
 if (failures) { console.error(`${failures} 项失败`); process.exit(1); }
 console.log("前端逻辑测试全部通过");
