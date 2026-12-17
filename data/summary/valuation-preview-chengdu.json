@@ -1,0 +1,33 @@
+{
+ "schema_version": "1.0",
+ "result_kind": "research_preview",
+ "city": "成都",
+ "inputs": {
+  "deal_price_avg_sqm": {
+   "value": 12200.0,
+   "tier": "C",
+   "period": "2026-01",
+   "note": "克而瑞监测（澎湃新闻转述）"
+  },
+  "monthly_rent_avg_sqm": {
+   "value": 42.8,
+   "tier": "A",
+   "note": "官方公示 3 区算术平均"
+  },
+  "assumed_gross_yield": {
+   "value": 0.04,
+   "note": "研究假设（二线区间下限4%），未经批准"
+  }
+ },
+ "annual_rent_per_sqm": 513.6,
+ "conservative_value_per_sqm": 12839.999999999998,
+ "deal_price_to_value_deviation": -0.0498,
+ "interpretation": "成交均价比保守估值低",
+ "caveats": [
+  "租金三区平均不代表全市12区",
+  "官方公示租金为指导价位，或高于真实成交租金，估值偏乐观",
+  "C级成交价监测口径非全量备案",
+  "假设收益率未经批准，正式估值须等 A2 参数批准"
+ ],
+ "question_one_answer": "按研究假设，成都二手住宅成交均价较保守估值低 5.0%"
+}
