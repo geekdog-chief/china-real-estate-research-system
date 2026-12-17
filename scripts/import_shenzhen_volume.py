@@ -30,14 +30,24 @@ PAGE_SIZE = 1000  # 官方上限每页10000，取1000避免单次过大
 ROOT = Path(__file__).resolve().parents[1]
 
 
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                  "AppleWebKit/537.36 (KHTML, like Gecko) "
+                  "Chrome/120.0 Safari/537.36",
+    "Referer": "https://opendata.sz.gov.cn/",
+    "Accept": "application/json",
+}
+
+
 def _open(url):
-    """先试 GET，405/400 时改 POST（平台测试页默认 post）。"""
+    """带浏览器 UA 与 Referer 请求；GET 被拒（400/403/405）时改 POST。"""
+    request = urllib.request.Request(url, headers=HEADERS)
     try:
-        with urllib.request.urlopen(url, timeout=30) as response:
+        with urllib.request.urlopen(request, timeout=30) as response:
             return response.read()
     except urllib.error.HTTPError as error:
-        if error.code in (400, 405):
-            request = urllib.request.Request(url, method="POST")
+        if error.code in (400, 403, 405):
+            request = urllib.request.Request(url, headers=HEADERS, method="POST")
             with urllib.request.urlopen(request, timeout=30) as response:
                 return response.read()
         raise
