@@ -12,6 +12,7 @@ const CITIES = [
   { name: "温州", tier: "三四线观察" },
 ];
 
+const STANDARDIZED_URL = "../data/standardized/nbs-price-index.json";
 const state = { releases: [], selectedCity: "成都" };
 const byId = (id) => document.getElementById(id);
 
@@ -122,28 +123,27 @@ function renderTrace(release, observation) {
   const referenceMonth = observation.reference_month || release.reference_month || "UNKNOWN / 未记录";
   state.selectedTraceMonth = referenceMonth;
   byId("trace-period-label").textContent = `${state.selectedTraceMonth} `;
-  const unit = typeof release.unit === "string" ? release.unit : release.unit.month_on_month;
-  const publishedOn = release.published_on || release.source.published_on || "UNKNOWN / 未记录";
+  const publishedOn = observation.published_on || release.published_on || "UNKNOWN / 未记录";
   const change = observation.month_on_month_index - 100;
   const optionalRawValue = (value) => value === undefined || value === null ? "未发布" : String(value);
   const fields = [
     ["原始观测", `${observation.city} · ${referenceMonth}`],
-    ["环比指数原始值", `${observation.month_on_month_index} (${unit})`],
+    ["环比指数原始值", `${observation.month_on_month_index} (${release.unit})`],
     ["同比指数原始值", optionalRawValue(observation.year_on_year_index)],
     ["年内累计指数原始值", optionalRawValue(observation.year_to_date_index)],
     ["页面换算", `${change > 0 ? "+" : ""}${change.toFixed(1)}% · 指数减 100`],
-    ["数据指标", release.metric],
+    ["数据指标", "existing_residential_sale_price_index"],
     ["统计时间", referenceMonth],
     ["发布时间", publishedOn],
-    ["对比基期说明", release.base_period_note || release.index_base_note || "UNKNOWN / 未记录"],
-    ["采集时间", "UNKNOWN / 原始记录未提供"],
+    ["采集时间", observation.collected_at || "UNKNOWN / 未记录"],
     ["来源机构", "国家统计局"],
     ["来源表名", release.source.table || "UNKNOWN / 未记录"],
     ["可信等级", "A · 国家统计局官方发布"],
     ["覆盖类型", "SAMPLE · 调查指数，非全量逐笔成交记录"],
     ["覆盖范围", release.coverage_note || "UNKNOWN / 未记录"],
-    ["转录与审核", "人工转录；仓库程序规则校验通过；未声明独立人工复核"],
-    ["记录修订号", "UNKNOWN / 原始记录未提供"],
+    ["对比基期说明", release.base_period_note || "UNKNOWN / 未记录"],
+    ["审核状态", "pending · 程序校验通过，独立复核未声明"],
+    ["记录修订号", String(observation.revision ?? 1)],
     ["仓库原始文件", release.repository_path || "UNKNOWN / 未记录"],
   ];
   const list = document.createElement("dl");
@@ -174,7 +174,7 @@ function csvCell(value) {
 function exportSelectedSeriesCsv() {
   const headers = ["城市", "统计期", "指标", "序列类型", "环比指数原始值", "环比指数单位", "环比变化(%)",
     "同比指数原始值", "年内累计指数原始值", "发布时间", "采集时间", "来源机构", "来源表", "来源URL",
-    "可信等级", "覆盖类型", "覆盖范围说明", "基期说明", "转录方式", "审核状态", "修订号", "口径说明", "仓库原始文件"];
+    "可信等级", "覆盖类型", "覆盖范围说明", "基期说明", "审核状态", "修订号", "口径说明", "仓库文件"];
   const releases = state.releases
     .map((release) => ({ release, observation: observationFor(release, state.selectedCity) }))
     .filter((item) => item.observation)
@@ -183,18 +183,18 @@ function exportSelectedSeriesCsv() {
 
   const rows = releases.map(({ release, observation }) => {
     const month = observation.reference_month || release.reference_month || "UNKNOWN";
-    const publishedOn = observation.published_on || release.published_on || release.source.published_on || "UNKNOWN";
-    const monthlyUnit = typeof release.unit === "string" ? release.unit : release.unit.month_on_month;
+    const publishedOn = observation.published_on || release.published_on || "UNKNOWN";
     return [
       observation.city, month, release.metric, release.series_type,
-      observation.month_on_month_index, monthlyUnit,
+      observation.month_on_month_index, release.unit,
       (observation.month_on_month_index - 100).toFixed(1),
       observation.year_on_year_index, observation.year_to_date_index,
-      publishedOn, "UNKNOWN", "国家统计局", release.source.table, release.source.url,
+      publishedOn, observation.collected_at || "UNKNOWN", "国家统计局", release.source.table, release.source.url,
       "A", "SAMPLE", release.coverage_note || "UNKNOWN",
-      release.base_period_note || release.index_base_note || "UNKNOWN",
-      release.source.transcription || "UNKNOWN", "仓库程序规则校验通过；未声明独立人工复核",
-      "UNKNOWN", "官方调查价格指数；非逐笔成交价或元/平方米均价；环比变化=环比指数−100",
+      release.base_period_note || "UNKNOWN",
+      "pending · 独立复核未声明",
+      String(observation.revision ?? 1),
+      "官方调查价格指数；非逐笔成交价或元/平方米均价；环比变化=环比指数−100",
       release.repository_path || "UNKNOWN",
     ];
   });
@@ -287,19 +287,52 @@ function drawChart(rows) {
   });
 }
 
+// 标准化层 → 原 releases 结构适配器：
+// 观测记录（A级，月度）按统计期聚合为"虚拟 release"，下游渲染逻辑零改动。
+function standardizedToReleases(records) {
+  const periods = new Map();
+  for (const record of records) {
+    const key = record.stat_period;
+    if (!periods.has(key)) {
+      periods.set(key, {
+        reference_month: key,
+        published_on: record.published_at || null,
+        source: { url: record.source.url, table: record.source.evidence, name: record.source.name },
+        unit: "previous_period=100",
+        metric: "existing_residential_sale_price_index",
+        series_type: "auxiliary_official_price_index",
+        base_period_note: record.notes,      // 含基期断点说明，comparisonBaseKey 直接可用
+        index_base_note: null,
+        coverage_note: record.notes,
+        repository_path: "data/standardized/nbs-price-index.json",
+        observations: [],
+      });
+    }
+    const release = periods.get(key);
+    let observation = release.observations.find((item) => item.city === record.city);
+    if (!observation) {
+      observation = {
+        city: record.city, reference_month: key,
+        published_on: record.published_at || null,
+        collected_at: record.collected_at || null,
+        revision: record.revision,
+        month_on_month_index: null, year_on_year_index: null, year_to_date_index: null,
+      };
+      release.observations.push(observation);
+    }
+    if (record.indicator === "resale_price_index_month_on_month") observation.month_on_month_index = record.value_raw;
+    if (record.indicator === "resale_price_index_year_on_year") observation.year_on_year_index = record.value_raw;
+    if (record.indicator === "resale_price_index_year_to_date") observation.year_to_date_index = record.value_raw;
+  }
+  return [...periods.values()].sort((a, b) => a.reference_month.localeCompare(b.reference_month));
+}
+
 async function loadReleases() {
-  const response = await fetch("releases.json", { cache: "no-store" });
-  if (!response.ok) throw new Error(`数据目录读取失败：${response.status}`);
-  const catalog = await response.json();
-  const expectedReleaseCount = catalog.releases.length;
-  const loaded = await Promise.allSettled(catalog.releases.map(async (path) => {
-    const result = await fetch(path, { cache: "no-store" });
-    if (!result.ok) throw new Error(`${path}: ${result.status}`);
-    const release = await result.json();
-    release.repository_path = path.replace(/^\.\.\//, "");
-    return release;
-  }));
-  state.releases = loaded.filter((item) => item.status === "fulfilled").map((item) => item.value);
+  const response = await fetch(STANDARDIZED_URL, { cache: "no-store" });
+  if (!response.ok) throw new Error(`标准化数据读取失败：${response.status}`);
+  const records = await response.json();
+  state.releases = standardizedToReleases(records);
+  const expectedReleaseCount = state.releases.length;
   if (state.releases.length) {
     const observationCounts = new Map();
     for (const release of state.releases) {
@@ -309,7 +342,7 @@ async function loadReleases() {
     }
     const observedCities = new Set(observationCounts.keys());
     byId("index-coverage").textContent = `${observedCities.size} / ${CITIES.length}`;
-    byId("city-hint").textContent = `${state.releases.length} 期官方辅助指数 · 选择城市查看`;
+    byId("city-hint").textContent = `${records.length} 条标准化观测记录 · 选择城市查看`;
     updateCityCoverage(observationCounts, expectedReleaseCount);
     renderSelectedCity();
   } else {
@@ -319,10 +352,7 @@ async function loadReleases() {
     byId("latest-mom").classList.add("muted-value");
     byId("latest-mom").classList.remove("negative-value");
     byId("latest-period").textContent = "已保存数据无法读取";
-    byId("chart-wrap").innerHTML = '<div class="chart-empty">月度数据读取失败，请查看仓库数据检查记录</div>';
-  }
-  if (loaded.some((item) => item.status === "rejected")) {
-    byId("city-hint").textContent += ` · ${loaded.filter((item) => item.status === "rejected").length} 份记录未能读取`;
+    byId("chart-wrap").innerHTML = '<div class="chart-empty">标准化数据为空，请先运行 scripts/standardize_nbs.py</div>';
   }
 }
 
@@ -333,7 +363,7 @@ loadReleases().catch((error) => {
   byId("latest-mom").textContent = "暂不可用";
   byId("latest-mom").classList.add("muted-value");
   byId("latest-mom").classList.remove("negative-value");
-  byId("latest-period").textContent = "辅助指数目录无法读取";
-  byId("chart-wrap").innerHTML = '<div class="chart-empty">数据目录读取失败，请确认页面由网站或本地服务器打开</div>';
+  byId("latest-period").textContent = "标准化数据无法读取";
+  byId("chart-wrap").innerHTML = '<div class="chart-empty">数据读取失败，请确认已运行标准化入库且页面由网站或本地服务器打开</div>';
   byId("city-hint").textContent = error.message;
 });
