@@ -1,0 +1,48 @@
+{
+  "_comment": "宪法 A2：目标毛租金回报率参数。PENDING 状态不生成正式估值；RESEARCHED 仅研究预览；APPROVED 正式值。城市层级区间不得自动推导行政区参数（A2）。调整必须留痕。",
+  "schema_version": "1.0",
+  "updated": "2026-12-17",
+  "cities": {
+    "成都": {
+      "param_status": "PENDING",
+      "city_tier_range_reference": "二线 4%-6%（宪法 3.1，仅参考不得自动套用）",
+      "districts": {
+        "锦江区": {
+          "target_gross_yield": null,
+          "status": "PENDING",
+          "note": "待租金口径裁决与可比租金确认"
+        },
+        "青羊区": {
+          "target_gross_yield": null,
+          "status": "PENDING",
+          "note": ""
+        },
+        "金牛区": {
+          "target_gross_yield": null,
+          "status": "PENDING",
+          "note": ""
+        },
+        "武侯区": {
+          "target_gross_yield": null,
+          "status": "PENDING",
+          "note": ""
+        },
+        "成华区": {
+          "target_gross_yield": null,
+          "status": "PENDING",
+          "note": ""
+        },
+        "高新区": {
+          "target_gross_yield": null,
+          "status": "PENDING",
+          "note": "功能区，法定租金源未发布其街道数据则标 NULL"
+        },
+        "龙泉驿区": {
+          "target_gross_yield": null,
+          "status": "PENDING",
+          "note": ""
+        }
+      }
+    }
+  }
+}
