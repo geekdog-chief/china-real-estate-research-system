@@ -15,11 +15,13 @@
 ## 三、批准数据（新数据进来后，抽查过再点"通过"）
 
 数据文件里每条都有 `"review_status": "pending"`（待审核）。
-你核对过觉得没问题，就把 pending 改成 approved：
+**必须一条一条核对、一条一条批准，禁止批量替换**——批量替换等于没核。
+正确做法：
 - 用 VS Code 打开那个 JSON 文件
-- Ctrl+H 搜索 `"review_status": "pending"` 替换为 `"review_status": "approved"`
-- 保存
-不改也能看网页，只是系统记着"这批没人确认过"。
+- 逐条看 evidence 字段（原文证据）与数值是否对得上
+- 确认一条，把这一条改成 approved，并在 review_log 里加你的名字和日期
+- 没把握的保持 pending
+不改也能看网页，只是系统记着"这条没人确认过"。
 
 ## 四、存档（成果保存到 GitHub）
 

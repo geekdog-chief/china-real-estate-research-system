@@ -63,8 +63,8 @@
     },
     "stat_period": {
       "type": "string",
-      "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2]))?$",
-      "description": "统计时间 YYYY 或 YYYY-MM"
+      "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])|-Q[1-4])?$",
+      "description": "统计时间：YYYY 年度 / YYYY-MM 月度 / YYYY-Qn 季度（n=1-4）"
     },
     "published_at": {
       "type": [
