@@ -46,7 +46,9 @@ def load_validator(path):
     schema = json.loads(path.read_text(encoding="utf-8-sig"))
     validator_cls = jsonschema.validators.validator_for(schema)
     validator_cls.check_schema(schema)
-    return validator_cls(schema)
+    # FormatChecker：日期等 format 断言实际执行（如 2026-02-31 无效日期拒绝），
+    # 不改变字段业务语义，仅校验格式合法性。
+    return validator_cls(schema, format_checker=jsonschema.Draft202012Validator.FORMAT_CHECKER)
 
 
 def validate_nbs_payload(payload, validators):

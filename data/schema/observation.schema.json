@@ -5,47 +5,156 @@
   "description": "每条记录对应 城市×行政区×指标×统计期 的一个观测值。NULL 语义按 8.5：未知即 null，绝不填造。",
   "type": "object",
   "additionalProperties": false,
-  "required": ["record_id", "city", "indicator", "value_raw", "value_std",
-               "stat_period", "collected_at", "source", "trust_tier",
-               "coverage_type", "review_status", "revision", "schema_version"],
+  "required": [
+    "record_id",
+    "city",
+    "indicator",
+    "value_raw",
+    "value_std",
+    "unit",
+    "stat_period",
+    "collected_at",
+    "source",
+    "trust_tier",
+    "coverage_type",
+    "review_status",
+    "revision",
+    "schema_version"
+  ],
   "properties": {
-    "schema_version": {"const": "1.0"},
-    "record_id": {"type": "string", "minLength": 8,
-                  "description": "稳定主键：来源+指标+区域+统计期的哈希或编号，原始记录不可覆盖只追加"},
-    "city": {"type": "string", "minLength": 1},
-    "district": {"type": ["string", "null"],
-                 "description": "null=城市级观测"},
-    "indicator": {"type": "string", "minLength": 1,
-                  "description": "指标名；法拍宏观指标口径以 ADR-0003 第2条为准"},
-    "value_raw": {"description": "原始数值，保真"},
-    "value_std": {"description": "标准化数值（数值或 null）"},
-    "unit": {"type": "string", "minLength": 1, "description": "标准化单位"},
-    "stat_period": {"type": "string", "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2]))?$",
-                    "description": "统计时间 YYYY 或 YYYY-MM"},
-    "published_at": {"type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
-    "collected_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
-                     "description": "采集时间；未知不得填造，走台账登记"},
+    "schema_version": {
+      "const": "1.0"
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 8,
+      "description": "稳定主键：来源+指标+区域+统计期的哈希或编号，原始记录不可覆盖只追加"
+    },
+    "city": {
+      "type": "string",
+      "minLength": 1
+    },
+    "district": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "null=城市级观测"
+    },
+    "indicator": {
+      "type": "string",
+      "minLength": 1,
+      "description": "指标名；法拍宏观指标口径以 ADR-0003 第2条为准"
+    },
+    "value_raw": {
+      "description": "原始数值，保真"
+    },
+    "value_std": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "标准化数值；法拍 deal_rate 等结构化口径存 value_raw，value_std 置 null"
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1,
+      "description": "标准化单位"
+    },
+    "stat_period": {
+      "type": "string",
+      "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2]))?$",
+      "description": "统计时间 YYYY 或 YYYY-MM"
+    },
+    "published_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "format": "date"
+    },
+    "collected_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "采集时间；未知不得填造，走台账登记",
+      "format": "date"
+    },
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name"],
+      "required": [
+        "name"
+      ],
       "properties": {
-        "name": {"type": "string", "minLength": 1},
-        "url": {"type": ["string", "null"]},
-        "evidence": {"type": ["string", "null"],
-                     "description": "证据定位：原句/页码/表号"}
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "证据定位：原句/页码/表号"
+        }
       }
     },
-    "trust_tier": {"enum": ["A", "B", "C", "D"],
-                   "description": "A=官方网签/统计局/法院司法平台；B=商业平台；C=第三方统计/新闻转述；D=AI估算（不得冒充观测）"},
-    "coverage_type": {"enum": ["COMPLETE", "PARTIAL", "SAMPLE", "UNKNOWN"]},
-    "review_status": {"enum": ["pending", "approved", "rejected", "suspended"]},
-    "review_log": {"type": "array",
-                   "items": {"type": "object", "additionalProperties": true},
-                   "description": "审核记录：模型A/B结论、程序检查；无则缺省"},
-    "revision": {"type": "integer", "minimum": 1},
-    "supersedes": {"type": ["string", "null"],
-                   "description": "被本记录修订的前序 record_id"},
-    "notes": {"type": ["string", "null"]}
+    "trust_tier": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "description": "A=官方网签/统计局/法院司法平台；B=商业平台；C=第三方统计/新闻转述；D=AI估算（不得冒充观测）"
+    },
+    "coverage_type": {
+      "enum": [
+        "COMPLETE",
+        "PARTIAL",
+        "SAMPLE",
+        "UNKNOWN"
+      ]
+    },
+    "review_status": {
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "suspended"
+      ]
+    },
+    "review_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      },
+      "description": "审核记录：模型A/B结论、程序检查；无则缺省"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "被本记录修订的前序 record_id"
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
   }
 }

@@ -66,6 +66,25 @@ class ObservationContractTests(unittest.TestCase):
             review_status="pending",
         ))
 
+    def test_missing_unit_rejected(self):
+        record = self._record()
+        del record["unit"]
+        with self.assertRaises(jsonschema.ValidationError):
+            self.validator.validate(record)
+
+    def test_value_std_string_rejected(self):
+        with self.assertRaises(jsonschema.ValidationError):
+            self.validator.validate(self._record(value_std="99.6"))
+
+    def test_value_std_number_and_null_accepted(self):
+        self.validator.validate(self._record(value_std=99.6))
+        self.validator.validate(self._record(value_std=None))
+
+    def test_invalid_calendar_date_rejected(self):
+        with self.assertRaises(jsonschema.ValidationError):
+            self.validator.validate(self._record(collected_at="2026-02-31"))
+        self.validator.validate(self._record(collected_at="2026-02-28"))
+
     def test_annual_stat_period_valid(self):
         self.validator.validate(self._record(stat_period="2024"))
 
