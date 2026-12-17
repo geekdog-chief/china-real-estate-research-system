@@ -28,9 +28,17 @@ class IncomeTests(unittest.TestCase):
     def test_five_cities_present(self):
         self.assertEqual({"北京", "上海", "广州", "深圳", "重庆"}, PRESENT)
 
-    def test_guangzhou_is_urban_caliber(self):
-        gz = next(r for r in RECORDS if r["city"] == "广州")
-        self.assertEqual("urban_resident_income_per_capita", gz["indicator"])
+    def test_guangzhou_has_both_calibers(self):
+        indicators = {r["indicator"] for r in RECORDS if r["city"] == "广州"}
+        self.assertEqual({"resident_income_per_capita",
+                          "urban_resident_income_per_capita"}, indicators)
+        all_res = next(r for r in RECORDS
+                       if r["city"] == "广州" and r["indicator"] == "resident_income_per_capita")
+        self.assertEqual(77804, all_res["value_raw"])
+
+    def test_guangzhou_urban_record_kept(self):
+        gz = next(r for r in RECORDS
+                  if r["city"] == "广州" and r["indicator"] == "urban_resident_income_per_capita")
         self.assertIn("城镇口径", gz["notes"])
 
     def test_six_cities_absent_not_fabricated(self):
