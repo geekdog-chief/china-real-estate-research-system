@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>城市基本面 · 人口与收入</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0d1117; color: #e6edf3;
+         font: 14px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  header { padding: 20px 28px; background: #010409; border-bottom: 1px solid #30363d; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .muted { color: #8b949e; font-size: 12px; }
+  main { max-width: 1080px; margin: 24px auto; padding: 0 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid #21262d; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; position: sticky; left: 0; background: #0d1117; }
+  thead th { color: #8b949e; font-weight: 600; border-bottom: 1px solid #30363d; }
+  .neg { color: #f85149; } .pos { color: #3fb950; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 8px;
+          padding: 14px 18px; margin-bottom: 16px; overflow-x: auto; }
+  .err { color: #f85149; padding: 40px; text-align: center; }
+  .tierA { color: #3fb950; } .tierB { color: #d29922; } .tierC { color: #f85149; }
+</style>
+</head>
+<body>
+<header>
+  <h1>城市基本面 · 人口与收入</h1>
+  <div class="muted">来源：各市统计公报（A级官方）· review_status 全 pending · 缺失即缺失，不补零</div>
+</header>
+<main>
+  <div class="card">
+    <div id="city-table"><p class="muted" style="padding:30px;text-align:center">读取中…</p></div>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0;font-size:14px">口径纪律</h3>
+    <ul class="muted" style="margin:6px 0;padding-left:20px">
+      <li>常住人口年度变化 ≠ 净流入（含自然增长与统计修订，H-16）</li>
+      <li>城镇/全体口径分列，禁止混算</li>
+      <li>重庆为直辖市全域口径（含农村），与其他市辖区口径不同</li>
+    </ul>
+  </div>
+</main>
+<script>
+const CITIES = ["北京","上海","广州","深圳","成都","重庆","郑州","青岛","厦门","绵阳","温州"];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// 纯函数：取某城市某指标最新期记录（可 Node 测试）
+function latestByCity(records, city, indicatorPrefix) {
+  const rows = records.filter(r => r.city === city && (r.district == null) &&
+    (!indicatorPrefix || r.indicator.startsWith(indicatorPrefix)));
+  if (!rows.length) return null;
+  return rows.sort((a, b) => String(a.stat_period).localeCompare(String(b.stat_period)))[rows.length - 1];
+}
+
+function fmtDelta(cur, prev) {
+  if (cur == null || prev == null) return "";
+  const d = cur - prev;
+  return `<span class="${d < 0 ? "neg" : "pos"}">${d > 0 ? "+" : ""}${d.toFixed(1)}</span>`;
+}
+
+async function load(url) {
+  const r = await fetch(url, { cache: "no-store" });
+  if (!r.ok) throw new Error(url + " → " + r.status);
+  return r.json();
+}
+
+function render(pop, inc) {
+  const rows = CITIES.map(city => {
+    const p = latestByCity(pop, city, "resident_population");
+    const pPrev = p ? latestByCity(pop.filter(r => r.stat_period !== p.stat_period), city, "resident_population") : null;
+    const i = latestByCity(inc, city, "resident_income");
+    const districts = new Set(pop.concat(inc).filter(r => r.city === city && r.district).map(r => r.district));
+    const period = r => r ? r.stat_period : "—";
+    const val = (r, f) => r ? f(r.value_std) : "缺失";
+    return `<tr><td><strong>${city}</strong></td>
+      <td>${period(p)}</td>
+      <td>${val(p, v => v.toLocaleString("zh-CN", {maximumFractionDigits: 2}))}</td>
+      <td>${p && pPrev ? fmtDelta(p.value_std, pPrev.value_std) : ""}</td>
+      <td>${val(i, v => v.toLocaleString("zh-CN"))}</td>
+      <td>${period(i)}</td>
+      <td>${i ? `<span class="tier${i.trust_tier}">${i.trust_tier}</span>` : ""}</td>
+      <td>${districts.size || ""}</td></tr>`;
+  }).join("");
+  document.getElementById("city-table").innerHTML = `
+    <table><thead><tr><th>城市</th><th>人口期</th><th>常住(万)</th><th>年增减(万)</th>
+    <th>收入(元)</th><th>收入期</th><th>收入等级</th><th>区级数</th></tr></thead>
+    <tbody>${rows}</tbody></table>`;
+}
+
+if (typeof document !== "undefined") {
+  Promise.all([
+    load("../data/standardized/population-cities.json"),
+    load("../data/standardized/income-cities.json"),
+  ]).then(([pop, inc]) => render(pop, inc))
+   .catch(e => { document.getElementById("city-table").innerHTML =
+     `<div class="err">数据读取失败：${esc(e.message)}<br>请先入库人口/收入数据文件</div>`; });
+}
+
+// Node 测试导出
+if (typeof globalThis !== "undefined" && !globalThis.document) {
+  globalThis.__fundamentals = { latestByCity };
+}
+</script>
+</body>
+</html>

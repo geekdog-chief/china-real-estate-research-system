@@ -1343,5 +1343,67 @@
   "revision": 1,
   "supersedes": null,
   "notes": "五等份分组可作中位数替代参考（公报不发布中位数）"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-郑州-2023-resident",
+  "city": "郑州",
+  "district": null,
+  "indicator": "resident_income_per_capita",
+  "value_raw": 43785,
+  "value_std": 43785.0,
+  "unit": "元",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "郑州市2023年国民经济和社会发展统计公报",
+   "url": "https://m12333.cn/policy/mcyzy.html",
+   "evidence": "郑州市2023年国民经济和社会发展统计公报：全年居民人均可支配收入43785元，增长6.7%；城镇48740元，农村30383元"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-郑州-2023-urban",
+  "city": "郑州",
+  "district": null,
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 48740,
+  "value_std": 48740.0,
+  "unit": "元",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "郑州市2023年公报",
+   "url": "https://m12333.cn/policy/mcyzy.html",
+   "evidence": "郑州市2023年公报：城镇居民人均可支配收入48740元，增长5.3%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
  }
 ]
