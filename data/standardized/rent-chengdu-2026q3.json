@@ -1,0 +1,33 @@
+[
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q3-000",
+  "city": "成都",
+  "district": "锦江区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 38.27,
+  "value_std": 38.27,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q3",
+  "published_at": "2026-12-02",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "锦江区人民政府公告引用《2026年第三季度成都市租赁住房平均租金水平信息》",
+   "url": "https://www.cdjinjiang.gov.cn/jjq/c132622/2026-12/02/content_7dd86051be0f409dbd2649bf9e43bee1.shtml",
+   "evidence": "锦邻公寓登记公告：租金标准按《2026年3季度成都市租赁住房平均租金水平信息》中锦江区书院街街道住宅类价格38.27元/平方米/月的90%执行"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "Q3公示全文未检索到，以区政府公告引用值入录"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "Q3期数首例；书院街Q2为38.50，Q3环比-0.6%"
+ }
+]

@@ -1,12 +1,12 @@
 [
  {
   "schema_version": "1.0",
-  "record_id": "rent-cd-dist-2026q2-锦江区",
+  "record_id": "rent-cd-dist-2026q2-金牛区",
   "city": "成都",
-  "district": "锦江区",
+  "district": "金牛区",
   "indicator": "official_rent_residential_district_avg",
-  "value_raw": 43.38,
-  "value_std": 43.38,
+  "value_raw": 34.34,
+  "value_std": 34.34,
   "unit": "元每平方米每月",
   "stat_period": "2026-Q2",
   "published_at": "2026-07-15",
@@ -14,7 +14,38 @@
   "source": {
    "name": "成都市住建局季度公示（街道级）经算术平均聚合",
    "url": "http://cd.bendibao.com/fangchan/2026716/211299.shtm",
-   "evidence": "聚合自 2 个街道样本：锦江区春熙路街道 住宅类 43.76 元/㎡·月（2026Q2公示）、锦江区沙河街道 住宅类 43.0 元/㎡·月（2026Q2公示）"
+   "evidence": "聚合自 4 个街道样本：金牛区抚琴街道 住宅类 34.24 元/㎡·月、金牛区西安路街道 住宅类 34.48 元/㎡·月、金牛区驷马桥街道 住宅类 31.19 元/㎡·月、金牛区荷花池街道 住宅类 37.44 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "aggregate",
+    "by": "aggregate_rent",
+    "note": "简单算术平均规则 v1；街道权重无公开来源不加权"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "聚合规则=街道样本算术平均，可复算；官方公示指导价性质；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-dist-2026q2-锦江区",
+  "city": "成都",
+  "district": "锦江区",
+  "indicator": "official_rent_residential_district_avg",
+  "value_raw": 37.57,
+  "value_std": 37.57,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "成都市住建局季度公示（街道级）经算术平均聚合",
+   "url": "http://cd.bendibao.com/fangchan/2026716/211299.shtm",
+   "evidence": "聚合自 10 个街道样本：锦江区书院街街道 住宅类 38.5 元/㎡·月、锦江区锦官驿街道 住宅类 45.34 元/㎡·月、锦江区牛市口街道 住宅类 38.33 元/㎡·月、锦江区东湖街道 住宅类 40.84 元/㎡·月、锦江区沙河街道 住宅类 43.0 元/㎡·月、锦江区狮子山街道 住宅类 38.24 元/㎡·月、锦江区锦华路街道 住宅类 29.72 元/㎡·月、锦江区柳江街道 住宅类 38.32 元/㎡·月、锦江区成龙路街道 住宅类 32.6 元/㎡·月、锦江区三圣街道 住宅类 30.8 元/㎡·月"
   },
   "trust_tier": "A",
   "coverage_type": "SAMPLE",
@@ -36,8 +67,8 @@
   "city": "成都",
   "district": "青羊区",
   "indicator": "official_rent_residential_district_avg",
-  "value_raw": 39.57,
-  "value_std": 39.57,
+  "value_raw": 32.11,
+  "value_std": 32.11,
   "unit": "元每平方米每月",
   "stat_period": "2026-Q2",
   "published_at": "2026-07-15",
@@ -45,7 +76,7 @@
   "source": {
    "name": "成都市住建局季度公示（街道级）经算术平均聚合",
    "url": "http://cd.bendibao.com/fangchan/2026716/211299.shtm",
-   "evidence": "聚合自 2 个街道样本：青羊区少城街道 住宅类 39.64 元/㎡·月（2026Q2公示）、青羊区西御河街道 住宅类 39.5 元/㎡·月（2026Q2公示）"
+   "evidence": "聚合自 12 个街道样本：青羊区草市街街道 住宅类 36.77 元/㎡·月、青羊区西御河街道 住宅类 39.5 元/㎡·月、青羊区少城街道 住宅类 39.64 元/㎡·月、青羊区草堂街道 住宅类 31.68 元/㎡·月、青羊区府南街道 住宅类 30.84 元/㎡·月、青羊区金沙街道 住宅类 35.45 元/㎡·月、青羊区光华街道 住宅类 33.37 元/㎡·月、青羊区黄田坝街道 住宅类 20.6 元/㎡·月、青羊区苏坡街道 住宅类 33.56 元/㎡·月、青羊区文家街道 住宅类 23.32 元/㎡·月、青羊区蔡桥街道 住宅类 31.85 元/㎡·月、青羊区康河街道 住宅类 28.74 元/㎡·月"
   },
   "trust_tier": "A",
   "coverage_type": "SAMPLE",

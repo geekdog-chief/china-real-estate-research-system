@@ -1,0 +1,808 @@
+[
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-000",
+  "city": "成都",
+  "district": "锦江区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 38.5,
+  "value_std": 38.5,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：锦江区书院街街道 住宅类 38.5 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-001",
+  "city": "成都",
+  "district": "锦江区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 45.34,
+  "value_std": 45.34,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：锦江区锦官驿街道 住宅类 45.34 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-002",
+  "city": "成都",
+  "district": "锦江区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 38.33,
+  "value_std": 38.33,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：锦江区牛市口街道 住宅类 38.33 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-003",
+  "city": "成都",
+  "district": "锦江区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 40.84,
+  "value_std": 40.84,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：锦江区东湖街道 住宅类 40.84 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-004",
+  "city": "成都",
+  "district": "锦江区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 43.0,
+  "value_std": 43.0,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：锦江区沙河街道 住宅类 43.0 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-005",
+  "city": "成都",
+  "district": "锦江区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 38.24,
+  "value_std": 38.24,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：锦江区狮子山街道 住宅类 38.24 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-006",
+  "city": "成都",
+  "district": "锦江区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 29.72,
+  "value_std": 29.72,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：锦江区锦华路街道 住宅类 29.72 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-007",
+  "city": "成都",
+  "district": "锦江区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 38.32,
+  "value_std": 38.32,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：锦江区柳江街道 住宅类 38.32 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-008",
+  "city": "成都",
+  "district": "锦江区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 32.6,
+  "value_std": 32.6,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：锦江区成龙路街道 住宅类 32.6 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-009",
+  "city": "成都",
+  "district": "锦江区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 30.8,
+  "value_std": 30.8,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：锦江区三圣街道 住宅类 30.8 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-010",
+  "city": "成都",
+  "district": "青羊区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 36.77,
+  "value_std": 36.77,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：青羊区草市街街道 住宅类 36.77 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-011",
+  "city": "成都",
+  "district": "青羊区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 39.5,
+  "value_std": 39.5,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：青羊区西御河街道 住宅类 39.5 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-012",
+  "city": "成都",
+  "district": "青羊区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 39.64,
+  "value_std": 39.64,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：青羊区少城街道 住宅类 39.64 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-013",
+  "city": "成都",
+  "district": "青羊区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 31.68,
+  "value_std": 31.68,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：青羊区草堂街道 住宅类 31.68 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-014",
+  "city": "成都",
+  "district": "青羊区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 30.84,
+  "value_std": 30.84,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：青羊区府南街道 住宅类 30.84 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-015",
+  "city": "成都",
+  "district": "青羊区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 35.45,
+  "value_std": 35.45,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：青羊区金沙街道 住宅类 35.45 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-016",
+  "city": "成都",
+  "district": "青羊区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 33.37,
+  "value_std": 33.37,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：青羊区光华街道 住宅类 33.37 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-017",
+  "city": "成都",
+  "district": "青羊区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 20.6,
+  "value_std": 20.6,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：青羊区黄田坝街道 住宅类 20.6 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-018",
+  "city": "成都",
+  "district": "青羊区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 33.56,
+  "value_std": 33.56,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：青羊区苏坡街道 住宅类 33.56 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-019",
+  "city": "成都",
+  "district": "青羊区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 23.32,
+  "value_std": 23.32,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：青羊区文家街道 住宅类 23.32 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-020",
+  "city": "成都",
+  "district": "青羊区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 31.85,
+  "value_std": 31.85,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：青羊区蔡桥街道 住宅类 31.85 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-021",
+  "city": "成都",
+  "district": "青羊区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 28.74,
+  "value_std": 28.74,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：青羊区康河街道 住宅类 28.74 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-022",
+  "city": "成都",
+  "district": "金牛区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 34.24,
+  "value_std": 34.24,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：金牛区抚琴街道 住宅类 34.24 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-023",
+  "city": "成都",
+  "district": "金牛区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 34.48,
+  "value_std": 34.48,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：金牛区西安路街道 住宅类 34.48 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-024",
+  "city": "成都",
+  "district": "金牛区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 31.19,
+  "value_std": 31.19,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：金牛区驷马桥街道 住宅类 31.19 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-cd-2026q2-025",
+  "city": "成都",
+  "district": "金牛区",
+  "indicator": "official_rent_residential_street",
+  "value_raw": 37.44,
+  "value_std": 37.44,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-Q2",
+  "published_at": "2026-07-15",
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市住建局·2026年2季度成都市租赁住房平均租金水平信息（官网原文）",
+   "url": "https://cdzj.chengdu.gov.cn/cdzj/c180810/2026-07/15/content_72441ae654c04946be7b741a944c82b7.shtml",
+   "evidence": "住建局官网全文表照抄：金牛区荷花池街道 住宅类 37.44 元/㎡·月"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官网原文照抄（替换早前转载版本）；2026-12-18 全量重录"
+   }
+  ],
+  "revision": 2,
+  "supersedes": null,
+  "notes": "官方公示指导价性质；全量街道表（本批28街道）；不作正式估值输入，待租金口径裁决与收益率参数"
+ }
+]

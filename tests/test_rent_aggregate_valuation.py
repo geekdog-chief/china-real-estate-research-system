@@ -30,16 +30,22 @@ class RentAggregateTests(unittest.TestCase):
             self.validator.validate(record)
 
     def test_jinjiang_average(self):
+        # 全量28街道重录后：锦江10街道均值37.57
         jinjiang = next(r for r in self.out if r["district"] == "锦江区")
-        self.assertAlmostEqual(43.38, jinjiang["value_std"], places=2)
+        self.assertAlmostEqual(37.57, jinjiang["value_std"], places=2)
+
+    def test_jinniu_first_aggregation(self):
+        # 金牛区4街道首次达到样本门槛
+        jinniu = next(r for r in self.out if r["district"] == "金牛区")
+        self.assertAlmostEqual(34.34, jinniu["value_std"], places=2)
 
     def test_small_sample_districts_excluded(self):
         # 少于2街道样本的区（武侯/成华/高新/龙泉驿固件中各1条）不得出聚合值
         districts = {r["district"] for r in self.out}
         # 固件中武侯/成华/龙泉驿各 1 个街道样本（<2 不出聚合值）；
         # H-33：高新区为功能区，不得与法定区混合，聚合输出中排除
-        for small in ("武侯区", "成华区", "龙泉驿区", "高新区"):
-            self.assertNotIn(small, districts)
+        for absent_district in ("武侯区", "成华区", "龙泉驿区", "高新区"):
+            self.assertNotIn(absent_district, districts)
 
     def test_aggregation_rule_documented(self):
         for record in self.out:
@@ -68,8 +74,9 @@ class ValuationRunnerTests(unittest.TestCase):
                                    encoding="utf-8")
             result = rv.run("成都", "锦江区")
             self.assertEqual("research_preview", result["result_kind"])
-            self.assertAlmostEqual(13014.0, result["research_preview"], delta=1)
-            self.assertAlmostEqual(43.38 * 12, result["annual_rent_per_sqm"], delta=0.1)  # 用聚合值 43.38
+            # 锦江区记录37.57：37.57×12/0.04
+            self.assertAlmostEqual(11271.0, result["research_preview"], delta=1)
+            self.assertAlmostEqual(37.57 * 12, result["annual_rent_per_sqm"], delta=0.1)  # 锦江区记录37.57
         finally:
             params_path.write_text(original, encoding="utf-8")
 
