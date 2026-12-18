@@ -1250,5 +1250,98 @@
   "revision": 1,
   "supersedes": null,
   "notes": "B级汇总转述各市公报；公报原文逐城待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-重庆-2023-resident",
+  "city": "重庆",
+  "district": null,
+  "indicator": "resident_income_per_capita",
+  "value_raw": 37595,
+  "value_std": 37595.0,
+  "unit": "元",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "重庆市2023年国民经济和社会发展统计公报",
+   "url": "https://m12333.cn/policy/mcmwc.html",
+   "evidence": "重庆市2023年国民经济和社会发展统计公报：全市居民人均可支配收入37595元，增长5.4%；城镇47435元，农村20820元；城乡收入比2.28:1"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-重庆-2023-urban",
+  "city": "重庆",
+  "district": null,
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 47435,
+  "value_std": 47435.0,
+  "unit": "元",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "重庆市2023年公报",
+   "url": "https://m12333.cn/policy/mcmwc.html",
+   "evidence": "重庆市2023年公报：城镇居民人均可支配收入47435元，增长4.2%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-重庆-2023-quintile-mid",
+  "city": "重庆",
+  "district": null,
+  "indicator": "income_quintile_middle_group",
+  "value_raw": 33229,
+  "value_std": 33229.0,
+  "unit": "元",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "重庆市2023年公报五等份分组",
+   "url": "https://m12333.cn/policy/mcmwc.html",
+   "evidence": "重庆市2023年公报五等份分组：中间收入组人均可支配收入33229元；中间偏上组48593元；高收入组89271元"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "五等份分组可作中位数替代参考（公报不发布中位数）"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "五等份分组可作中位数替代参考（公报不发布中位数）"
  }
 ]

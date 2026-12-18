@@ -28,6 +28,11 @@ class PopulationTests(unittest.TestCase):
             with self.subTest(record=record["record_id"]):
                 self.validator.validate(record)
 
+    def test_chongqing_declining_population_documented(self):
+        cq = next(r for r in RECORDS
+                  if r["city"] == "重庆" and r["stat_period"] == "2023")
+        self.assertEqual(3191.43, cq["value_std"])
+
     def test_all_eleven_cities_present(self):
         self.assertEqual({"北京", "上海", "广州", "深圳", "成都", "重庆",
                           "郑州", "青岛", "厦门", "温州", "绵阳"}, PRESENT)

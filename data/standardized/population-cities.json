@@ -1114,5 +1114,36 @@
   "revision": 1,
   "supersedes": null,
   "notes": "红黑库转述公报，原文 tjj.my.gov.cn 待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-重庆-2023",
+  "city": "重庆",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 3191.43,
+  "value_std": 3191.43,
+  "unit": "万人",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "重庆市2023年经济运行情况新闻发布会（华龙网/腾讯转载公报）",
+   "url": "https://news.cqnews.net/1/detail/1197928745392427008/web/content_1197928745392427008.html",
+   "evidence": "重庆市2023年经济运行情况新闻发布会（华龙网/腾讯转载公报）：2023年末全市常住人口3191.43万人，比上年末减少21.91万人；人口自然增长率-3.32‰；城镇化率71.67%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "重庆2023年人口减少21.91万，是11城中唯一负增长样本，随记录保存"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "重庆2023年人口减少21.91万，是11城中唯一负增长样本，随记录保存"
  }
 ]
