@@ -1,0 +1,250 @@
+[
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-北京-2026-12",
+  "city": "北京",
+  "district": null,
+  "indicator": "monitored_rent_residential",
+  "value_raw": 80.0,
+  "value_std": 80.0,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-12",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "50城房租出炉（腾讯新闻转述中指院）",
+   "url": "https://view.inews.qq.com/k/20261216A0865600",
+   "evidence": "50城房租出炉（腾讯新闻转述中指院）：上海、深圳、北京位列前三，住宅平均租金分别达到85.2元、83.1元和80.0元/平方米/月"
+  },
+  "trust_tier": "C",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "机构监测经媒体转述"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "监测口径租金，与官方公示租金分离"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-上海-2026-12",
+  "city": "上海",
+  "district": null,
+  "indicator": "monitored_rent_residential",
+  "value_raw": 85.2,
+  "value_std": 85.2,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-12",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "50城房租出炉（腾讯新闻转述中指院）",
+   "url": "https://view.inews.qq.com/k/20261216A0865600",
+   "evidence": "50城房租出炉（腾讯新闻转述中指院）：上海85.2元/平方米/月，50城第一"
+  },
+  "trust_tier": "C",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "机构监测经媒体转述"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "监测口径租金，与官方公示租金分离"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-深圳-2026-12",
+  "city": "深圳",
+  "district": null,
+  "indicator": "monitored_rent_residential",
+  "value_raw": 83.1,
+  "value_std": 83.1,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-12",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "50城房租出炉（腾讯新闻转述中指院）",
+   "url": "https://view.inews.qq.com/k/20261216A0865600",
+   "evidence": "50城房租出炉（腾讯新闻转述中指院）：深圳83.1元/平方米/月，50城第二"
+  },
+  "trust_tier": "C",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "机构监测经媒体转述"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "监测口径租金，与官方公示租金分离"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-50城-2026-06",
+  "city": "全国",
+  "district": null,
+  "indicator": "monitored_rent_residential_50city_avg",
+  "value_raw": 33.97,
+  "value_std": 33.97,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-06",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "中指50城住宅租赁价格指数（CIH）",
+   "url": "https://www.cih-index.com/news/2026-12-11/55304281.html",
+   "evidence": "中指50城住宅租赁价格指数（CIH）：2026-0650城住宅平均租金33.97元/平方米/月，环比上涨0.08%，同比下跌2.82%"
+  },
+  "trust_tier": "C",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "机构监测经媒体转述"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "监测口径租金，与官方公示租金分离"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-50城-2026-07",
+  "city": "全国",
+  "district": null,
+  "indicator": "monitored_rent_residential_50city_avg",
+  "value_raw": 34.01,
+  "value_std": 34.01,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-07",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "中指50城住宅租赁价格指数（CIH）",
+   "url": "https://www.cih-index.com/news/2026-12-11/55304281.html",
+   "evidence": "中指50城住宅租赁价格指数（CIH）：2026-0750城住宅平均租金34.01元/平方米/月，环比涨幅扩大至0.13%，同比下跌2.62%"
+  },
+  "trust_tier": "C",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "机构监测经媒体转述"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "监测口径租金，与官方公示租金分离"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-50城-2026-09",
+  "city": "全国",
+  "district": null,
+  "indicator": "monitored_rent_residential_50city_avg",
+  "value_raw": 33.97,
+  "value_std": 33.97,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-09",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "中指50城住宅租赁价格指数（CIH）",
+   "url": "https://www.cih-index.com/news/2026-12-11/55304281.html",
+   "evidence": "中指50城住宅租赁价格指数（CIH）：2026-0950城住宅平均租金33.97元/平方米/月，环比转为小幅下跌0.17%，同比下跌2.23%"
+  },
+  "trust_tier": "C",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "机构监测经媒体转述"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "监测口径租金，与官方公示租金分离"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-50城-2026-10",
+  "city": "全国",
+  "district": null,
+  "indicator": "monitored_rent_residential_50city_avg",
+  "value_raw": 33.87,
+  "value_std": 33.87,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-10",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "中指50城住宅租赁价格指数（CIH）",
+   "url": "https://www.cih-index.com/news/2026-12-11/55304281.html",
+   "evidence": "中指50城住宅租赁价格指数（CIH）：2026-1050城住宅平均租金33.87元/平方米/月，环比下跌0.28%，同比下跌2.02%"
+  },
+  "trust_tier": "C",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "机构监测经媒体转述"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "监测口径租金，与官方公示租金分离"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "rent-50城-2026-11",
+  "city": "全国",
+  "district": null,
+  "indicator": "monitored_rent_residential_50city_avg",
+  "value_raw": 33.72,
+  "value_std": 33.72,
+  "unit": "元每平方米每月",
+  "stat_period": "2026-11",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "中指50城住宅租赁价格指数（CIH）",
+   "url": "https://www.cih-index.com/news/2026-12-11/55304281.html",
+   "evidence": "中指50城住宅租赁价格指数（CIH）：2026-1150城住宅平均租金33.72元/平方米/月，环比下跌0.43%，同比下跌1.85%；1-11月累计下跌1.29%"
+  },
+  "trust_tier": "C",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "机构监测经媒体转述"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "监测口径租金，与官方公示租金分离"
+ }
+]

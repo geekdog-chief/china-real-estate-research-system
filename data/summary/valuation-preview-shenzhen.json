@@ -1,0 +1,33 @@
+{
+ "schema_version": "1.0",
+ "result_kind": "research_preview",
+ "city": "深圳",
+ "inputs": {
+  "listing_price_avg_sqm": {
+   "value": 49984,
+   "tier": "B",
+   "record_id": "list-深圳-2026-12",
+   "note": "58同城挂牌监测，2026-12"
+  },
+  "monthly_rent_per_sqm": {
+   "value": 83.1,
+   "tier": "C",
+   "record_id": "rent-深圳-2026-12",
+   "note": "中指监测经腾讯转述"
+  },
+  "assumed_gross_yield": {
+   "value": 0.04,
+   "note": "研究假设（一线区间3%-5%中值），未经批准"
+  }
+ },
+ "annual_rent_per_sqm": 997.2,
+ "conservative_value_per_sqm": 24930.0,
+ "listing_to_value_ratio": 2.0,
+ "implied_gross_yield_at_listing": 2.0,
+ "answer": "按4%假设毛回报率，深圳挂牌均价是保守估值的 2.0 倍；挂牌价隐含的毛租金回报率仅 2.0%",
+ "caveats": [
+  "挂牌价≠成交价（分子为B级挂牌口径）",
+  "租金为中指监测口径（C级），非官方公示",
+  "一线区间3%-5%的敏感性未展开，正式估值待参数批准"
+ ]
+}
