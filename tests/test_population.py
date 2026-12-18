@@ -32,7 +32,7 @@ class PopulationTests(unittest.TestCase):
         self.assertEqual({"北京", "上海", "广州", "深圳", "成都", "重庆",
                           "郑州", "青岛", "厦门", "温州", "绵阳"}, PRESENT)
         self.assertEqual(0, len(ABSENT))
-        self.assertEqual(2, sum(1 for r in RECORDS if r["city"] == "深圳"))
+        self.assertEqual(3, sum(1 for r in RECORDS if r["city"] == "深圳"))
 
     def test_mianyang_census_linkage(self):
         my = next(r for r in RECORDS if r["city"] == "绵阳")
@@ -50,6 +50,17 @@ class PopulationTests(unittest.TestCase):
             self.assertAlmostEqual(value, districts.get(known), places=1)
         self.assertGreaterEqual(len(districts), 6)  # 郫都/成华/青羊/锦江/武侯/龙泉驿
 
+    def test_five_cities_have_2023(self):
+        for city in ("北京", "上海", "广州", "深圳", "成都"):
+            periods = {r["stat_period"] for r in RECORDS
+                       if r["city"] == city and r["district"] is None}
+            self.assertIn("2023", periods, f"{city} 缺2023")
+
+    def test_chengdu_three_year_sequence(self):
+        periods = sorted({r["stat_period"] for r in RECORDS
+                          if r["city"] == "成都" and r["district"] is None})
+        self.assertEqual(["2023", "2024", "2025"], periods)
+
     def test_tier1_cities_2025_present(self):
         for city in ("北京", "上海", "广州", "深圳"):
             self.assertIn("2025", {r["stat_period"] for r in RECORDS
@@ -59,10 +70,10 @@ class PopulationTests(unittest.TestCase):
         cy = next(r for r in RECORDS if r.get("district") == "朝阳区")
         self.assertAlmostEqual(341.9, cy["value_std"], places=1)
 
-    def test_chengdu_city_two_periods(self):
+    def test_chengdu_city_three_periods(self):
         periods = sorted({r["stat_period"] for r in RECORDS if r["city"] == "成都"
                           and r["district"] is None})
-        self.assertEqual(["2024", "2025"], periods)
+        self.assertEqual(["2023", "2024", "2025"], periods)
 
     def test_shenzhen_growth_verifiable(self):
         sz2024 = next(r for r in RECORDS if r["city"] == "深圳" and r["stat_period"] == "2024")

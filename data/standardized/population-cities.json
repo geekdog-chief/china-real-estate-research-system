@@ -897,5 +897,160 @@
   "revision": 1,
   "supersedes": null,
   "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-北京-2023",
+  "city": "北京",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 2185.8,
+  "value_std": 2185.8,
+  "unit": "万人",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "澎湃新闻梳理各市2023年公报",
+   "url": "http://m.cyol.com/gb/articles/2024-04/29/content_qbG6GqCpdJ.html",
+   "evidence": "澎湃新闻梳理各市2023年公报：北京2023年常住人口2185.8万人，增量1.5万人（止跌回升）"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-上海-2023",
+  "city": "上海",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 2487.45,
+  "value_std": 2487.45,
+  "unit": "万人",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "澎湃新闻梳理各市2023年公报",
+   "url": "http://m.cyol.com/gb/articles/2024-04/29/content_qbG6GqCpdJ.html",
+   "evidence": "澎湃新闻梳理各市2023年公报：上海2023年常住人口2487.45万人，增量11.56万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-广州-2023",
+  "city": "广州",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 1882.7,
+  "value_std": 1882.7,
+  "unit": "万人",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "澎湃新闻梳理各市2023年公报",
+   "url": "http://m.cyol.com/gb/articles/2024-04/29/content_qbG6GqCpdJ.html",
+   "evidence": "澎湃新闻梳理各市2023年公报：广州2023年常住人口1882.7万人，增量9.29万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-深圳-2023",
+  "city": "深圳",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 1779.01,
+  "value_std": 1779.01,
+  "unit": "万人",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "澎湃新闻梳理各市2023年公报",
+   "url": "http://m.cyol.com/gb/articles/2024-04/29/content_qbG6GqCpdJ.html",
+   "evidence": "澎湃新闻梳理各市2023年公报：深圳2023年常住人口1779.01万人，增量12.83万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-成都-2023",
+  "city": "成都",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 2140.3,
+  "value_std": 2140.3,
+  "unit": "万人",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "成都市统计局2023年人口主要数据公报（郫都区政府网转载）",
+   "url": "https://www.pidu.gov.cn/pidu/c125560/2024-03/20/content_d5503fb08ef44a4baa5be4e3a95d6415.shtml",
+   "evidence": "成都市统计局2023年人口主要数据公报（郫都区政府网转载）：2023年末常住人口2140.3万人，比上年末增加13.5万人；城镇化率80.5%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
  }
 ]
