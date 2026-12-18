@@ -35,8 +35,18 @@ class PopulationTests(unittest.TestCase):
         self.assertEqual(3, sum(1 for r in RECORDS if r["city"] == "深圳"))
 
     def test_mianyang_census_linkage(self):
-        my = next(r for r in RECORDS if r["city"] == "绵阳")
+        my = next(r for r in RECORDS
+                  if r["city"] == "绵阳" and r["stat_period"] == "2024")
         self.assertEqual(492.2, my["value_std"])
+
+    def test_zhengzhou_two_periods(self):
+        periods = sorted({r["stat_period"] for r in RECORDS if r["city"] == "郑州"})
+        self.assertEqual(["2023", "2024", "2025"], periods)
+
+    def test_mianyang_two_periods(self):
+        periods = sorted({r["stat_period"] for r in RECORDS
+                          if r["city"] == "绵阳" and r["district"] is None})
+        self.assertEqual(["2023", "2024"], periods)
 
     def test_absent_cities_not_fabricated(self):
         for city in ABSENT:

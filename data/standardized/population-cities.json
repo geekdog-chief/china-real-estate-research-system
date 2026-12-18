@@ -1052,5 +1052,67 @@
   "revision": 1,
   "supersedes": null,
   "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-郑州-2023",
+  "city": "郑州",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 1300.8,
+  "value_std": 1300.8,
+  "unit": "万人",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "郑州市2023年国民经济和社会发展统计公报（正观新闻发布）",
+   "url": "https://www.zhengguannews.cn/zghnews/220361.html",
+   "evidence": "郑州市2023年国民经济和社会发展统计公报（正观新闻发布）：2023年末全市常住人口1300.8万人，较上年增加18万人；自然增长率2.64‰"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "A级媒体发布公报全文，统计局原文链接待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "A级媒体发布公报全文，统计局原文链接待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-绵阳-2023",
+  "city": "绵阳",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 491.1,
+  "value_std": 491.1,
+  "unit": "万人",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "2023年绵阳市国民经济和社会发展统计公报（红黑库转述）",
+   "url": "https://tjgb.hongheiku.com/djs/57303.html",
+   "evidence": "2023年绵阳市国民经济和社会发展统计公报（红黑库转述）：2023年末常住人口491.10万人，比上年增加1.30万人；城镇化率56.07%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "红黑库转述公报，原文 tjj.my.gov.cn 待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "红黑库转述公报，原文 tjj.my.gov.cn 待补"
  }
 ]

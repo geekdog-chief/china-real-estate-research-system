@@ -1033,5 +1033,222 @@
   "revision": 1,
   "supersedes": null,
   "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-北京-2023-urban",
+  "city": "北京",
+  "district": null,
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 88650,
+  "value_std": 88650.0,
+  "unit": "元",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）",
+   "url": "https://www.sohu.com/a/804832639_120340049",
+   "evidence": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）：北京2023年城镇居民人均可支配收入88650元"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "B级汇总转述各市公报；公报原文逐城待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "B级汇总转述各市公报；公报原文逐城待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-上海-2023-urban",
+  "city": "上海",
+  "district": null,
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 89477,
+  "value_std": 89477.0,
+  "unit": "元",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）",
+   "url": "https://www.sohu.com/a/804832639_120340049",
+   "evidence": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）：上海2023年城镇居民人均可支配收入89477元"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "B级汇总转述各市公报；公报原文逐城待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "B级汇总转述各市公报；公报原文逐城待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-广州-2023-urban",
+  "city": "广州",
+  "district": null,
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 80501,
+  "value_std": 80501.0,
+  "unit": "元",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）",
+   "url": "https://www.sohu.com/a/804832639_120340049",
+   "evidence": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）：广州2023年城镇居民人均可支配收入80501元"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "B级汇总转述各市公报；公报原文逐城待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "B级汇总转述各市公报；公报原文逐城待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-深圳-2023-urban",
+  "city": "深圳",
+  "district": null,
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 76910,
+  "value_std": 76910.0,
+  "unit": "元",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）",
+   "url": "https://www.sohu.com/a/804832639_120340049",
+   "evidence": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）：深圳2023年城镇居民人均可支配收入76910元"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "B级汇总转述各市公报；公报原文逐城待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "B级汇总转述各市公报；公报原文逐城待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-厦门-2023-urban",
+  "city": "厦门",
+  "district": null,
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 72880,
+  "value_std": 72880.0,
+  "unit": "元",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）",
+   "url": "https://www.sohu.com/a/804832639_120340049",
+   "evidence": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）：厦门2023年城镇居民人均可支配收入72880元"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "B级汇总转述各市公报；公报原文逐城待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "B级汇总转述各市公报；公报原文逐城待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-青岛-2023-urban",
+  "city": "青岛",
+  "district": null,
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 65751,
+  "value_std": 65751.0,
+  "unit": "元",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）",
+   "url": "https://www.sohu.com/a/804832639_120340049",
+   "evidence": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）：青岛2023年城镇居民人均可支配收入65751元"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "B级汇总转述各市公报；公报原文逐城待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "B级汇总转述各市公报；公报原文逐城待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-温州-2023-urban",
+  "city": "温州",
+  "district": null,
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 77973,
+  "value_std": 77973.0,
+  "unit": "元",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）",
+   "url": "https://www.sohu.com/a/804832639_120340049",
+   "evidence": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）：温州2023年城镇居民人均可支配收入77973元"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "B级汇总转述各市公报；公报原文逐城待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "B级汇总转述各市公报；公报原文逐城待补"
  }
 ]

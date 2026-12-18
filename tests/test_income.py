@@ -48,10 +48,17 @@ class IncomeTests(unittest.TestCase):
         self.assertIn("城镇口径", gz["notes"])
 
 
-    def test_wenzhou_two_periods(self):
+    def test_seven_cities_2023_urban(self):
+        for city in ("北京", "上海", "广州", "深圳", "厦门", "青岛", "温州"):
+            periods = {r["stat_period"] for r in RECORDS
+                       if r["city"] == city and "urban" in r["indicator"]}
+            self.assertIn("2023", periods, f"{city} 缺2023城镇口径")
+
+    def test_wenzhou_three_periods(self):
         periods = sorted({r["stat_period"] for r in RECORDS
-                          if r["city"] == "温州"})
-        self.assertEqual(["2024", "2025"], periods)
+                          if r["city"] == "温州"
+                          and r["indicator"] == "resident_income_per_capita"})
+        self.assertEqual(["2024", "2025"], periods)  # 全体口径双年；2023为城镇口径
 
     def test_chengdu_present_multi_caliber(self):
         self.assertIn("成都", PRESENT)
