@@ -1,0 +1,777 @@
+[
+ {
+  "schema_version": "1.0",
+  "record_id": "list-深圳-2026-01",
+  "city": "深圳",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 53390,
+  "value_std": 53390.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-01",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "58同城·深圳房价（挂牌监测）",
+   "url": "https://sz.58.com/fangjia/5804/",
+   "evidence": "58同城深圳房价走势：2026-01二手房价格均价53390元/平米"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-深圳-2026-02",
+  "city": "深圳",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 53781,
+  "value_std": 53781.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-02",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "58同城·深圳房价（挂牌监测）",
+   "url": "https://sz.58.com/fangjia/5804/",
+   "evidence": "58同城深圳房价走势：2026-02二手房价格均价53781元/平米"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-深圳-2026-03",
+  "city": "深圳",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 53598,
+  "value_std": 53598.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-03",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "58同城·深圳房价（挂牌监测）",
+   "url": "https://sz.58.com/fangjia/5804/",
+   "evidence": "58同城深圳房价走势：2026-03二手房价格均价53598元/平米"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-深圳-2026-04",
+  "city": "深圳",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 53066,
+  "value_std": 53066.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-04",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "58同城·深圳房价（挂牌监测）",
+   "url": "https://sz.58.com/fangjia/5804/",
+   "evidence": "58同城深圳房价走势：2026-04二手房价格均价53066元/平米"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-深圳-2026-05",
+  "city": "深圳",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 52309,
+  "value_std": 52309.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-05",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "58同城·深圳房价（挂牌监测）",
+   "url": "https://sz.58.com/fangjia/5804/",
+   "evidence": "58同城深圳房价走势：2026-05二手房价格均价52309元/平米"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-深圳-2026-06",
+  "city": "深圳",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 52583,
+  "value_std": 52583.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-06",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "58同城·深圳房价（挂牌监测）",
+   "url": "https://sz.58.com/fangjia/5804/",
+   "evidence": "58同城深圳房价走势：2026-06二手房价格均价52583元/平米"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-深圳-2026-07",
+  "city": "深圳",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 52365,
+  "value_std": 52365.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-07",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "58同城·深圳房价（挂牌监测）",
+   "url": "https://sz.58.com/fangjia/5804/",
+   "evidence": "58同城深圳房价走势：2026-07二手房价格均价52365元/平米"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-深圳-2026-08",
+  "city": "深圳",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 52049,
+  "value_std": 52049.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-08",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "58同城·深圳房价（挂牌监测）",
+   "url": "https://sz.58.com/fangjia/5804/",
+   "evidence": "58同城深圳房价走势：2026-08二手房价格均价52049元/平米"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-深圳-2026-09",
+  "city": "深圳",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 51470,
+  "value_std": 51470.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-09",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "58同城·深圳房价（挂牌监测）",
+   "url": "https://sz.58.com/fangjia/5804/",
+   "evidence": "58同城深圳房价走势：2026-09二手房价格均价51470元/平米"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-深圳-2026-10",
+  "city": "深圳",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 50392,
+  "value_std": 50392.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-10",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "58同城·深圳房价（挂牌监测）",
+   "url": "https://sz.58.com/fangjia/5804/",
+   "evidence": "58同城深圳房价走势：2026-10二手房价格均价50392元/平米"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-深圳-2026-11",
+  "city": "深圳",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 49979,
+  "value_std": 49979.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-11",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "58同城·深圳房价（挂牌监测）",
+   "url": "https://sz.58.com/fangjia/5804/",
+   "evidence": "58同城深圳房价走势：2026-11二手房价格均价49979元/平米"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-深圳-2026-12",
+  "city": "深圳",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 49984,
+  "value_std": 49984.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-12",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "58同城·深圳房价（挂牌监测）",
+   "url": "https://sz.58.com/fangjia/5804/",
+   "evidence": "58同城深圳房价走势：2026-12二手房价格均价49984元/平米"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-广州-2026-01",
+  "city": "广州",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 34668,
+  "value_std": 34668.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-01",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "安居客·广州房价（挂牌监测）",
+   "url": "https://www.anjuke.com/fangjia/guangzhou2026/",
+   "evidence": "安居客广州房价走势：2026-01二手房价格均价34668元/平米，"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-广州-2026-02",
+  "city": "广州",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 34313,
+  "value_std": 34313.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-02",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "安居客·广州房价（挂牌监测）",
+   "url": "https://www.anjuke.com/fangjia/guangzhou2026/",
+   "evidence": "安居客广州房价走势：2026-02二手房价格均价34313元/平米，"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-广州-2026-03",
+  "city": "广州",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 34167,
+  "value_std": 34167.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-03",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "安居客·广州房价（挂牌监测）",
+   "url": "https://www.anjuke.com/fangjia/guangzhou2026/",
+   "evidence": "安居客广州房价走势：2026-03二手房价格均价34167元/平米，"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-广州-2026-04",
+  "city": "广州",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 33234,
+  "value_std": 33234.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-04",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "安居客·广州房价（挂牌监测）",
+   "url": "https://www.anjuke.com/fangjia/guangzhou2026/",
+   "evidence": "安居客广州房价走势：2026-04二手房价格均价33234元/平米，"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-广州-2026-05",
+  "city": "广州",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 32176,
+  "value_std": 32176.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-05",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "安居客·广州房价（挂牌监测）",
+   "url": "https://www.anjuke.com/fangjia/guangzhou2026/",
+   "evidence": "安居客广州房价走势：2026-05二手房价格均价32176元/平米，"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-广州-2026-06",
+  "city": "广州",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 32068,
+  "value_std": 32068.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-06",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "安居客·广州房价（挂牌监测）",
+   "url": "https://www.anjuke.com/fangjia/guangzhou2026/",
+   "evidence": "安居客广州房价走势：2026-06二手房价格均价32068元/平米，"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-广州-2026-07",
+  "city": "广州",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 31520,
+  "value_std": 31520.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-07",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "安居客·广州房价（挂牌监测）",
+   "url": "https://www.anjuke.com/fangjia/guangzhou2026/",
+   "evidence": "安居客广州房价走势：2026-07二手房价格均价31520元/平米，"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-广州-2026-08",
+  "city": "广州",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 30985,
+  "value_std": 30985.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-08",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "安居客·广州房价（挂牌监测）",
+   "url": "https://www.anjuke.com/fangjia/guangzhou2026/",
+   "evidence": "安居客广州房价走势：2026-08二手房价格均价30985元/平米，"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-广州-2026-09",
+  "city": "广州",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 30060,
+  "value_std": 30060.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-09",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "安居客·广州房价（挂牌监测）",
+   "url": "https://www.anjuke.com/fangjia/guangzhou2026/",
+   "evidence": "安居客广州房价走势：2026-09二手房价格均价30060元/平米，"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-广州-2026-10",
+  "city": "广州",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 30642,
+  "value_std": 30642.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-10",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "安居客·广州房价（挂牌监测）",
+   "url": "https://www.anjuke.com/fangjia/guangzhou2026/",
+   "evidence": "安居客广州房价走势：2026-10二手房价格均价30642元/平米，"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-广州-2026-11",
+  "city": "广州",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 31862,
+  "value_std": 31862.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-11",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "安居客·广州房价（挂牌监测）",
+   "url": "https://www.anjuke.com/fangjia/guangzhou2026/",
+   "evidence": "安居客广州房价走势：2026-11二手房价格均价31862元/平米，"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-广州-2026-12",
+  "city": "广州",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 31988,
+  "value_std": 31988.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-12",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "安居客·广州房价（挂牌监测）",
+   "url": "https://www.anjuke.com/fangjia/guangzhou2026/",
+   "evidence": "安居客广州房价走势：2026-12二手房价格均价31988元/平米，同比去年下跌8.35%"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "list-青岛-2026-02",
+  "city": "青岛",
+  "district": null,
+  "indicator": "secondhand_listing_price_avg",
+  "value_raw": 13522,
+  "value_std": 13522.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-02",
+  "published_at": null,
+  "collected_at": "2026-12-18",
+  "source": {
+   "name": "方正证券百城二手房市场月报（转载中指挂牌数据）",
+   "url": "https://pdf.dfcfw.com/pdf/H3_AP202603041820259810_1.pdf",
+   "evidence": "百城二手房挂牌均价同比变化表：青岛13522元/㎡，同比-9.78%"
+  },
+  "trust_tier": "B",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "平台挂牌监测口径，非成交均价，与成交价序列分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "挂牌价≠成交价（口径分离纪律）；平台监测样本，SAMPLE覆盖"
+ }
+]
