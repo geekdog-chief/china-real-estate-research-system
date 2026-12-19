@@ -42,8 +42,8 @@ def build():
                                          "record_id": "inc-成都-2025-resident"},
         },
         "calibers": results,
-        "main_answer": f"成都人均口径90㎡房价收入比 {main['ratio_per_capita']} 倍"
-                         "（家庭口径缺证据，C4；此为人均口径非家庭口径）",
+        "main_answer": f"成都人均收入购房年数（90㎡住宅）{main['ratio_per_capita']} 年"
+                         "（家庭口径缺证据，C4；此为个人收入口径，非家庭房价收入比）",
         "caveats": [
             "单价为C级监测口径，非全量备案",
             "收入为2025年，单价为2026-01时点，存在时滞",

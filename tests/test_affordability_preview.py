@@ -34,6 +34,12 @@ class AffordabilityPreviewTests(unittest.TestCase):
         for c in self.preview["calibers"]:
             self.assertIn("人均口径", c["caliber_note"])
 
+    def test_renamed_not_standard_ratio(self):
+        # H-44：名称必须为“人均收入购房年数”，不得称标准房价收入比
+        ans = self.preview["main_answer"]
+        self.assertTrue(ans.startswith("成都人均收入购房年数（90㎡住宅）"))
+        self.assertIn(" 年", ans)  # 单位为"年"非"倍"
+
     def test_preview_never_formal(self):
         self.assertEqual("research_preview", self.preview["result_kind"])
 
