@@ -5,13 +5,23 @@
  "inputs": {
   "unit_price_sqm": {
    "value": 12200.0,
-   "tier": "C",
+   "trust_tier": "C",
+   "stat_period": "2026-01",
+   "review_status": "pending",
+   "coverage_type": "SAMPLE",
    "record_id": "deal-chengdu-2026-01-avg"
   },
   "annual_income_per_capita": {
    "value": 54363.0,
-   "tier": "A",
+   "trust_tier": "A",
+   "stat_period": "2025",
+   "review_status": "pending",
+   "coverage_type": "COMPLETE",
    "record_id": "inc-成都-2025-resident"
+  },
+  "assumed_gross_yield": {
+   "value": 0.04,
+   "note": "研究假设（二线区间下限4%），未经批准"
   }
  },
  "calibers": [
@@ -19,31 +29,31 @@
    "area_sqm": 70,
    "is_main_caliber": false,
    "total_price": 854000.0,
-   "ratio_per_capita": 15.71,
+   "years_of_income_per_capita": 15.71,
    "household_ratio": null,
-   "caliber_note": "总价/人均可支配收入（人均口径，非家庭房价收入比）"
+   "caliber_note": "总价/人均可支配收入（个人收入口径购房年数，非家庭房价收入比）"
   },
   {
    "area_sqm": 90,
    "is_main_caliber": true,
    "total_price": 1098000.0,
-   "ratio_per_capita": 20.2,
+   "years_of_income_per_capita": 20.2,
    "household_ratio": null,
-   "caliber_note": "总价/人均可支配收入（人均口径，非家庭房价收入比）"
+   "caliber_note": "总价/人均可支配收入（个人收入口径购房年数，非家庭房价收入比）"
   },
   {
    "area_sqm": 120,
    "is_main_caliber": false,
    "total_price": 1464000.0,
-   "ratio_per_capita": 26.93,
+   "years_of_income_per_capita": 26.93,
    "household_ratio": null,
-   "caliber_note": "总价/人均可支配收入（人均口径，非家庭房价收入比）"
+   "caliber_note": "总价/人均可支配收入（个人收入口径购房年数，非家庭房价收入比）"
   }
  ],
- "main_answer": "成都人均收入购房年数（90㎡住宅）20.2 年（家庭口径缺证据，C4；此为个人收入口径，非家庭房价收入比）",
+ "main_answer": "成都人均收入购房年数（90㎡住宅）20.2 年（家庭口径缺证据，C4）",
  "caveats": [
-  "单价为C级监测口径，非全量备案",
-  "收入为2025年，单价为2026-01时点，存在时滞",
-  "人均口径显著低于家庭口径感受（家庭收入≈人均×规模）"
+  "房价为C级监测口径，非全量备案",
+  "收入与房价存在时点差（见inputs统计期）",
+  "个人收入口径，显著低于家庭口径感受"
  ]
 }

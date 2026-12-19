@@ -1,60 +1,85 @@
-"""房价收入比预览模块（宪法 C 章，research_preview 纪律）。
+"""成都人均收入购房年数预览（H-44/H-45，research_preview 纪律）。
 
-分子：二手住宅成交均价（成都 12,200 元/㎡，C级监测，2026-01）；
-分母：全体居民人均可支配收入（成都 54,363 元，2025公报，A级）；
-面积口径：70/90/120 ㎡（C3：90为主口径，70/120参考）；
-家庭口径：缺结构化家庭规模证据（C4），只出人均口径，ratio=None 纪律。
-
-输出 data/summary/affordability-preview-chengdu.json（research_preview）。
+数据来源（H-45）：按 record_id 从标准化层动态读取，校验统计期/审核状态/来源等级：
+- 房价：record_id=deal-chengdu-2026-01-avg（C级监测成交价）
+- 收入：成都市 resident_income_per_capita 最新期（A级公报）
+任一输入 review_status=approved 之外不阻断（preview 性质），但须显式透传。
+家庭口径缺证据（C4）→ household_ratio 恒 None。
 """
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CITY = "成都"
-UNIT_PRICE = 12200.0  # C级，deal-chengdu-2026-01
-INCOME = 54363.0      # A级，成都2025全体
 AREAS = (70, 90, 120)
+DEAL_RECORD_ID = "deal-chengdu-2026-01-avg"
+YIELD_ASSUMPTION = 0.04  # 研究假设（二线区间下限），未经批准
+
+
+def _load(name):
+    return json.loads(
+        (ROOT / "data/standardized" / name).read_text(encoding="utf-8"))
+
+
+def _validate(record, label):
+    if record["trust_tier"] not in ("A", "B", "C"):
+        raise ValueError(f"{label}: 非法 trust_tier（{record['record_id']}）")
+    if not record["stat_period"]:
+        raise ValueError(f"{label}: stat_period 为空（{record['record_id']}）")
 
 
 def build():
-    # 人均口径"总价/人均收入"是合法的人均指标（非家庭房价收入比）；
-    # 家庭口径仍走模块 C4 门禁：无结构化证据 → None。
+    deal = next(r for r in (_load("deal-chengdu-2026-01.json")
+                            + _load("deal-price-cities.json"))
+                if r["record_id"] == DEAL_RECORD_ID)
+    incomes = [r for r in _load("income-cities.json")
+               if r["city"] == CITY
+               and r["indicator"] == "resident_income_per_capita"]
+    if not incomes:
+        raise ValueError("成都全体收入记录缺失")
+    income = sorted(incomes, key=lambda r: r["stat_period"])[-1]
+    _validate(deal, "房价")
+    _validate(income, "收入")
+    unit_price, annual_income = float(deal["value_std"]), float(income["value_std"])
     results = []
     for area in AREAS:
         results.append({
             "area_sqm": area,
             "is_main_caliber": area == 90,
-            "total_price": UNIT_PRICE * area,
-            "ratio_per_capita": round(UNIT_PRICE * area / INCOME, 2),
+            "total_price": unit_price * area,
+            "years_of_income_per_capita": round(unit_price * area / annual_income, 2),
             "household_ratio": None,  # C4：缺证据，保持 None
-            "caliber_note": "总价/人均可支配收入（人均口径，非家庭房价收入比）",
+            "caliber_note": "总价/人均可支配收入（个人收入口径购房年数，非家庭房价收入比）",
         })
     main = next(r for r in results if r["is_main_caliber"])
     return {
-        "schema_version": "1.0",
-        "result_kind": "research_preview",
-        "city": CITY,
+        "schema_version": "1.0", "result_kind": "research_preview", "city": CITY,
         "inputs": {
-            "unit_price_sqm": {"value": UNIT_PRICE, "tier": "C",
-                               "record_id": "deal-chengdu-2026-01-avg"},
-            "annual_income_per_capita": {"value": INCOME, "tier": "A",
-                                         "record_id": "inc-成都-2025-resident"},
+            "unit_price_sqm": {"value": unit_price, "trust_tier": deal["trust_tier"],
+                                 "stat_period": deal["stat_period"],
+                                 "review_status": deal["review_status"],
+                                 "coverage_type": deal["coverage_type"],
+                                 "record_id": deal["record_id"]},
+            "annual_income_per_capita": {"value": annual_income,
+                                         "trust_tier": income["trust_tier"],
+                                         "stat_period": income["stat_period"],
+                                         "review_status": income["review_status"],
+                                         "coverage_type": income["coverage_type"],
+                                         "record_id": income["record_id"]},
+            "assumed_gross_yield": {"value": YIELD_ASSUMPTION,
+                                     "note": "研究假设（二线区间下限4%），未经批准"},
         },
         "calibers": results,
-        "main_answer": f"成都人均收入购房年数（90㎡住宅）{main['ratio_per_capita']} 年"
-                         "（家庭口径缺证据，C4；此为个人收入口径，非家庭房价收入比）",
-        "caveats": [
-            "单价为C级监测口径，非全量备案",
-            "收入为2025年，单价为2026-01时点，存在时滞",
-            "人均口径显著低于家庭口径感受（家庭收入≈人均×规模）",
-        ],
+        "main_answer": f"成都人均收入购房年数（90㎡住宅）{main['years_of_income_per_capita']} 年"
+                         "（家庭口径缺证据，C4）",
+        "caveats": ["房价为C级监测口径，非全量备案",
+                     "收入与房价存在时点差（见inputs统计期）",
+                     "个人收入口径，显著低于家庭口径感受"],
     }
 
 
 def main():
     out = ROOT / "data/summary/affordability-preview-chengdu.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(build(), ensure_ascii=False, indent=1),
                    encoding="utf-8")
     print(build()["main_answer"])
