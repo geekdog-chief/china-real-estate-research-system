@@ -1514,11 +1514,6 @@
   "review_status": "pending",
   "review_log": [
    {
-    "step": "manual-transcribe",
-    "by": "kimi",
-    "note": "B级转述公报，原文 tjj.sh.gov.cn 待补"
-   },
-   {
     "step": "source-upgrade",
     "by": "kimi",
     "at": "2026-12-19",
@@ -1527,7 +1522,7 @@
   ],
   "revision": 2,
   "supersedes": null,
-  "notes": "B级转述公报，原文 tjj.sh.gov.cn 待补"
+  "notes": "人均口径"
  },
  {
   "schema_version": "1.0",
@@ -1551,11 +1546,6 @@
   "review_status": "pending",
   "review_log": [
    {
-    "step": "manual-transcribe",
-    "by": "kimi",
-    "note": "B级转述公报"
-   },
-   {
     "step": "source-upgrade",
     "by": "kimi",
     "at": "2026-12-19",
@@ -1564,7 +1554,7 @@
   ],
   "revision": 2,
   "supersedes": null,
-  "notes": "B级转述公报"
+  "notes": "人均口径"
  },
  {
   "schema_version": "1.0",

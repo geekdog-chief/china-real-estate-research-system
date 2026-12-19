@@ -88,7 +88,7 @@ class IncomeTests(unittest.TestCase):
         cd = next(r for r in RECORDS if r["record_id"] == "inc-成都-2025-resident")
         self.assertIn("chengdu.gov.cn", cd["source"]["url"])
 
-    def test_zhengzhou_income_three_periods(self):
+    def test_zhengzhou_income_two_periods(self):  # 实际覆盖2023-2024，2025未发布
         periods = sorted({r["stat_period"] for r in RECORDS
                           if r["city"] == "郑州"
                           and r["indicator"] == "resident_income_per_capita"})

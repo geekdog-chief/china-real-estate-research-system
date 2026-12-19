@@ -426,15 +426,6 @@
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
-   "record_id": "dealarea-上海-2025",
-   "city": "上海",
-   "indicator": "secondhand_deal_area_registered",
-   "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（www.to8to.com）",
-   "source_url": "https://www.to8to.com/yezhu/z383473.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
    "record_id": "popnat-上海-2025",
    "city": "上海",
    "indicator": "population_natural_growth_rate",

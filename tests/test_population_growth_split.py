@@ -35,7 +35,7 @@ class GrowthSplitTests(unittest.TestCase):
         self.assertAlmostEqual(19.94, r["population_change"], places=2)
         self.assertAlmostEqual(6.95, r["mechanical_growth_residual"], places=2)
 
-    def test_cities_count_from_records(self):
+    def test_eight_city_pairs_from_records(self):  # 重庆/温州各两对，共8对
         self.assertEqual(8, len(OUT["cities"]))  # 重庆/温州各两对
 
     def test_cross_period_flagged(self):
