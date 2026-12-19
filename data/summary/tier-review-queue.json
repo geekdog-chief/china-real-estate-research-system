@@ -1,0 +1,501 @@
+{
+ "schema_version": "1.0",
+ "generated": "check_tier_consistency",
+ "findings": [
+  {
+   "record_id": "inc-成都-2025-resident",
+   "city": "成都",
+   "indicator": "resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（finance.sina.cn）",
+   "source_url": "https://finance.sina.cn/2026-04-15/detail-inhupeis3814625.d.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-郑州-2024-resident",
+   "city": "郑州",
+   "indicator": "resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（m12333.cn）",
+   "source_url": "https://m12333.cn/policy/pykzr.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-郑州-2024-urban",
+   "city": "郑州",
+   "indicator": "urban_resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（m12333.cn）",
+   "source_url": "https://m12333.cn/policy/pykzr.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-武侯-2024-urban",
+   "city": "成都",
+   "indicator": "urban_resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（tjgb.hongheiku.com）",
+   "source_url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/64372.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-青羊-2025-urban",
+   "city": "成都",
+   "indicator": "urban_resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（maptable.com）",
+   "source_url": "https://maptable.com/tjgb/2025/成都市/青羊区/report/cheng-du-shi-qing-yang-qu-2025-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-厦门-2024-resident",
+   "city": "厦门",
+   "indicator": "resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（xm.cnr.cn）",
+   "source_url": "https://xm.cnr.cn/yw/20250326/t20250326_527112613.shtml",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-厦门-2024-urban",
+   "city": "厦门",
+   "indicator": "urban_resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（xm.cnr.cn）",
+   "source_url": "https://xm.cnr.cn/yw/20250326/t20250326_527112613.shtml",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-青岛-2024-resident",
+   "city": "青岛",
+   "indicator": "resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（m12333.cn）",
+   "source_url": "https://m12333.cn/policy/pyrzw.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-青岛-2024-urban",
+   "city": "青岛",
+   "indicator": "urban_resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（m12333.cn）",
+   "source_url": "https://m12333.cn/policy/pyrzw.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-温州-2024-resident",
+   "city": "温州",
+   "indicator": "resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（tjgb.hongheiku.com）",
+   "source_url": "https://tjgb.hongheiku.com/djs/57364.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-温州-2024-urban",
+   "city": "温州",
+   "indicator": "urban_resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（tjgb.hongheiku.com）",
+   "source_url": "https://tjgb.hongheiku.com/djs/57364.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-温州-2025-resident",
+   "city": "温州",
+   "indicator": "resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（tjgb.hongheiku.com）",
+   "source_url": "https://tjgb.hongheiku.com/djs/69549.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-李沧区-2024-urban",
+   "city": "青岛",
+   "indicator": "urban_resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（maptable.com）",
+   "source_url": "https://maptable.com/tjgb/2024/青岛市/李沧区/report/qing-dao-shi-2024-nian-li-cang-qu-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-游仙-2024-urban",
+   "city": "绵阳",
+   "indicator": "urban_resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（tjgb.hongheiku.com）",
+   "source_url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/66353.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-游仙-2025-urban",
+   "city": "绵阳",
+   "indicator": "urban_resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（tjgb.hongheiku.com）",
+   "source_url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/79828.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-北京-2023-urban",
+   "city": "北京",
+   "indicator": "urban_resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（www.sohu.com）",
+   "source_url": "https://www.sohu.com/a/804832639_120340049",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-上海-2023-urban",
+   "city": "上海",
+   "indicator": "urban_resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（www.sohu.com）",
+   "source_url": "https://www.sohu.com/a/804832639_120340049",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-广州-2023-urban",
+   "city": "广州",
+   "indicator": "urban_resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（www.sohu.com）",
+   "source_url": "https://www.sohu.com/a/804832639_120340049",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-深圳-2023-urban",
+   "city": "深圳",
+   "indicator": "urban_resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（www.sohu.com）",
+   "source_url": "https://www.sohu.com/a/804832639_120340049",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-厦门-2023-urban",
+   "city": "厦门",
+   "indicator": "urban_resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（www.sohu.com）",
+   "source_url": "https://www.sohu.com/a/804832639_120340049",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-青岛-2023-urban",
+   "city": "青岛",
+   "indicator": "urban_resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（www.sohu.com）",
+   "source_url": "https://www.sohu.com/a/804832639_120340049",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-温州-2023-urban",
+   "city": "温州",
+   "indicator": "urban_resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（www.sohu.com）",
+   "source_url": "https://www.sohu.com/a/804832639_120340049",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-重庆-2023-resident",
+   "city": "重庆",
+   "indicator": "resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（m12333.cn）",
+   "source_url": "https://m12333.cn/policy/mcmwc.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-重庆-2023-urban",
+   "city": "重庆",
+   "indicator": "urban_resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（m12333.cn）",
+   "source_url": "https://m12333.cn/policy/mcmwc.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-重庆-2023-quintile-mid",
+   "city": "重庆",
+   "indicator": "income_quintile_middle_group",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（m12333.cn）",
+   "source_url": "https://m12333.cn/policy/mcmwc.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-郑州-2023-resident",
+   "city": "郑州",
+   "indicator": "resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（m12333.cn）",
+   "source_url": "https://m12333.cn/policy/mcyzy.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-郑州-2023-urban",
+   "city": "郑州",
+   "indicator": "urban_resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（m12333.cn）",
+   "source_url": "https://m12333.cn/policy/mcyzy.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-上海-2025-resident",
+   "city": "上海",
+   "indicator": "resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（m12333.cn）",
+   "source_url": "https://m12333.cn/qa/sprer.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "inc-上海-2025-urban",
+   "city": "上海",
+   "indicator": "urban_resident_income_per_capita",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（m12333.cn）",
+   "source_url": "https://m12333.cn/qa/sprer.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-成都-2024",
+   "city": "成都",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（m.cyzone.cn）",
+   "source_url": "https://m.cyzone.cn/article/794360.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-重庆-2024",
+   "city": "重庆",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（m.cyzone.cn）",
+   "source_url": "https://m.cyzone.cn/article/794360.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-青羊区-2025",
+   "city": "成都",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（www.hongheiku.com）",
+   "source_url": "https://www.hongheiku.com/lishishuju/28166.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-锦江区-2024",
+   "city": "成都",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（www.hongheiku.com）",
+   "source_url": "https://www.hongheiku.com/lishishuju/22518.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-武侯区-2025",
+   "city": "成都",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（www.gotohui.com）",
+   "source_url": "https://www.gotohui.com/area/2891",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-厦门-2024",
+   "city": "厦门",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（xm.cnr.cn）",
+   "source_url": "https://xm.cnr.cn/yw/20250326/t20250326_527112613.shtml",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-绵阳-2024",
+   "city": "绵阳",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（www.hongheiku.com）",
+   "source_url": "https://www.hongheiku.com/lishishuju/20629.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-温州-2024",
+   "city": "温州",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（www.xiaoyuzhoufm.com）",
+   "source_url": "https://www.xiaoyuzhoufm.com/episode/67da7ba6dd11f9c8c1a8a0a5",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-温州-2025",
+   "city": "温州",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（chinaciv.ai）",
+   "source_url": "https://chinaciv.ai/c/330300/",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-郑州-2025",
+   "city": "郑州",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（tjgb.hongheiku.com）",
+   "source_url": "https://tjgb.hongheiku.com/djs/69360.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-青岛-2024",
+   "city": "青岛",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（www.sd.news.cn）",
+   "source_url": "https://www.sd.news.cn/20250409/d093b2d861a243c9a8560f384aab28c8/c.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-青岛-2025",
+   "city": "青岛",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（tjgb.hongheiku.com）",
+   "source_url": "https://tjgb.hongheiku.com/djs/68442.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-李沧区-2024",
+   "city": "青岛",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（maptable.com）",
+   "source_url": "https://maptable.com/tjgb/2024/青岛市/李沧区/report/qing-dao-shi-2024-nian-li-cang-qu-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-游仙区-2025",
+   "city": "绵阳",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（tjgb.hongheiku.com）",
+   "source_url": "https://tjgb.hongheiku.com/xjtjgb/xj2020/79828.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-郫都区-2025",
+   "city": "成都",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（www.hongheiku.com）",
+   "source_url": "https://www.hongheiku.com/xianjirank/scrkpm/5832.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-上海-2025",
+   "city": "上海",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（www.hongheiku.com）",
+   "source_url": "https://www.hongheiku.com/shijirenkou/1082.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-北京-2023",
+   "city": "北京",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（m.cyol.com）",
+   "source_url": "http://m.cyol.com/gb/articles/2024-04/29/content_qbG6GqCpdJ.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-上海-2023",
+   "city": "上海",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（m.cyol.com）",
+   "source_url": "http://m.cyol.com/gb/articles/2024-04/29/content_qbG6GqCpdJ.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-广州-2023",
+   "city": "广州",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（m.cyol.com）",
+   "source_url": "http://m.cyol.com/gb/articles/2024-04/29/content_qbG6GqCpdJ.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-深圳-2023",
+   "city": "深圳",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（m.cyol.com）",
+   "source_url": "http://m.cyol.com/gb/articles/2024-04/29/content_qbG6GqCpdJ.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-郑州-2023",
+   "city": "郑州",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（www.zhengguannews.cn）",
+   "source_url": "https://www.zhengguannews.cn/zghnews/220361.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-绵阳-2023",
+   "city": "绵阳",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（tjgb.hongheiku.com）",
+   "source_url": "https://tjgb.hongheiku.com/djs/57303.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-重庆-2023",
+   "city": "重庆",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（news.cqnews.net）",
+   "source_url": "https://news.cqnews.net/1/detail/1197928745392427008/web/content_1197928745392427008.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "popnat-上海-2025",
+   "city": "上海",
+   "indicator": "population_natural_growth_rate",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（m12333.cn）",
+   "source_url": "https://m12333.cn/qa/sprer.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "popnat-重庆-2023",
+   "city": "重庆",
+   "indicator": "population_natural_growth_rate",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（news.cqnews.net）",
+   "source_url": "https://news.cqnews.net/1/detail/1197928745392427008/web/content_1197928745392427008.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "popnat-郑州-2023",
+   "city": "郑州",
+   "indicator": "population_natural_growth_rate",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（www.zhengguannews.cn）",
+   "source_url": "https://www.zhengguannews.cn/zghnews/220361.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  }
+ ]
+}
