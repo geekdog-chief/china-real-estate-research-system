@@ -33,6 +33,13 @@ class PopulationTests(unittest.TestCase):
                   if r["city"] == "重庆" and r["stat_period"] == "2023")
         self.assertEqual(3191.43, cq["value_std"])
 
+    def test_xiamen_2024_conflict_correction(self):
+        old = next(r for r in RECORDS if r["record_id"] == "pop-厦门-2024")
+        new = next(r for r in RECORDS if r["record_id"] == "pop-厦门-2024-v2")
+        self.assertEqual(535.00, new["value_std"])
+        self.assertEqual("pop-厦门-2024", new["supersedes"])
+        self.assertNotEqual(old["value_std"], new["value_std"])
+
     def test_xiamen_six_districts_2023(self):
         districts = {r["district"]: r["value_raw"] for r in RECORDS
                      if r["city"] == "厦门" and r.get("district")}

@@ -21,24 +21,6 @@
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
-   "record_id": "inc-厦门-2024-resident",
-   "city": "厦门",
-   "indicator": "resident_income_per_capita",
-   "trust_tier": "A",
-   "reason": "引用公报口径但载体为非官方域名（xm.cnr.cn）",
-   "source_url": "https://xm.cnr.cn/yw/20250326/t20250326_527112613.shtml",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "inc-厦门-2024-urban",
-   "city": "厦门",
-   "indicator": "urban_resident_income_per_capita",
-   "trust_tier": "A",
-   "reason": "引用公报口径但载体为非官方域名（xm.cnr.cn）",
-   "source_url": "https://xm.cnr.cn/yw/20250326/t20250326_527112613.shtml",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
    "record_id": "inc-青岛-2024-resident",
    "city": "青岛",
    "indicator": "resident_income_per_capita",
@@ -54,24 +36,6 @@
    "trust_tier": "A",
    "reason": "来源链声明转述且载体非官方域名（m12333.cn）",
    "source_url": "https://m12333.cn/policy/pyrzw.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "inc-温州-2024-resident",
-   "city": "温州",
-   "indicator": "resident_income_per_capita",
-   "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（finance.66wz.com）",
-   "source_url": "https://finance.66wz.com/system/2025/02/17/105672863.shtml",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "inc-温州-2024-urban",
-   "city": "温州",
-   "indicator": "urban_resident_income_per_capita",
-   "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（finance.66wz.com）",
-   "source_url": "https://finance.66wz.com/system/2025/02/17/105672863.shtml",
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
@@ -153,24 +117,6 @@
    "trust_tier": "A",
    "reason": "引用公报口径但载体为非官方域名（m12333.cn）",
    "source_url": "https://m12333.cn/policy/mcmwc.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "inc-郑州-2023-resident",
-   "city": "郑州",
-   "indicator": "resident_income_per_capita",
-   "trust_tier": "A",
-   "reason": "引用公报口径但载体为非官方域名（m12333.cn）",
-   "source_url": "https://m12333.cn/policy/mcyzy.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "inc-郑州-2023-urban",
-   "city": "郑州",
-   "indicator": "urban_resident_income_per_capita",
-   "trust_tier": "A",
-   "reason": "引用公报口径但载体为非官方域名（m12333.cn）",
-   "source_url": "https://m12333.cn/policy/mcyzy.html",
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
@@ -423,6 +369,15 @@
    "trust_tier": "A",
    "reason": "引用公报口径但载体为非官方域名（fj.sina.cn）",
    "source_url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-厦门-2023-city",
+   "city": "厦门",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（xm.cnr.cn）",
+   "source_url": "https://xm.cnr.cn/yw/20250326/t20250326_527112613.shtml",
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {

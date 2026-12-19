@@ -36,7 +36,14 @@ class GrowthSplitTests(unittest.TestCase):
         self.assertAlmostEqual(6.95, r["mechanical_growth_residual"], places=2)
 
     def test_eight_city_pairs_from_records(self):  # 重庆/温州各两对，共8对
-        self.assertEqual(8, len(OUT["cities"]))  # 重庆/温州各两对
+        self.assertEqual(9, len(OUT["cities"]))  # 重庆/温州各两对+厦门一对
+
+    def test_xiamen_split(self):
+        # 厦门2023→2024：+2.30 = 自然+1.83 + 机械+0.47（双低，人口稳定型）
+        r = _city("厦门")
+        self.assertAlmostEqual(2.30, r["population_change"], places=2)
+        self.assertAlmostEqual(1.83, r["natural_growth"], places=2)
+        self.assertAlmostEqual(0.47, r["mechanical_growth_residual"], places=2)
 
     def test_cross_period_flagged(self):
         # 温州2024→2025：自然率退回基期2024，必须显式标"跨期近似"

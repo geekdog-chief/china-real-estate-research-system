@@ -282,5 +282,36 @@
   "revision": 2,
   "supersedes": null,
   "notes": "自然负增长逐年扩大（2023-3.32→2024-2.88→2025-4.61‰）"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "popnat-厦门-2024",
+  "city": "厦门",
+  "district": null,
+  "indicator": "population_natural_growth_rate",
+  "value_raw": 3.43,
+  "value_std": 3.43,
+  "unit": "千分比",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "厦门市统计局·2024年统计公报（官网原文）",
+   "url": "https://tjj.xm.gov.cn/zfxxgk/zfxxgkml/tjsjzl/ndgb/202503/t20250326_2924164.htm",
+   "evidence": "厦门公报：全市人口出生率7.08‰，死亡率3.65‰，人口自然增长率3.43‰"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "厦门为人口自然正增长城市（+3.43‰），与京沪负增长形成对照"
  }
 ]

@@ -25,9 +25,9 @@ class IncomeTests(unittest.TestCase):
             with self.subTest(record=record["record_id"]):
                 self.validator.validate(record)
 
-    def test_eleven_cities_present(self):
+    def test_eleven_cities_plus_national_present(self):
         self.assertEqual({"北京", "上海", "广州", "深圳", "重庆", "成都", "郑州",
-                          "厦门", "青岛", "温州", "绵阳"}, PRESENT)
+                          "厦门", "青岛", "温州", "绵阳", "全国"}, PRESENT)
 
     def test_mianyang_district_level_only(self):
         my = [r for r in RECORDS if r["city"] == "绵阳"]
@@ -94,6 +94,34 @@ class IncomeTests(unittest.TestCase):
                           and r["indicator"] == "resident_income_per_capita"})
         self.assertEqual(["2023", "2024"], periods)
 
+    def test_qingdao_2025_official(self):
+        qd = next(r for r in RECORDS if r["record_id"] == "inc-青岛-2025-resident")
+        self.assertEqual(62738, qd["value_raw"])
+        self.assertIn("qdtj.qingdao.gov.cn", qd["source"]["url"])
+        qd_u = next(r for r in RECORDS if r["record_id"] == "inc-青岛-2025-urban")
+        self.assertEqual(71703, qd_u["value_raw"])
+
+    def test_wenzhou_2024_official(self):
+        wz = next(r for r in RECORDS if r["record_id"] == "inc-温州-2024-resident")
+        self.assertIn("stats.gov.cn", wz["source"]["url"])
+
+    def test_zhengzhou_2023_official(self):
+        zz = next(r for r in RECORDS if r["record_id"] == "inc-郑州-2023-resident")
+        self.assertIn("tjj.zhengzhou.gov.cn", zz["source"]["url"])
+
+    def test_national_median_two_year_series(self):
+        for year, value in (("2023", 33036), ("2024", 34707)):
+            med = next(r for r in RECORDS
+                       if r["record_id"] == f"inc-全国-{year}-median")
+            self.assertEqual(value, med["value_raw"])
+            self.assertIn("stats.gov.cn", med["source"]["url"])
+
+    def test_national_median_official(self):
+        med = next(r for r in RECORDS if r["record_id"] == "inc-全国-2024-median")
+        self.assertEqual(34707, med["value_raw"])
+        self.assertIn("stats.gov.cn", med["source"]["url"])
+        self.assertIn("84.0%", med["source"]["evidence"])
+
     def test_seven_cities_2023_official_sources(self):
         for rid in ("inc-北京-2023-urban", "inc-上海-2023-urban", "inc-厦门-2023-urban",
                     "inc-青岛-2023-urban"):
@@ -137,9 +165,11 @@ class IncomeTests(unittest.TestCase):
         self.assertEqual({"锦江区": 63100, "武侯区": 63501,
                           "青羊区": 62762, "双流区": 61989}, districts)
 
-    def test_median_not_faked(self):
+    def test_city_median_never_faked(self):
+        # 城市级中位数不发布，永不编造；全国中位数为统计局官方口径，合法存在
         for record in RECORDS:
-            self.assertNotIn("median", record["indicator"])
+            if "median" in record["indicator"]:
+                self.assertEqual("全国", record["city"])
 
 
 if __name__ == "__main__":

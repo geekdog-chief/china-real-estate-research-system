@@ -169,6 +169,39 @@
    }
   },
   {
+   "city": "厦门",
+   "period": "2023→2024",
+   "population_change": 2.3,
+   "natural_growth": 1.83,
+   "mechanical_growth_residual": 0.47,
+   "natural_rate_per_mille": 3.43,
+   "reading": "推算机械增长为正（残差，非核实净流入）",
+   "natural_rate_period": "期末期",
+   "input_refs": {
+    "population_start": {
+     "record_id": "pop-厦门-2023-city",
+     "trust_tier": "A",
+     "review_status": "pending",
+     "coverage_type": "COMPLETE",
+     "stat_period": "2023"
+    },
+    "population_end": {
+     "record_id": "pop-厦门-2024-v2",
+     "trust_tier": "A",
+     "review_status": "pending",
+     "coverage_type": "COMPLETE",
+     "stat_period": "2024"
+    },
+    "natural_rate": {
+     "record_id": "popnat-厦门-2024",
+     "trust_tier": "A",
+     "review_status": "pending",
+     "coverage_type": "COMPLETE",
+     "stat_period": "2024"
+    }
+   }
+  },
+  {
    "city": "温州",
    "period": "2023→2024",
    "population_change": 9.1,

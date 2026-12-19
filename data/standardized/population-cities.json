@@ -1526,5 +1526,67 @@
   "revision": 1,
   "supersedes": null,
   "notes": "区级人口；厦门六区全覆盖（2023）"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-厦门-2024-v2",
+  "city": "厦门",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 535.0,
+  "value_std": 535.0,
+  "unit": "万人",
+  "stat_period": "2024",
+  "published_at": "2025-03-25",
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "厦门市统计局·2024年统计公报（官网原文）",
+   "url": "https://tjj.xm.gov.cn/zfxxgk/zfxxgkml/tjsjzl/ndgb/202503/t20250326_2924164.htm",
+   "evidence": "厦门公报：年末全市常住人口535.00万人，常住人口城镇化率91.01%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "conflict-correction",
+    "by": "kimi",
+    "note": "央广网版pop-厦门-2024为532.70万（初步数），公报终值535.00万，以公报为准；旧记录保留不覆盖"
+   }
+  ],
+  "revision": 1,
+  "supersedes": "pop-厦门-2024",
+  "notes": "修正记录：央广网初步数532.70 vs 公报终值535.00，差2.3万；以统计局公报为准"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-厦门-2023-city",
+  "city": "厦门",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 532.7,
+  "value_std": 532.7,
+  "unit": "万人",
+  "stat_period": "2023",
+  "published_at": "2024-03-26",
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "厦门市2023年统计公报（厦门网/央广网发布全文）",
+   "url": "https://xm.cnr.cn/yw/20250326/t20250326_527112613.shtml",
+   "evidence": "厦门2023公报：全市常住人口532.70万人（六区区级数加总交叉验证：106.6+100.1+109.6+62.2+89.5+64.7=532.7万）"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "公报值+六区加总双重验证；原央广网532.70实为2023年数（2024公报终值535.00），误标期数已随v2修正链澄清"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "2023年市级人口（区级加总交叉验证）；2024年公报终值见pop-厦门-2024-v2"
  }
 ]

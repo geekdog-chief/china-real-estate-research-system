@@ -575,8 +575,8 @@
   "published_at": null,
   "collected_at": "2026-12-17",
   "source": {
-   "name": "厦门市2024年国民经济和社会发展统计公报（央广网发布）",
-   "url": "https://xm.cnr.cn/yw/20250326/t20250326_527112613.shtml",
+   "name": "厦门市统计局·2024年统计公报（官网原文）",
+   "url": "https://tjj.xm.gov.cn/zfxxgk/zfxxgkml/tjsjzl/ndgb/202503/t20250326_2924164.htm",
    "evidence": "厦门市2024年国民经济和社会发展统计公报（央广网发布）：2024年我市全体居民人均可支配收入74249元，同比增长4.5%"
   },
   "trust_tier": "A",
@@ -586,12 +586,18 @@
    {
     "step": "manual-transcribe",
     "by": "kimi",
-    "note": "官方公报原文照抄"
+    "note": "已升级为官方公报原文（历史记录保留）"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为统计局公报原文"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
-  "notes": "人均口径"
+  "notes": "人均口径；来源已升级为官方公报原文"
  },
  {
   "schema_version": "1.0",
@@ -606,8 +612,8 @@
   "published_at": null,
   "collected_at": "2026-12-17",
   "source": {
-   "name": "厦门市2024年公报",
-   "url": "https://xm.cnr.cn/yw/20250326/t20250326_527112613.shtml",
+   "name": "厦门市统计局·2024年统计公报（官网原文）",
+   "url": "https://tjj.xm.gov.cn/zfxxgk/zfxxgkml/tjsjzl/ndgb/202503/t20250326_2924164.htm",
    "evidence": "厦门市2024年公报：全年城镇居民人均可支配收入76118元，比上年增长4.4%"
   },
   "trust_tier": "A",
@@ -617,12 +623,18 @@
    {
     "step": "manual-transcribe",
     "by": "kimi",
-    "note": "官方公报原文照抄"
+    "note": "已升级为官方公报原文（历史记录保留）"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为统计局公报原文"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
-  "notes": "人均口径"
+  "notes": "人均口径；来源已升级为官方公报原文"
  },
  {
   "schema_version": "1.0",
@@ -699,8 +711,8 @@
   "published_at": null,
   "collected_at": "2026-12-17",
   "source": {
-   "name": "国家统计局温州调查队（温州网/温州都市报发布）",
-   "url": "https://finance.66wz.com/system/2025/02/17/105672863.shtml",
+   "name": "国家统计局温州调查队·2024年温州市国民经济和社会发展统计公报（官网原文）",
+   "url": "https://zjzd.stats.gov.cn/gjtjjwzdcd/dcsj/tjgb/art/2025/art_7b8471c3a2ac4c2e8a557826ea1451c6.html",
    "evidence": "2024年温州市国民经济和社会发展统计公报：全市居民人均可支配收入70829元，比上年增长5.1%"
   },
   "trust_tier": "A",
@@ -717,11 +729,17 @@
     "by": "kimi",
     "at": "2026-12-19",
     "note": "补链：升级为国家统计局温州调查队发布源（温州新闻网）"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为国家统计局温州调查队公报原文（S级官网）"
    }
   ],
   "revision": 2,
   "supersedes": null,
-  "notes": "hongheiku转述公报，原文 tjj.wenzhou.gov.cn 待补；温州网B级佐证"
+  "notes": "hongheiku转述公报，原文 tjj.wenzhou.gov.cn 待补；温州网B级佐证；来源已升级为官方公报原文"
  },
  {
   "schema_version": "1.0",
@@ -736,8 +754,8 @@
   "published_at": null,
   "collected_at": "2026-12-17",
   "source": {
-   "name": "国家统计局温州调查队（温州网/温州都市报发布）",
-   "url": "https://finance.66wz.com/system/2025/02/17/105672863.shtml",
+   "name": "国家统计局温州调查队·2024年温州市国民经济和社会发展统计公报（官网原文）",
+   "url": "https://zjzd.stats.gov.cn/gjtjjwzdcd/dcsj/tjgb/art/2025/art_7b8471c3a2ac4c2e8a557826ea1451c6.html",
    "evidence": "2024年温州市公报：城镇居民人均可支配收入81527元，增长4.6%"
   },
   "trust_tier": "A",
@@ -754,11 +772,17 @@
     "by": "kimi",
     "at": "2026-12-19",
     "note": "补链：升级为国家统计局温州调查队发布源（温州新闻网）"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为国家统计局温州调查队公报原文（S级官网）"
    }
   ],
   "revision": 2,
   "supersedes": null,
-  "notes": "hongheiku转述公报"
+  "notes": "hongheiku转述公报；来源已升级为官方公报原文"
  },
  {
   "schema_version": "1.0",
@@ -1429,8 +1453,8 @@
   "published_at": null,
   "collected_at": "2026-12-18",
   "source": {
-   "name": "郑州市2023年国民经济和社会发展统计公报",
-   "url": "https://m12333.cn/policy/mcyzy.html",
+   "name": "郑州市统计局·2023年郑州市国民经济和社会发展统计公报（官网原文）",
+   "url": "https://tjj.zhengzhou.gov.cn/tjgb/8324080.jhtml",
    "evidence": "郑州市2023年国民经济和社会发展统计公报：全年居民人均可支配收入43785元，增长6.7%；城镇48740元，农村30383元"
   },
   "trust_tier": "A",
@@ -1441,9 +1465,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "官方公报原文照抄"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为统计局公报原文"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "人均口径"
  },
@@ -1460,8 +1490,8 @@
   "published_at": null,
   "collected_at": "2026-12-18",
   "source": {
-   "name": "郑州市2023年公报",
-   "url": "https://m12333.cn/policy/mcyzy.html",
+   "name": "郑州市统计局·2023年郑州市国民经济和社会发展统计公报（官网原文）",
+   "url": "https://tjj.zhengzhou.gov.cn/tjgb/8324080.jhtml",
    "evidence": "郑州市2023年公报：城镇居民人均可支配收入48740元，增长5.3%"
   },
   "trust_tier": "A",
@@ -1472,9 +1502,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "官方公报原文照抄"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为统计局公报原文"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "人均口径"
  },
@@ -1820,5 +1856,129 @@
   "revision": 1,
   "supersedes": null,
   "notes": "城镇中位数/平均数比91.0%，高于全体84.0%——收入分布右偏的全国基准"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-全国-2023-median",
+  "city": "全国",
+  "district": null,
+  "indicator": "income_median_national",
+  "value_raw": 33036,
+  "value_std": 33036.0,
+  "unit": "元",
+  "stat_period": "2023",
+  "published_at": "2024-01-17",
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "国家统计局·2023年居民收入和消费支出情况",
+   "url": "https://www.stats.gov.cn/sj/zxfb/202401/t20240116_1946622.html",
+   "evidence": "国家统计局：2023年全国居民人均可支配收入中位数33036元，增长5.3%，中位数是平均数的84.2%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "国家统计局官网原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "全国中位数序列2023-2024成形：33036→34707（+5.1%）"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-全国-2023-median-urban",
+  "city": "全国",
+  "district": null,
+  "indicator": "income_median_urban_national",
+  "value_raw": 47122,
+  "value_std": 47122.0,
+  "unit": "元",
+  "stat_period": "2023",
+  "published_at": "2024-01-17",
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "国家统计局·2023年居民收入和消费支出情况",
+   "url": "https://www.stats.gov.cn/sj/zxfb/202401/t20240116_1946622.html",
+   "evidence": "国家统计局：2023年城镇居民人均可支配收入中位数47122元，增长4.4%，中位数是平均数的90.9%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "国家统计局官网原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "城镇中位数/平均数比90.9%"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-青岛-2025-resident",
+  "city": "青岛",
+  "district": null,
+  "indicator": "resident_income_per_capita",
+  "value_raw": 62738,
+  "value_std": 62738.0,
+  "unit": "元",
+  "stat_period": "2025",
+  "published_at": "2026-04-08",
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "青岛市统计局·2025年青岛市国民经济和社会发展统计公报（官网原文）",
+   "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_tjgb/202604/t20260408_10556209.shtml",
+   "evidence": "青岛2025公报：全市居民人均可支配收入62738元；城镇71703元，农村33296元"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "全体口径；青岛2024→2025名义增速+4.7%"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-青岛-2025-urban",
+  "city": "青岛",
+  "district": null,
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 71703,
+  "value_std": 71703.0,
+  "unit": "元",
+  "stat_period": "2025",
+  "published_at": "2026-04-08",
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "青岛市统计局·2025年公报/经济运行情况（官网原文）",
+   "url": "http://qdtj.qingdao.gov.cn/tongjisj/zxfbyjd/202601/t20260127_10489245.shtml",
+   "evidence": "青岛市统计局2026-01-27发布：2025年城镇居民人均可支配收入71703元；人均消费支出42391元"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "城镇口径"
  }
 ]
