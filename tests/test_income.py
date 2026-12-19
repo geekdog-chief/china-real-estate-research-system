@@ -48,6 +48,18 @@ class IncomeTests(unittest.TestCase):
         self.assertIn("城镇口径", gz["notes"])
 
 
+    def test_bj_sh_2025_consistent_with_2024(self):
+        for city, v2024, v2025 in (("北京", 85415, 89090), ("上海", 88366, 91987)):
+            p24 = next(r for r in RECORDS
+                       if r["city"] == city and r["stat_period"] == "2024"
+                       and r["indicator"] == "resident_income_per_capita")
+            p25 = next(r for r in RECORDS
+                       if r["city"] == city and r["stat_period"] == "2025"
+                       and r["indicator"] == "resident_income_per_capita")
+            growth = (v2025 / v2024 - 1) * 100
+            self.assertAlmostEqual(growth, (p25["value_std"] / p24["value_std"] - 1) * 100,
+                                   delta=0.1)
+
     def test_zhengzhou_income_three_periods(self):
         periods = sorted({r["stat_period"] for r in RECORDS
                           if r["city"] == "郑州"

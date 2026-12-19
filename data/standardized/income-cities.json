@@ -1405,5 +1405,129 @@
   "revision": 1,
   "supersedes": null,
   "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-北京-2025-resident",
+  "city": "北京",
+  "district": null,
+  "indicator": "resident_income_per_capita",
+  "value_raw": 89090,
+  "value_std": 89090.0,
+  "unit": "元",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "北京市2025年统计公报",
+   "url": "https://tjj.beijing.gov.cn/tjgb/202603/t20260326_4566469.html",
+   "evidence": "北京市2025年统计公报：全年全市居民人均可支配收入89090元，增长4.3%；工资性收入57376元，增长4.9%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-北京-2025-urban",
+  "city": "北京",
+  "district": null,
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 96292,
+  "value_std": 96292.0,
+  "unit": "元",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "北京市2025年公报",
+   "url": "https://tjj.beijing.gov.cn/tjgb/202603/t20260326_4566469.html",
+   "evidence": "北京市2025年公报：城镇居民人均可支配收入96292元，增长4.1%；农村42012元；城乡比2.29"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "人均口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-上海-2025-resident",
+  "city": "上海",
+  "district": null,
+  "indicator": "resident_income_per_capita",
+  "value_raw": 91987,
+  "value_std": 91987.0,
+  "unit": "元",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "上海市2025年统计公报",
+   "url": "https://m12333.cn/qa/sprer.html",
+   "evidence": "上海市2025年统计公报：全年全市居民人均可支配收入91987元，增长4.1%；城镇96842元，农村48122元"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "B级转述公报，原文 tjj.sh.gov.cn 待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "B级转述公报，原文 tjj.sh.gov.cn 待补"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-上海-2025-urban",
+  "city": "上海",
+  "district": null,
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 96842,
+  "value_std": 96842.0,
+  "unit": "元",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "上海市2025年公报",
+   "url": "https://m12333.cn/qa/sprer.html",
+   "evidence": "上海市2025年公报：城镇常住居民人均可支配收入96842元，增长4.0%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "B级转述公报"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "B级转述公报"
  }
 ]
