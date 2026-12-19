@@ -32,7 +32,7 @@ class DealPriceCitiesTests(unittest.TestCase):
         self.assertIn("网签", sh["notes"])
 
     def test_six_cities_plus_national(self):
-        self.assertEqual(8, len(RECORDS))
+        self.assertEqual(9, len(RECORDS))  # 8+上海存量房登记面积（自population移入）
         cities = {r["city"] for r in RECORDS}
         self.assertIn("全国", cities)
 

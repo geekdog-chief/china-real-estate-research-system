@@ -246,5 +246,36 @@
   "revision": 1,
   "supersedes": null,
   "notes": "百城整体；8城环比上涨92城下跌"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "dealarea-上海-2025",
+  "city": "上海",
+  "district": null,
+  "indicator": "secondhand_deal_area_registered",
+  "value_raw": 2384.77,
+  "value_std": 2384.77,
+  "unit": "万平方米",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "上海市2025年统计公报（装一网转述）",
+   "url": "https://www.to8to.com/yezhu/z383473.html",
+   "evidence": "上海2025公报：存量房买卖登记面积2384.77万平方米，比上年增长15.1%；同年商品房住宅销售面积1224.93万平方米（存量约为新房两倍）"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "B级转述公报；登记面积口径非网签套数"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "登记面积≠成交套数；存量/新房比约1.95，上海市场存量主导"
  }
 ]
