@@ -12,24 +12,6 @@
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
-   "record_id": "inc-郑州-2024-resident",
-   "city": "郑州",
-   "indicator": "resident_income_per_capita",
-   "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（m12333.cn）",
-   "source_url": "https://m12333.cn/policy/pykzr.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "inc-郑州-2024-urban",
-   "city": "郑州",
-   "indicator": "urban_resident_income_per_capita",
-   "trust_tier": "A",
-   "reason": "引用公报口径但载体为非官方域名（m12333.cn）",
-   "source_url": "https://m12333.cn/policy/pykzr.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
    "record_id": "inc-武侯-2024-urban",
    "city": "成都",
    "indicator": "urban_resident_income_per_capita",

@@ -14,11 +14,24 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
-OFFICIAL_HINTS = ("gov.cn", "stats.gov.cn", "caixin.com", "thepaper.cn",
-                  "people.com.cn", "xinhuanet.com")
 TRANSFER_WORDS = ("转述", "转载", "汇总站", "汇总", "整理自", "转载公报")
+# A级来源定义（H-56）：官方机构域名直引，或A级媒体对官方数据的直引；
+# 媒体转载不自动等同官方原始来源——转载判定以 review_log/notes 声明为准。
 KNOWN_OFFICIAL_MEDIA = ("caixin.com", "thepaper.cn", "xinhuanet.com",
-                        "people.com.cn", "gov.cn")  # A级媒体直引不视为转述
+                        "people.com.cn", "gov.cn", "shobserver.com")  # A级媒体直引不视为转述
+
+
+def _host_matches(host, domain):
+    """严格后缀匹配：host == domain 或 host 是 domain 的子域（H-56）。
+
+    子串匹配会把 fakedstats.gov.cn.evil.com 误判为官方域名，必须杜绝。
+    """
+    host = host.lower().lstrip(".")
+    return host == domain or host.endswith("." + domain)
+
+
+def _is_official_host(host):
+    return any(_host_matches(host, d) for d in KNOWN_OFFICIAL_MEDIA)
 
 
 def flag_reason(record):
@@ -31,8 +44,7 @@ def flag_reason(record):
                                         ensure_ascii=False)
                         or w in (record.get("notes") or "")
                         for w in TRANSFER_WORDS)
-    unofficial_host = bool(host) and not any(h in host
-                                             for h in KNOWN_OFFICIAL_MEDIA)
+    unofficial_host = bool(host) and not _is_official_host(host)
     if transfer_note and unofficial_host:
         return f"来源链声明转述且载体非官方域名（{host}）"
     if transfer_note and not host:

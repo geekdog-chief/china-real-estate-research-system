@@ -44,8 +44,8 @@
   "collected_at": "2026-12-17",
   "source": {
    "name": "上海市2024年国民经济和社会发展统计公报",
-   "url": "https://tjj.sh.gov.cn/tjfx/20250121/304b193138e946df873311fb607c587b.html",
-   "evidence": "上海市统计局：2024年全市居民人均可支配收入88366元，比上年增长4.2%"
+   "url": "https://www.shanghai.gov.cn/nw31406/20250122/69acf99e47e044739545ee2c641db33a.html",
+   "evidence": "2024年上海市国民经济运行情况（上海市政府官网发布）：全年全市居民人均可支配收入88366元，同比增长4.2%；城镇常住居民人均可支配收入93095元"
   },
   "trust_tier": "A",
   "coverage_type": "COMPLETE",
@@ -61,9 +61,15 @@
     "by": "kimi",
     "at": "2026-12-17",
     "note": "按第十五轮审计H-17/21升级为统计局官方链接"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "H-30/43补链：升级为上海市政府官网原文"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "汇总站转述，公报原文待补；人均口径，家庭口径需结构化证据（C4）"
  },
@@ -304,7 +310,7 @@
   "collected_at": "2026-12-17",
   "source": {
    "name": "郑州市2024年国民经济和社会发展统计公报（m12333转述）",
-   "url": "https://m12333.cn/policy/pykzr.html",
+   "url": "https://tjj.zhengzhou.gov.cn/tjgb/9230847.jhtml",
    "evidence": "郑州市2024年公报：全年居民人均可支配收入45994.2元，增长5.0%；城镇50494.3元，农村31932.5元"
   },
   "trust_tier": "A",
@@ -315,9 +321,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "B级转述，公报原文 tjj.zhengzhou.gov.cn 待补"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "H-30/43补链：升级为郑州市统计局公报原文"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "全体口径"
  },
@@ -335,7 +347,7 @@
   "collected_at": "2026-12-17",
   "source": {
    "name": "郑州市2024年统计公报（同上报源）",
-   "url": "https://m12333.cn/policy/pykzr.html",
+   "url": "https://tjj.zhengzhou.gov.cn/tjgb/9230847.jhtml",
    "evidence": "郑州市2024年公报：城镇居民人均可支配收入50494.3元，增长3.6%"
   },
   "trust_tier": "A",
@@ -346,9 +358,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "城镇口径"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "H-30/43补链：升级为郑州市统计局公报原文"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "城镇口径，与全体记录分离"
  },
@@ -1529,5 +1547,36 @@
   "revision": 1,
   "supersedes": null,
   "notes": "B级转述公报"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-上海-2024-urban",
+  "city": "上海",
+  "district": null,
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 93095,
+  "value_std": 93095.0,
+  "unit": "元",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "2024年上海市国民经济和社会发展统计公报（上观新闻发布摘录）",
+   "url": "https://www.shobserver.com/wx/detail.do?id=857644",
+   "evidence": "上海公报：城镇常住居民人均可支配收入93095元，增长4.0%；农村常住居民人均可支配收入45644元"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "上观新闻A级发布公报摘录，统计局原文待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "城镇口径；与全体口径记录分离"
  }
 ]

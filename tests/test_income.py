@@ -60,6 +60,18 @@ class IncomeTests(unittest.TestCase):
             self.assertAlmostEqual(growth, (p25["value_std"] / p24["value_std"] - 1) * 100,
                                    delta=0.1)
 
+    def test_shanghai_2024_official_url(self):
+        sh = next(r for r in RECORDS if r["record_id"] == "inc-上海-2024-resident")
+        self.assertIn("shanghai.gov.cn", sh["source"]["url"])
+
+    def test_zhengzhou_2024_official_url(self):
+        zz = next(r for r in RECORDS if r["record_id"] == "inc-郑州-2024-resident")
+        self.assertIn("tjj.zhengzhou.gov.cn", zz["source"]["url"])
+
+    def test_shanghai_2024_urban_added(self):
+        sh_u = next(r for r in RECORDS if r["record_id"] == "inc-上海-2024-urban")
+        self.assertEqual(93095, sh_u["value_raw"])
+
     def test_zhengzhou_income_three_periods(self):
         periods = sorted({r["stat_period"] for r in RECORDS
                           if r["city"] == "郑州"
