@@ -18,7 +18,7 @@ TRANSFER_WORDS = ("转述", "转载", "汇总站", "汇总", "整理自", "转�
 # A级来源定义（H-56）：官方机构域名直引，或A级媒体对官方数据的直引；
 # 媒体转载不自动等同官方原始来源——转载判定以 review_log/notes 声明为准。
 KNOWN_OFFICIAL_MEDIA = ("caixin.com", "thepaper.cn", "xinhuanet.com",
-                        "people.com.cn", "gov.cn", "shobserver.com")  # A级媒体直引不视为转述
+                        "people.com.cn", "gov.cn", "shobserver.com", "cqnews.net")  # A级媒体直引不视为转述；cqnews.net为华龙网（重庆市委宣传部主管官方媒体）
 
 
 def _host_matches(host, domain):

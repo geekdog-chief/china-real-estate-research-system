@@ -101,6 +101,18 @@ class IncomeTests(unittest.TestCase):
         qd_u = next(r for r in RECORDS if r["record_id"] == "inc-青岛-2025-urban")
         self.assertEqual(71703, qd_u["value_raw"])
 
+    def test_qingdao_2024_official_index(self):
+        qd = next(r for r in RECORDS if r["record_id"] == "inc-青岛-2024-resident")
+        self.assertIn("qingdao.gov.cn", qd["source"]["url"])
+
+    def test_wenzhou_2025_two_calibers(self):
+        calibers = {r["indicator"] for r in RECORDS
+                    if r["city"] == "温州" and r["stat_period"] == "2025"}
+        self.assertEqual({"resident_income_per_capita",
+                          "urban_resident_income_per_capita"}, calibers)
+        wz_u = next(r for r in RECORDS if r["record_id"] == "inc-温州-2025-urban")
+        self.assertEqual(84347, wz_u["value_raw"])
+
     def test_wenzhou_2024_official(self):
         wz = next(r for r in RECORDS if r["record_id"] == "inc-温州-2024-resident")
         self.assertIn("stats.gov.cn", wz["source"]["url"])

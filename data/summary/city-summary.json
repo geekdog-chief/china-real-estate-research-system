@@ -1,0 +1,139 @@
+{
+ "schema_version": "1.0",
+ "cities": {
+  "北京": {
+   "city": "北京",
+   "status": "ok",
+   "latest_period": "2026-11",
+   "mom_change_pct": -0.4,
+   "yoy_change_pct": -0.6,
+   "periods": 12,
+   "first_period": "2025-12",
+   "trust_tier_counts": {
+    "A": 35
+   },
+   "review_pending": 35
+  },
+  "上海": {
+   "city": "上海",
+   "status": "ok",
+   "latest_period": "2026-11",
+   "mom_change_pct": 0.3,
+   "yoy_change_pct": 3.3,
+   "periods": 12,
+   "first_period": "2025-12",
+   "trust_tier_counts": {
+    "A": 35
+   },
+   "review_pending": 35
+  },
+  "广州": {
+   "city": "广州",
+   "status": "ok",
+   "latest_period": "2026-11",
+   "mom_change_pct": -0.2,
+   "yoy_change_pct": -0.9,
+   "periods": 12,
+   "first_period": "2025-12",
+   "trust_tier_counts": {
+    "A": 35
+   },
+   "review_pending": 35
+  },
+  "深圳": {
+   "city": "深圳",
+   "status": "ok",
+   "latest_period": "2026-11",
+   "mom_change_pct": -0.3,
+   "yoy_change_pct": 0.4,
+   "periods": 12,
+   "first_period": "2025-12",
+   "trust_tier_counts": {
+    "A": 35
+   },
+   "review_pending": 35
+  },
+  "成都": {
+   "city": "成都",
+   "status": "ok",
+   "latest_period": "2026-11",
+   "mom_change_pct": -0.4,
+   "yoy_change_pct": -4.7,
+   "periods": 12,
+   "first_period": "2025-12",
+   "trust_tier_counts": {
+    "A": 35
+   },
+   "review_pending": 35
+  },
+  "重庆": {
+   "city": "重庆",
+   "status": "ok",
+   "latest_period": "2026-11",
+   "mom_change_pct": -0.2,
+   "yoy_change_pct": -2.5,
+   "periods": 12,
+   "first_period": "2025-12",
+   "trust_tier_counts": {
+    "A": 35
+   },
+   "review_pending": 35
+  },
+  "郑州": {
+   "city": "郑州",
+   "status": "ok",
+   "latest_period": "2026-11",
+   "mom_change_pct": -0.1,
+   "yoy_change_pct": -3.6,
+   "periods": 12,
+   "first_period": "2025-12",
+   "trust_tier_counts": {
+    "A": 35
+   },
+   "review_pending": 35
+  },
+  "青岛": {
+   "city": "青岛",
+   "status": "ok",
+   "latest_period": "2026-11",
+   "mom_change_pct": -0.2,
+   "yoy_change_pct": -4.1,
+   "periods": 12,
+   "first_period": "2025-12",
+   "trust_tier_counts": {
+    "A": 35
+   },
+   "review_pending": 35
+  },
+  "厦门": {
+   "city": "厦门",
+   "status": "ok",
+   "latest_period": "2026-11",
+   "mom_change_pct": -0.2,
+   "yoy_change_pct": -2.7,
+   "periods": 12,
+   "first_period": "2025-12",
+   "trust_tier_counts": {
+    "A": 35
+   },
+   "review_pending": 35
+  },
+  "绵阳": {
+   "city": "绵阳",
+   "status": "no_data"
+  },
+  "温州": {
+   "city": "温州",
+   "status": "ok",
+   "latest_period": "2026-11",
+   "mom_change_pct": -0.4,
+   "yoy_change_pct": -4.0,
+   "periods": 12,
+   "first_period": "2025-12",
+   "trust_tier_counts": {
+    "A": 35
+   },
+   "review_pending": 35
+  }
+ }
+}

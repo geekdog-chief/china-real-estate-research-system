@@ -1,0 +1,1522 @@
+[
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-001",
+  "city": "全国",
+  "district": null,
+  "indicator": "auction_residential_listing_count_ytd",
+  "value_raw": 33.66,
+  "value_std": 33.66,
+  "unit": "万件",
+  "stat_period": "2026-11",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院1-11月住宅法拍统计（搜狐房产转述，2026-12-10）：「2026年1—11月，全国住宅法拍新上拍品33.66万件，同比增长35.3%；交易截止拍品38.67万件，成交15.02万件，同比增长45.4%；成交金额1,604.2亿元，同比增长27.9%。住宅清仓率38.85%，同比提升4.38个百分点。住宅成交均价7,936元/平米，同比下降6.0%；评估均价9,674元/平米，同比下降10.6%。折价率78.77%，较上年77.22%上升1.55个百分点。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；新上拍品，1-11月累计口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-002",
+  "city": "全国",
+  "district": null,
+  "indicator": "auction_residential_deal_count_ytd",
+  "value_raw": 15.02,
+  "value_std": 15.02,
+  "unit": "万件",
+  "stat_period": "2026-11",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院1-11月住宅法拍统计（搜狐房产转述，2026-12-10）：「2026年1—11月，全国住宅法拍新上拍品33.66万件，同比增长35.3%；交易截止拍品38.67万件，成交15.02万件，同比增长45.4%；成交金额1,604.2亿元，同比增长27.9%。住宅清仓率38.85%，同比提升4.38个百分点。住宅成交均价7,936元/平米，同比下降6.0%；评估均价9,674元/平米，同比下降10.6%。折价率78.77%，较上年77.22%上升1.55个百分点。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；成交拍品，1-11月累计口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-003",
+  "city": "全国",
+  "district": null,
+  "indicator": "auction_residential_clearance_rate_ytd",
+  "value_raw": 38.85,
+  "value_std": 38.85,
+  "unit": "percent",
+  "stat_period": "2026-11",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院1-11月住宅法拍统计（搜狐房产转述，2026-12-10）：「2026年1—11月，全国住宅法拍新上拍品33.66万件，同比增长35.3%；交易截止拍品38.67万件，成交15.02万件，同比增长45.4%；成交金额1,604.2亿元，同比增长27.9%。住宅清仓率38.85%，同比提升4.38个百分点。住宅成交均价7,936元/平米，同比下降6.0%；评估均价9,674元/平米，同比下降10.6%。折价率78.77%，较上年77.22%上升1.55个百分点。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；清仓率=成交拍品/交易截止拍品，住宅口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-004",
+  "city": "全国",
+  "district": null,
+  "indicator": "auction_residential_deal_appraisal_ratio_ytd",
+  "value_raw": 78.77,
+  "value_std": 78.77,
+  "unit": "percent",
+  "stat_period": "2026-11",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院1-11月住宅法拍统计（搜狐房产转述，2026-12-10）：「2026年1—11月，全国住宅法拍新上拍品33.66万件，同比增长35.3%；交易截止拍品38.67万件，成交15.02万件，同比增长45.4%；成交金额1,604.2亿元，同比增长27.9%。住宅清仓率38.85%，同比提升4.38个百分点。住宅成交均价7,936元/平米，同比下降6.0%；评估均价9,674元/平米，同比下降10.6%。折价率78.77%，较上年77.22%上升1.55个百分点。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；折价率=成交价/评估价×100，住宅口径（来源原值，未经换算）"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-005",
+  "city": "全国",
+  "district": null,
+  "indicator": "auction_all_listing_count_ytd",
+  "value_raw": 65.4,
+  "value_std": 65.4,
+  "unit": "万件",
+  "stat_period": "2026-10",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院1-10月355城法拍统计（财联社2026-11-09转述）：「2026年1—10月，全国355城法拍市场累计挂拍各类法拍房源65.4万件，同比增长31.6%；成交18.8万件，同比增长34.6%；成交总金额2552.8亿元，同比增长19.0%；成交折价率74.3%，成交均价5021元/㎡，同比上涨4.8%。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；355城全物业口径，1-10月累计"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-006",
+  "city": "全国",
+  "district": null,
+  "indicator": "auction_all_deal_count_ytd",
+  "value_raw": 18.8,
+  "value_std": 18.8,
+  "unit": "万件",
+  "stat_period": "2026-10",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院1-10月355城法拍统计（财联社2026-11-09转述）：「2026年1—10月，全国355城法拍市场累计挂拍各类法拍房源65.4万件，同比增长31.6%；成交18.8万件，同比增长34.6%；成交总金额2552.8亿元，同比增长19.0%；成交折价率74.3%，成交均价5021元/㎡，同比上涨4.8%。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；355城全物业口径，1-10月累计"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-007",
+  "city": "全国",
+  "district": null,
+  "indicator": "auction_all_deal_appraisal_ratio_ytd",
+  "value_raw": 74.3,
+  "value_std": 74.3,
+  "unit": "percent",
+  "stat_period": "2026-10",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院1-10月355城法拍统计（财联社2026-11-09转述）：「2026年1—10月，全国355城法拍市场累计挂拍各类法拍房源65.4万件，同比增长31.6%；成交18.8万件，同比增长34.6%；成交总金额2552.8亿元，同比增长19.0%；成交折价率74.3%，成交均价5021元/㎡，同比上涨4.8%。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；全物业口径折价率"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-008",
+  "city": "一线城市",
+  "district": null,
+  "indicator": "auction_residential_deal_amount_ytd",
+  "value_raw": 410.5,
+  "value_std": 410.5,
+  "unit": "亿元",
+  "stat_period": "2026-10",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院前10月分能级数据（凤凰网房产2026-11-17转述）：「一线城市法拍住宅成交金额410.5亿元，清仓率64.2%，成交折价率82.7%；二线城市成交金额569.4亿元，清仓率45.7%；三四线城市成交金额487.4亿元，清仓率32.5%。深圳法拍住宅成交金额154.2亿元，清仓率71.0%、折价率92.4%。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；分能级口径非单一城市"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-009",
+  "city": "二线城市",
+  "district": null,
+  "indicator": "auction_residential_deal_amount_ytd",
+  "value_raw": 569.4,
+  "value_std": 569.4,
+  "unit": "亿元",
+  "stat_period": "2026-10",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院前10月分能级数据（凤凰网房产2026-11-17转述）：「一线城市法拍住宅成交金额410.5亿元，清仓率64.2%，成交折价率82.7%；二线城市成交金额569.4亿元，清仓率45.7%；三四线城市成交金额487.4亿元，清仓率32.5%。深圳法拍住宅成交金额154.2亿元，清仓率71.0%、折价率92.4%。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；分能级口径非单一城市"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-010",
+  "city": "三四线城市",
+  "district": null,
+  "indicator": "auction_residential_deal_amount_ytd",
+  "value_raw": 487.4,
+  "value_std": 487.4,
+  "unit": "亿元",
+  "stat_period": "2026-10",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院前10月分能级数据（凤凰网房产2026-11-17转述）：「一线城市法拍住宅成交金额410.5亿元，清仓率64.2%，成交折价率82.7%；二线城市成交金额569.4亿元，清仓率45.7%；三四线城市成交金额487.4亿元，清仓率32.5%。深圳法拍住宅成交金额154.2亿元，清仓率71.0%、折价率92.4%。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；分能级口径非单一城市"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-011",
+  "city": "北京",
+  "district": null,
+  "indicator": "auction_residential_hang_count_ytd",
+  "value_raw": 801,
+  "value_std": 801,
+  "unit": "套",
+  "stat_period": "2026-04",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-4月法拍住宅分城市数据（网易新闻2026-05-11转述）：「北京交易截止挂拍拍品801套，成交371套，清仓率46.3%，成交折价率75.7%，成交均价38138元/㎡；上海868套/603套/69.5%/74.9%/42205元；广州2166套/1095套/50.6%/77.5%/15477元；深圳1071套/730套/68.2%/92.6%/39107元。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；1-4月累计，住宅口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-012",
+  "city": "北京",
+  "district": null,
+  "indicator": "auction_residential_deal_count_ytd",
+  "value_raw": 371,
+  "value_std": 371,
+  "unit": "套",
+  "stat_period": "2026-04",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-4月法拍住宅分城市数据（网易新闻2026-05-11转述）：「北京交易截止挂拍拍品801套，成交371套，清仓率46.3%，成交折价率75.7%，成交均价38138元/㎡；上海868套/603套/69.5%/74.9%/42205元；广州2166套/1095套/50.6%/77.5%/15477元；深圳1071套/730套/68.2%/92.6%/39107元。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；1-4月累计，住宅口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-013",
+  "city": "北京",
+  "district": null,
+  "indicator": "auction_residential_clearance_rate_ytd",
+  "value_raw": 46.3,
+  "value_std": 46.3,
+  "unit": "percent",
+  "stat_period": "2026-04",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-4月法拍住宅分城市数据（网易新闻2026-05-11转述）：「北京交易截止挂拍拍品801套，成交371套，清仓率46.3%，成交折价率75.7%，成交均价38138元/㎡；上海868套/603套/69.5%/74.9%/42205元；广州2166套/1095套/50.6%/77.5%/15477元；深圳1071套/730套/68.2%/92.6%/39107元。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；1-4月累计，住宅口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-014",
+  "city": "北京",
+  "district": null,
+  "indicator": "auction_residential_deal_appraisal_ratio_ytd",
+  "value_raw": 75.7,
+  "value_std": 75.7,
+  "unit": "percent",
+  "stat_period": "2026-04",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-4月法拍住宅分城市数据（网易新闻2026-05-11转述）：「北京交易截止挂拍拍品801套，成交371套，清仓率46.3%，成交折价率75.7%，成交均价38138元/㎡；上海868套/603套/69.5%/74.9%/42205元；广州2166套/1095套/50.6%/77.5%/15477元；深圳1071套/730套/68.2%/92.6%/39107元。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；折价率来源原值"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-015",
+  "city": "北京",
+  "district": null,
+  "indicator": "auction_residential_deal_price_ytd",
+  "value_raw": 38138,
+  "value_std": 38138,
+  "unit": "元每平米",
+  "stat_period": "2026-04",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-4月法拍住宅分城市数据（网易新闻2026-05-11转述）：「北京交易截止挂拍拍品801套，成交371套，清仓率46.3%，成交折价率75.7%，成交均价38138元/㎡；上海868套/603套/69.5%/74.9%/42205元；广州2166套/1095套/50.6%/77.5%/15477元；深圳1071套/730套/68.2%/92.6%/39107元。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；住宅拍品成交均价，1-4月累计"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-016",
+  "city": "上海",
+  "district": null,
+  "indicator": "auction_residential_hang_count_ytd",
+  "value_raw": 868,
+  "value_std": 868,
+  "unit": "套",
+  "stat_period": "2026-04",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-4月法拍住宅分城市数据（网易新闻2026-05-11转述）：「北京交易截止挂拍拍品801套，成交371套，清仓率46.3%，成交折价率75.7%，成交均价38138元/㎡；上海868套/603套/69.5%/74.9%/42205元；广州2166套/1095套/50.6%/77.5%/15477元；深圳1071套/730套/68.2%/92.6%/39107元。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；1-4月累计，住宅口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-017",
+  "city": "上海",
+  "district": null,
+  "indicator": "auction_residential_deal_count_ytd",
+  "value_raw": 603,
+  "value_std": 603,
+  "unit": "套",
+  "stat_period": "2026-04",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-4月法拍住宅分城市数据（网易新闻2026-05-11转述）：「北京交易截止挂拍拍品801套，成交371套，清仓率46.3%，成交折价率75.7%，成交均价38138元/㎡；上海868套/603套/69.5%/74.9%/42205元；广州2166套/1095套/50.6%/77.5%/15477元；深圳1071套/730套/68.2%/92.6%/39107元。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；1-4月累计，住宅口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-018",
+  "city": "上海",
+  "district": null,
+  "indicator": "auction_residential_clearance_rate_ytd",
+  "value_raw": 69.5,
+  "value_std": 69.5,
+  "unit": "percent",
+  "stat_period": "2026-04",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-4月法拍住宅分城市数据（网易新闻2026-05-11转述）：「北京交易截止挂拍拍品801套，成交371套，清仓率46.3%，成交折价率75.7%，成交均价38138元/㎡；上海868套/603套/69.5%/74.9%/42205元；广州2166套/1095套/50.6%/77.5%/15477元；深圳1071套/730套/68.2%/92.6%/39107元。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；1-4月累计，住宅口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-019",
+  "city": "上海",
+  "district": null,
+  "indicator": "auction_residential_deal_appraisal_ratio_ytd",
+  "value_raw": 74.9,
+  "value_std": 74.9,
+  "unit": "percent",
+  "stat_period": "2026-04",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-4月法拍住宅分城市数据（网易新闻2026-05-11转述）：「北京交易截止挂拍拍品801套，成交371套，清仓率46.3%，成交折价率75.7%，成交均价38138元/㎡；上海868套/603套/69.5%/74.9%/42205元；广州2166套/1095套/50.6%/77.5%/15477元；深圳1071套/730套/68.2%/92.6%/39107元。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；折价率来源原值"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-020",
+  "city": "上海",
+  "district": null,
+  "indicator": "auction_residential_deal_price_ytd",
+  "value_raw": 42205,
+  "value_std": 42205,
+  "unit": "元每平米",
+  "stat_period": "2026-04",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-4月法拍住宅分城市数据（网易新闻2026-05-11转述）：「北京交易截止挂拍拍品801套，成交371套，清仓率46.3%，成交折价率75.7%，成交均价38138元/㎡；上海868套/603套/69.5%/74.9%/42205元；广州2166套/1095套/50.6%/77.5%/15477元；深圳1071套/730套/68.2%/92.6%/39107元。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；住宅拍品成交均价，1-4月累计"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-021",
+  "city": "广州",
+  "district": null,
+  "indicator": "auction_residential_hang_count_ytd",
+  "value_raw": 2166,
+  "value_std": 2166,
+  "unit": "套",
+  "stat_period": "2026-04",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-4月法拍住宅分城市数据（网易新闻2026-05-11转述）：「北京交易截止挂拍拍品801套，成交371套，清仓率46.3%，成交折价率75.7%，成交均价38138元/㎡；上海868套/603套/69.5%/74.9%/42205元；广州2166套/1095套/50.6%/77.5%/15477元；深圳1071套/730套/68.2%/92.6%/39107元。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；1-4月累计，住宅口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-022",
+  "city": "广州",
+  "district": null,
+  "indicator": "auction_residential_deal_count_ytd",
+  "value_raw": 1095,
+  "value_std": 1095,
+  "unit": "套",
+  "stat_period": "2026-04",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-4月法拍住宅分城市数据（网易新闻2026-05-11转述）：「北京交易截止挂拍拍品801套，成交371套，清仓率46.3%，成交折价率75.7%，成交均价38138元/㎡；上海868套/603套/69.5%/74.9%/42205元；广州2166套/1095套/50.6%/77.5%/15477元；深圳1071套/730套/68.2%/92.6%/39107元。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；1-4月累计，住宅口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-023",
+  "city": "广州",
+  "district": null,
+  "indicator": "auction_residential_clearance_rate_ytd",
+  "value_raw": 50.6,
+  "value_std": 50.6,
+  "unit": "percent",
+  "stat_period": "2026-04",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-4月法拍住宅分城市数据（网易新闻2026-05-11转述）：「北京交易截止挂拍拍品801套，成交371套，清仓率46.3%，成交折价率75.7%，成交均价38138元/㎡；上海868套/603套/69.5%/74.9%/42205元；广州2166套/1095套/50.6%/77.5%/15477元；深圳1071套/730套/68.2%/92.6%/39107元。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；1-4月累计，住宅口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-024",
+  "city": "广州",
+  "district": null,
+  "indicator": "auction_residential_deal_appraisal_ratio_ytd",
+  "value_raw": 77.5,
+  "value_std": 77.5,
+  "unit": "percent",
+  "stat_period": "2026-04",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-4月法拍住宅分城市数据（网易新闻2026-05-11转述）：「北京交易截止挂拍拍品801套，成交371套，清仓率46.3%，成交折价率75.7%，成交均价38138元/㎡；上海868套/603套/69.5%/74.9%/42205元；广州2166套/1095套/50.6%/77.5%/15477元；深圳1071套/730套/68.2%/92.6%/39107元。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；折价率来源原值"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-025",
+  "city": "广州",
+  "district": null,
+  "indicator": "auction_residential_deal_price_ytd",
+  "value_raw": 15477,
+  "value_std": 15477,
+  "unit": "元每平米",
+  "stat_period": "2026-04",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-4月法拍住宅分城市数据（网易新闻2026-05-11转述）：「北京交易截止挂拍拍品801套，成交371套，清仓率46.3%，成交折价率75.7%，成交均价38138元/㎡；上海868套/603套/69.5%/74.9%/42205元；广州2166套/1095套/50.6%/77.5%/15477元；深圳1071套/730套/68.2%/92.6%/39107元。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；住宅拍品成交均价，1-4月累计"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-026",
+  "city": "深圳",
+  "district": null,
+  "indicator": "auction_residential_hang_count_ytd",
+  "value_raw": 1071,
+  "value_std": 1071,
+  "unit": "套",
+  "stat_period": "2026-04",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-4月法拍住宅分城市数据（网易新闻2026-05-11转述）：「北京交易截止挂拍拍品801套，成交371套，清仓率46.3%，成交折价率75.7%，成交均价38138元/㎡；上海868套/603套/69.5%/74.9%/42205元；广州2166套/1095套/50.6%/77.5%/15477元；深圳1071套/730套/68.2%/92.6%/39107元。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；1-4月累计，住宅口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-027",
+  "city": "深圳",
+  "district": null,
+  "indicator": "auction_residential_deal_count_ytd",
+  "value_raw": 730,
+  "value_std": 730,
+  "unit": "套",
+  "stat_period": "2026-04",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-4月法拍住宅分城市数据（网易新闻2026-05-11转述）：「北京交易截止挂拍拍品801套，成交371套，清仓率46.3%，成交折价率75.7%，成交均价38138元/㎡；上海868套/603套/69.5%/74.9%/42205元；广州2166套/1095套/50.6%/77.5%/15477元；深圳1071套/730套/68.2%/92.6%/39107元。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；1-4月累计，住宅口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-028",
+  "city": "深圳",
+  "district": null,
+  "indicator": "auction_residential_clearance_rate_ytd",
+  "value_raw": 68.2,
+  "value_std": 68.2,
+  "unit": "percent",
+  "stat_period": "2026-04",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-4月法拍住宅分城市数据（网易新闻2026-05-11转述）：「北京交易截止挂拍拍品801套，成交371套，清仓率46.3%，成交折价率75.7%，成交均价38138元/㎡；上海868套/603套/69.5%/74.9%/42205元；广州2166套/1095套/50.6%/77.5%/15477元；深圳1071套/730套/68.2%/92.6%/39107元。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；1-4月累计，住宅口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-029",
+  "city": "深圳",
+  "district": null,
+  "indicator": "auction_residential_deal_appraisal_ratio_ytd",
+  "value_raw": 92.6,
+  "value_std": 92.6,
+  "unit": "percent",
+  "stat_period": "2026-04",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-4月法拍住宅分城市数据（网易新闻2026-05-11转述）：「北京交易截止挂拍拍品801套，成交371套，清仓率46.3%，成交折价率75.7%，成交均价38138元/㎡；上海868套/603套/69.5%/74.9%/42205元；广州2166套/1095套/50.6%/77.5%/15477元；深圳1071套/730套/68.2%/92.6%/39107元。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；折价率来源原值"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-030",
+  "city": "深圳",
+  "district": null,
+  "indicator": "auction_residential_deal_price_ytd",
+  "value_raw": 39107,
+  "value_std": 39107,
+  "unit": "元每平米",
+  "stat_period": "2026-04",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-4月法拍住宅分城市数据（网易新闻2026-05-11转述）：「北京交易截止挂拍拍品801套，成交371套，清仓率46.3%，成交折价率75.7%，成交均价38138元/㎡；上海868套/603套/69.5%/74.9%/42205元；广州2166套/1095套/50.6%/77.5%/15477元；深圳1071套/730套/68.2%/92.6%/39107元。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；住宅拍品成交均价，1-4月累计"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-031",
+  "city": "北京",
+  "district": null,
+  "indicator": "auction_residential_deal_appraisal_ratio_ytd",
+  "value_raw": 74.5,
+  "value_std": 74.5,
+  "unit": "percent",
+  "stat_period": "2026-07",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-7月住宅法拍折价率（财新2026-08-12）：「北京、上海、广州的法拍住宅成交折价率分别为74.5%、77.9%和78.5%，深圳则达到94.4%。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；1-7月累计口径，与1-4月记录不同期，均保留"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-032",
+  "city": "上海",
+  "district": null,
+  "indicator": "auction_residential_deal_appraisal_ratio_ytd",
+  "value_raw": 77.9,
+  "value_std": 77.9,
+  "unit": "percent",
+  "stat_period": "2026-07",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-7月住宅法拍折价率（财新2026-08-12）：「北京、上海、广州的法拍住宅成交折价率分别为74.5%、77.9%和78.5%，深圳则达到94.4%。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；1-7月累计口径，与1-4月记录不同期，均保留"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-033",
+  "city": "广州",
+  "district": null,
+  "indicator": "auction_residential_deal_appraisal_ratio_ytd",
+  "value_raw": 78.5,
+  "value_std": 78.5,
+  "unit": "percent",
+  "stat_period": "2026-07",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-7月住宅法拍折价率（财新2026-08-12）：「北京、上海、广州的法拍住宅成交折价率分别为74.5%、77.9%和78.5%，深圳则达到94.4%。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；1-7月累计口径，与1-4月记录不同期，均保留"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-034",
+  "city": "深圳",
+  "district": null,
+  "indicator": "auction_residential_deal_appraisal_ratio_ytd",
+  "value_raw": 94.4,
+  "value_std": 94.4,
+  "unit": "percent",
+  "stat_period": "2026-07",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年1-7月住宅法拍折价率（财新2026-08-12）：「北京、上海、广州的法拍住宅成交折价率分别为74.5%、77.9%和78.5%，深圳则达到94.4%。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；1-7月累计口径，与1-4月记录不同期，均保留"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-035",
+  "city": "深圳",
+  "district": null,
+  "indicator": "auction_residential_deal_amount_ytd",
+  "value_raw": 154.2,
+  "value_std": 154.2,
+  "unit": "亿元",
+  "stat_period": "2026-10",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院前10月分能级数据（凤凰网房产2026-11-17转述）：「一线城市法拍住宅成交金额410.5亿元，清仓率64.2%，成交折价率82.7%；二线城市成交金额569.4亿元，清仓率45.7%；三四线城市成交金额487.4亿元，清仓率32.5%。深圳法拍住宅成交金额154.2亿元，清仓率71.0%、折价率92.4%。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；1-10月累计"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-036",
+  "city": "深圳",
+  "district": null,
+  "indicator": "auction_residential_clearance_rate_ytd",
+  "value_raw": 71.0,
+  "value_std": 71.0,
+  "unit": "percent",
+  "stat_period": "2026-10",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院前10月分能级数据（凤凰网房产2026-11-17转述）：「一线城市法拍住宅成交金额410.5亿元，清仓率64.2%，成交折价率82.7%；二线城市成交金额569.4亿元，清仓率45.7%；三四线城市成交金额487.4亿元，清仓率32.5%。深圳法拍住宅成交金额154.2亿元，清仓率71.0%、折价率92.4%。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；1-10月累计"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-037",
+  "city": "深圳",
+  "district": null,
+  "indicator": "auction_residential_deal_appraisal_ratio_ytd",
+  "value_raw": 92.4,
+  "value_std": 92.4,
+  "unit": "percent",
+  "stat_period": "2026-10",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院前10月分能级数据（凤凰网房产2026-11-17转述）：「一线城市法拍住宅成交金额410.5亿元，清仓率64.2%，成交折价率82.7%；二线城市成交金额569.4亿元，清仓率45.7%；三四线城市成交金额487.4亿元，清仓率32.5%。深圳法拍住宅成交金额154.2亿元，清仓率71.0%、折价率92.4%。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；1-10月累计，几近市场化定价"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-038",
+  "city": "重庆",
+  "district": null,
+  "indicator": "auction_residential_hang_count",
+  "value_raw": 1551,
+  "value_std": 1551,
+  "unit": "套",
+  "stat_period": "2026-02",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年2月重庆法拍数据（九方智投2026-03-11转述，C级）：「2026年2月，重庆法拍住宅交易截止拍品1551套，成交拍品491套，住宅拍品成交均价6182元/平米，成交折价率67.9%。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；2026年2月单月"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-039",
+  "city": "重庆",
+  "district": null,
+  "indicator": "auction_residential_deal_count",
+  "value_raw": 491,
+  "value_std": 491,
+  "unit": "套",
+  "stat_period": "2026-02",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年2月重庆法拍数据（九方智投2026-03-11转述，C级）：「2026年2月，重庆法拍住宅交易截止拍品1551套，成交拍品491套，住宅拍品成交均价6182元/平米，成交折价率67.9%。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；2026年2月单月"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "auc-2026-12-040",
+  "city": "重庆",
+  "district": null,
+  "indicator": "auction_residential_deal_appraisal_ratio",
+  "value_raw": 67.9,
+  "value_std": 67.9,
+  "unit": "percent",
+  "stat_period": "2026-02",
+  "published_at": null,
+  "collected_at": "2026-12-17",
+  "source": {
+   "name": "中指研究院法拍数据库（媒体转述）",
+   "url": null,
+   "evidence": "中指研究院2026年2月重庆法拍数据（九方智投2026-03-11转述，C级）：「2026年2月，重庆法拍住宅交易截止拍品1551套，成交拍品491套，住宅拍品成交均价6182元/平米，成交折价率67.9%。」"
+  },
+  "trust_tier": "C",
+  "coverage_type": "PARTIAL",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "extract",
+    "by": "kimi-manual-model-A",
+    "at": "2026-12-17",
+    "note": "按 prompts/法拍宏观数据流水线.md 提示词二抽取，仅提取原文明确数字"
+   },
+   {
+    "step": "audit",
+    "by": "kimi-manual-model-B",
+    "at": "2026-12-17",
+    "note": "对照原文逐字段核对；单操作者双角色，独立性不满足，保持 pending 待独立复核"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "来源为媒体对中指月报的转述，C级；城市无数据即NULL不代表无活动；单月口径，C级转述"
+ }
+]

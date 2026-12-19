@@ -202,6 +202,39 @@
    }
   },
   {
+   "city": "绵阳",
+   "period": "2023→2024",
+   "population_change": 1.1,
+   "natural_growth": -1.75,
+   "mechanical_growth_residual": 2.85,
+   "natural_rate_per_mille": -3.57,
+   "reading": "推算机械增长为正（残差，非核实净流入）",
+   "natural_rate_period": "期末期",
+   "input_refs": {
+    "population_start": {
+     "record_id": "pop-绵阳-2023",
+     "trust_tier": "A",
+     "review_status": "pending",
+     "coverage_type": "COMPLETE",
+     "stat_period": "2023"
+    },
+    "population_end": {
+     "record_id": "pop-绵阳-2024",
+     "trust_tier": "A",
+     "review_status": "pending",
+     "coverage_type": "COMPLETE",
+     "stat_period": "2024"
+    },
+    "natural_rate": {
+     "record_id": "popnat-绵阳-2024",
+     "trust_tier": "B",
+     "review_status": "pending",
+     "coverage_type": "COMPLETE",
+     "stat_period": "2024"
+    }
+   }
+  },
+  {
    "city": "温州",
    "period": "2023→2024",
    "population_change": 9.1,

@@ -33,6 +33,12 @@ class TierConsistencyTests(unittest.TestCase):
                         review_log=[{"step": "x", "note": "转述公报"}])
         self.assertIsNotNone(ctc.flag_reason(r))
 
+    def test_cqnews_whitelisted(self):
+        # 华龙网（重庆官方媒体）直引公报不视为转述
+        r = make_record(source={"name": "x", "url": "https://www.cqnews.net/a",
+                                "evidence": "公报数据"})
+        self.assertIsNone(ctc.flag_reason(r))
+
     def test_official_host_not_flagged(self):
         r = make_record(source={"name": "x", "url": "https://tjj.gz.gov.cn/a",
                                 "evidence": "公报数据"})

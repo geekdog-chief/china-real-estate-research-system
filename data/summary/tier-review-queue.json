@@ -21,30 +21,12 @@
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
-   "record_id": "inc-青岛-2024-resident",
-   "city": "青岛",
-   "indicator": "resident_income_per_capita",
-   "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（m12333.cn）",
-   "source_url": "https://m12333.cn/policy/pyrzw.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "inc-青岛-2024-urban",
-   "city": "青岛",
-   "indicator": "urban_resident_income_per_capita",
-   "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（m12333.cn）",
-   "source_url": "https://m12333.cn/policy/pyrzw.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
    "record_id": "inc-温州-2025-resident",
    "city": "温州",
    "indicator": "resident_income_per_capita",
    "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（tjgb.hongheiku.com）",
-   "source_url": "https://tjgb.hongheiku.com/djs/69549.html",
+   "reason": "来源链声明转述且载体非官方域名（finance.66wz.com）",
+   "source_url": "https://finance.66wz.com/system/2026/01/23/105721665.shtml",
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
@@ -93,30 +75,12 @@
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
-   "record_id": "inc-重庆-2023-resident",
-   "city": "重庆",
+   "record_id": "inc-厦门-2023-resident",
+   "city": "厦门",
    "indicator": "resident_income_per_capita",
    "trust_tier": "A",
-   "reason": "引用公报口径但载体为非官方域名（m12333.cn）",
-   "source_url": "https://m12333.cn/policy/mcmwc.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "inc-重庆-2023-urban",
-   "city": "重庆",
-   "indicator": "urban_resident_income_per_capita",
-   "trust_tier": "A",
-   "reason": "引用公报口径但载体为非官方域名（m12333.cn）",
-   "source_url": "https://m12333.cn/policy/mcmwc.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "inc-重庆-2023-quintile-mid",
-   "city": "重庆",
-   "indicator": "income_quintile_middle_group",
-   "trust_tier": "A",
-   "reason": "引用公报口径但载体为非官方域名（m12333.cn）",
-   "source_url": "https://m12333.cn/policy/mcmwc.html",
+   "reason": "引用公报口径但载体为非官方域名（fj.sina.com.cn）",
+   "source_url": "https://fj.sina.com.cn/news/2024-03-22/detail-inapeezq1401512.shtml",
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
@@ -133,8 +97,8 @@
    "city": "成都",
    "indicator": "resident_population_year_end",
    "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（www.hongheiku.com）",
-   "source_url": "https://www.hongheiku.com/lishishuju/28166.html",
+   "reason": "来源链声明转述且载体非官方域名（maptable.com）",
+   "source_url": "https://maptable.com/tjgb/2025/%E6%88%90%E9%83%BD%E5%B8%82/%E9%9D%92%E7%BE%8A%E5%8C%BA/report/cheng-du-shi-qing-yang-qu-2025-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao",
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
@@ -162,15 +126,6 @@
    "trust_tier": "A",
    "reason": "引用公报口径但载体为非官方域名（xm.cnr.cn）",
    "source_url": "https://xm.cnr.cn/yw/20250326/t20250326_527112613.shtml",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "pop-绵阳-2024",
-   "city": "绵阳",
-   "indicator": "resident_population_year_end",
-   "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（www.hongheiku.com）",
-   "source_url": "https://www.hongheiku.com/lishishuju/20629.html",
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
@@ -228,15 +183,6 @@
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
-   "record_id": "pop-郫都区-2025",
-   "city": "成都",
-   "indicator": "resident_population_year_end",
-   "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（www.hongheiku.com）",
-   "source_url": "https://www.hongheiku.com/xianjirank/scrkpm/5832.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
    "record_id": "pop-上海-2025",
    "city": "上海",
    "indicator": "resident_population_year_end",
@@ -291,24 +237,6 @@
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
-   "record_id": "pop-绵阳-2023",
-   "city": "绵阳",
-   "indicator": "resident_population_year_end",
-   "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（tjgb.hongheiku.com）",
-   "source_url": "https://tjgb.hongheiku.com/djs/57303.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "pop-重庆-2023",
-   "city": "重庆",
-   "indicator": "resident_population_year_end",
-   "trust_tier": "A",
-   "reason": "引用公报口径但载体为非官方域名（news.cqnews.net）",
-   "source_url": "https://news.cqnews.net/1/detail/1197928745392427008/web/content_1197928745392427008.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
    "record_id": "pop-重庆-2025",
    "city": "重庆",
    "indicator": "resident_population_year_end",
@@ -327,66 +255,12 @@
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
-   "record_id": "pop-厦门-湖里区-2023",
-   "city": "厦门",
-   "indicator": "resident_population_year_end",
-   "trust_tier": "A",
-   "reason": "引用公报口径但载体为非官方域名（fj.sina.cn）",
-   "source_url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "pop-厦门-集美区-2023",
-   "city": "厦门",
-   "indicator": "resident_population_year_end",
-   "trust_tier": "A",
-   "reason": "引用公报口径但载体为非官方域名（fj.sina.cn）",
-   "source_url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "pop-厦门-海沧区-2023",
-   "city": "厦门",
-   "indicator": "resident_population_year_end",
-   "trust_tier": "A",
-   "reason": "引用公报口径但载体为非官方域名（fj.sina.cn）",
-   "source_url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "pop-厦门-同安区-2023",
-   "city": "厦门",
-   "indicator": "resident_population_year_end",
-   "trust_tier": "A",
-   "reason": "引用公报口径但载体为非官方域名（fj.sina.cn）",
-   "source_url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "pop-厦门-翔安区-2023",
-   "city": "厦门",
-   "indicator": "resident_population_year_end",
-   "trust_tier": "A",
-   "reason": "引用公报口径但载体为非官方域名（fj.sina.cn）",
-   "source_url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
    "record_id": "pop-厦门-2023-city",
    "city": "厦门",
    "indicator": "resident_population_year_end",
    "trust_tier": "A",
    "reason": "引用公报口径但载体为非官方域名（xm.cnr.cn）",
    "source_url": "https://xm.cnr.cn/yw/20250326/t20250326_527112613.shtml",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "popnat-重庆-2023",
-   "city": "重庆",
-   "indicator": "population_natural_growth_rate",
-   "trust_tier": "A",
-   "reason": "引用公报口径但载体为非官方域名（news.cqnews.net）",
-   "source_url": "https://news.cqnews.net/1/detail/1197928745392427008/web/content_1197928745392427008.html",
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {

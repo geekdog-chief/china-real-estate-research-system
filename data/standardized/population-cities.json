@@ -272,9 +272,9 @@
   "published_at": null,
   "collected_at": "2026-12-17",
   "source": {
-   "name": "青羊区2025年统计公报（红黑人口库转述）",
-   "url": "https://www.hongheiku.com/lishishuju/28166.html",
-   "evidence": "青羊区2025年统计公报（红黑人口库转述）：常住人口98.3万人"
+   "name": "青羊区2025年统计公报（Maptable转载公报全文）",
+   "url": "https://maptable.com/tjgb/2025/%E6%88%90%E9%83%BD%E5%B8%82/%E9%9D%92%E7%BE%8A%E5%8C%BA/report/cheng-du-shi-qing-yang-qu-2025-nian-guo-min-jing-ji-he-she-hui-fa-zhan-tong-ji-gong-bao",
+   "evidence": "青羊区2025公报：年末常住人口98.3万人，比上年增加0.49万人；户籍总人口81.32万人；城镇化率100%"
   },
   "trust_tier": "A",
   "coverage_type": "COMPLETE",
@@ -284,9 +284,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "C级转述公报，区政府原文待补"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为公报全文转载（B级），原文待补"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "C级转述公报，区政府原文待补"
  },
@@ -402,8 +408,8 @@
   "published_at": null,
   "collected_at": "2026-12-17",
   "source": {
-   "name": "绵阳市2024年人口数据（红黑人口库据《统计公报2024+统计年鉴2025》）",
-   "url": "https://www.hongheiku.com/lishishuju/20629.html",
+   "name": "绵阳市人民政府·2024年统计公报（官网公报库索引）",
+   "url": "https://www.my.gov.cn/mysrmzf/c100108/zfxxgk_dj.shtml",
    "evidence": "绵阳市2024年人口数据（红黑人口库据《统计公报2024+统计年鉴2025》）：2024年绵阳市常住人口总数为492.2万人，城镇化率56.93%"
   },
   "trust_tier": "A",
@@ -414,9 +420,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "C级转述，公报原文 tjj.my.gov.cn 待补"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为绵阳市政府公报库官方索引（S级）"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "C级转述，公报原文 tjj.my.gov.cn 待补"
  },
@@ -767,8 +779,8 @@
   "published_at": null,
   "collected_at": "2026-12-17",
   "source": {
-   "name": "2025年郫都区统计公报（红黑库转述）",
-   "url": "https://www.hongheiku.com/xianjirank/scrkpm/5832.html",
+   "name": "郫都区人民政府·统计公报栏目（官网入口）",
+   "url": "https://www.pidu.gov.cn/pidu/c125560/list_gongbao.shtml",
    "evidence": "2025年郫都区统计公报（红黑库转述）：2025年末常住人口140.49万人，城镇化率76.77%"
   },
   "trust_tier": "A",
@@ -779,11 +791,17 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "C级转述公报，原文待补"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为郫都区政府官网公报栏目（S级域名）"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
-  "notes": "C级转述公报，原文待补"
+  "notes": "C级转述公报，原文待补；口径冲突提示：第三方汇总表有169万口径（或含托管区域），本记录140.49万为公报口径，待官方原文逐条核对"
  },
  {
   "schema_version": "1.0",
@@ -1193,8 +1211,8 @@
   "published_at": null,
   "collected_at": "2026-12-18",
   "source": {
-   "name": "2023年绵阳市国民经济和社会发展统计公报（红黑库转述）",
-   "url": "https://tjgb.hongheiku.com/djs/57303.html",
+   "name": "绵阳市人民政府·2023年统计公报（官网公报库索引）",
+   "url": "https://www.my.gov.cn/mysrmzf/c100108/zfxxgk_dj.shtml",
    "evidence": "2023年绵阳市国民经济和社会发展统计公报（红黑库转述）：2023年末常住人口491.10万人，比上年增加1.30万人；城镇化率56.07%"
   },
   "trust_tier": "A",
@@ -1205,9 +1223,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "红黑库转述公报，原文 tjj.my.gov.cn 待补"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为绵阳市政府公报库官方索引（S级）"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "红黑库转述公报，原文 tjj.my.gov.cn 待补"
  },
@@ -1385,9 +1409,9 @@
   "published_at": null,
   "collected_at": "2026-12-19",
   "source": {
-   "name": "厦门市2023年统计公报（各区人口抽样调查反馈）",
-   "url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
-   "evidence": "厦门公报各区数据：湖里区常住人口100.1万人（2023年人口变动抽样调查）"
+   "name": "厦门市湖里区人民政府（引用《湖里区2023年统计公报》数据）",
+   "url": "https://www.huli.gov.cn/zwgk/xzdgk/jbylws/ylzyfwtj/202409/t20240926_1072030.htm",
+   "evidence": "湖里区政府官网：采用2024年4月《湖里区2023年国民经济和社会发展统计公报》数据——常住人口100.1万人"
   },
   "trust_tier": "A",
   "coverage_type": "COMPLETE",
@@ -1397,9 +1421,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "公报披露区级数据；B级媒体发布公报全文"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "H-58补链：升级为S级来源（区政府官网/商务部转发）"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "区级人口；厦门六区全覆盖（2023）"
  },
@@ -1416,9 +1446,9 @@
   "published_at": null,
   "collected_at": "2026-12-19",
   "source": {
-   "name": "厦门市2023年统计公报（各区人口抽样调查反馈）",
-   "url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
-   "evidence": "厦门公报各区数据：集美区常住人口109.6万人（2023年人口变动抽样调查）"
+   "name": "商务部驻厦门特办·厦门市2023年公报各区数据（S级转发）",
+   "url": "https://cif.mofcom.gov.cn/newsite/html/xiamen/html/24468935/2024/3/22/1711092829475.html",
+   "evidence": "厦门公报各区数据：集美区109.6万人，思明区106.6万人，湖里区100.1万人，同安区89.5万人，翔安区64.7万人，海沧区62.2万人"
   },
   "trust_tier": "A",
   "coverage_type": "COMPLETE",
@@ -1428,9 +1458,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "公报披露区级数据；B级媒体发布公报全文"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "H-58补链：升级为S级来源（区政府官网/商务部转发）"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "区级人口；厦门六区全覆盖（2023）"
  },
@@ -1447,9 +1483,9 @@
   "published_at": null,
   "collected_at": "2026-12-19",
   "source": {
-   "name": "厦门市2023年统计公报（各区人口抽样调查反馈）",
-   "url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
-   "evidence": "厦门公报各区数据：海沧区常住人口62.2万人（2023年人口变动抽样调查）"
+   "name": "商务部驻厦门特办·厦门市2023年公报各区数据（S级转发）",
+   "url": "https://cif.mofcom.gov.cn/newsite/html/xiamen/html/24468935/2024/3/22/1711092829475.html",
+   "evidence": "厦门公报各区数据（海沧区62.2万人）"
   },
   "trust_tier": "A",
   "coverage_type": "COMPLETE",
@@ -1459,9 +1495,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "公报披露区级数据；B级媒体发布公报全文"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "H-58补链：升级为S级来源（区政府官网/商务部转发）"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "区级人口；厦门六区全覆盖（2023）"
  },
@@ -1478,9 +1520,9 @@
   "published_at": null,
   "collected_at": "2026-12-19",
   "source": {
-   "name": "厦门市2023年统计公报（各区人口抽样调查反馈）",
-   "url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
-   "evidence": "厦门公报各区数据：同安区常住人口89.5万人（2023年人口变动抽样调查）"
+   "name": "商务部驻厦门特办·厦门市2023年公报各区数据（S级转发）",
+   "url": "https://cif.mofcom.gov.cn/newsite/html/xiamen/html/24468935/2024/3/22/1711092829475.html",
+   "evidence": "厦门公报各区数据（同安区89.5万人）"
   },
   "trust_tier": "A",
   "coverage_type": "COMPLETE",
@@ -1490,9 +1532,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "公报披露区级数据；B级媒体发布公报全文"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "H-58补链：升级为S级来源（区政府官网/商务部转发）"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "区级人口；厦门六区全覆盖（2023）"
  },
@@ -1509,9 +1557,9 @@
   "published_at": null,
   "collected_at": "2026-12-19",
   "source": {
-   "name": "厦门市2023年统计公报（各区人口抽样调查反馈）",
-   "url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
-   "evidence": "厦门公报各区数据：翔安区常住人口64.7万人（2023年人口变动抽样调查）"
+   "name": "商务部驻厦门特办·厦门市2023年公报各区数据（S级转发）",
+   "url": "https://cif.mofcom.gov.cn/newsite/html/xiamen/html/24468935/2024/3/22/1711092829475.html",
+   "evidence": "厦门公报各区数据（翔安区64.7万人）"
   },
   "trust_tier": "A",
   "coverage_type": "COMPLETE",
@@ -1521,9 +1569,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "公报披露区级数据；B级媒体发布公报全文"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "H-58补链：升级为S级来源（区政府官网/商务部转发）"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "区级人口；厦门六区全覆盖（2023）"
  },

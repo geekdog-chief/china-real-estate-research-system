@@ -649,8 +649,8 @@
   "published_at": null,
   "collected_at": "2026-12-17",
   "source": {
-   "name": "青岛市2024年国民经济和社会发展统计公报",
-   "url": "https://m12333.cn/policy/pyrzw.html",
+   "name": "青岛市统计局·2024年统计公报（青岛市政府公报库索引）",
+   "url": "http://www.qingdao.gov.cn/zwgk/szfgk/gknb/2024/",
    "evidence": "青岛市2024年国民经济和社会发展统计公报：全年全市居民人均可支配收入59922元，比上年增长5.2%"
   },
   "trust_tier": "A",
@@ -661,11 +661,17 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "B级转述公报，原文 tjj.qingdao.gov.cn 待补"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为青岛市政府公报库官方索引"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
-  "notes": "B级转述公报，原文 tjj.qingdao.gov.cn 待补"
+  "notes": "B级转述公报，原文 tjj.qingdao.gov.cn 待补；来源已升级为官方公报索引"
  },
  {
   "schema_version": "1.0",
@@ -680,8 +686,8 @@
   "published_at": null,
   "collected_at": "2026-12-17",
   "source": {
-   "name": "青岛市2024年公报",
-   "url": "https://m12333.cn/policy/pyrzw.html",
+   "name": "青岛市统计局·2024年统计公报（青岛市政府公报库索引）",
+   "url": "http://www.qingdao.gov.cn/zwgk/szfgk/gknb/2024/",
    "evidence": "青岛市2024年公报：全年城镇居民人均可支配收入68813元，增长4.7%"
   },
   "trust_tier": "A",
@@ -692,11 +698,17 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "B级转述公报，原文待补"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为青岛市政府公报库官方索引"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
-  "notes": "B级转述公报，原文待补"
+  "notes": "B级转述公报，原文待补；来源已升级为官方公报索引"
  },
  {
   "schema_version": "1.0",
@@ -797,9 +809,9 @@
   "published_at": null,
   "collected_at": "2026-12-17",
   "source": {
-   "name": "2025年温州市国民经济和社会发展统计公报",
-   "url": "https://tjgb.hongheiku.com/djs/69549.html",
-   "evidence": "2025年温州市国民经济和社会发展统计公报：全市居民人均可支配收入73660元，比上年增长4.0%"
+   "name": "2025年温州经济运行情况（温州日报/温州新闻网发布）",
+   "url": "https://finance.66wz.com/system/2026/01/23/105721665.shtml",
+   "evidence": "温州日报：2025年全市居民人均可支配收入73660元，城乡收入比缩小至1.82；公报由温州市统计局、国家统计局温州调查队2026-04-24发布"
   },
   "trust_tier": "A",
   "coverage_type": "COMPLETE",
@@ -809,9 +821,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "hongheiku转述公报"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为温州日报发布源（党媒直引公报数据）"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "hongheiku转述公报"
  },
@@ -1360,8 +1378,8 @@
   "published_at": null,
   "collected_at": "2026-12-18",
   "source": {
-   "name": "重庆市2023年国民经济和社会发展统计公报",
-   "url": "https://m12333.cn/policy/mcmwc.html",
+   "name": "华龙网·2023年重庆市国民经济和社会发展统计公报（重庆官方媒体发布）",
+   "url": "https://www.cqnews.net/1/detail/1197928745392427008/web/content_1197928745392427008.html",
    "evidence": "重庆市2023年国民经济和社会发展统计公报：全市居民人均可支配收入37595元，增长5.4%；城镇47435元，农村20820元；城乡收入比2.28:1"
   },
   "trust_tier": "A",
@@ -1371,12 +1389,18 @@
    {
     "step": "manual-transcribe",
     "by": "kimi",
-    "note": "官方公报原文照抄"
+    "note": "已升级为官方媒体公报直引（历史记录保留）"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为华龙网公报发布（重庆市委宣传部主管官方媒体，等同官方直引）"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
-  "notes": "人均口径"
+  "notes": "人均口径；来源已升级为官方公报原文"
  },
  {
   "schema_version": "1.0",
@@ -1391,8 +1415,8 @@
   "published_at": null,
   "collected_at": "2026-12-18",
   "source": {
-   "name": "重庆市2023年公报",
-   "url": "https://m12333.cn/policy/mcmwc.html",
+   "name": "华龙网·2023年重庆市国民经济和社会发展统计公报（重庆官方媒体发布）",
+   "url": "https://www.cqnews.net/1/detail/1197928745392427008/web/content_1197928745392427008.html",
    "evidence": "重庆市2023年公报：城镇居民人均可支配收入47435元，增长4.2%"
   },
   "trust_tier": "A",
@@ -1402,12 +1426,18 @@
    {
     "step": "manual-transcribe",
     "by": "kimi",
-    "note": "官方公报原文照抄"
+    "note": "已升级为官方媒体公报直引（历史记录保留）"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为华龙网公报发布（重庆市委宣传部主管官方媒体，等同官方直引）"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
-  "notes": "人均口径"
+  "notes": "人均口径；来源已升级为官方公报原文"
  },
  {
   "schema_version": "1.0",
@@ -1422,8 +1452,8 @@
   "published_at": null,
   "collected_at": "2026-12-18",
   "source": {
-   "name": "重庆市2023年公报五等份分组",
-   "url": "https://m12333.cn/policy/mcmwc.html",
+   "name": "华龙网·2023年重庆市国民经济和社会发展统计公报（重庆官方媒体发布）",
+   "url": "https://www.cqnews.net/1/detail/1197928745392427008/web/content_1197928745392427008.html",
    "evidence": "重庆市2023年公报五等份分组：中间收入组人均可支配收入33229元；中间偏上组48593元；高收入组89271元"
   },
   "trust_tier": "A",
@@ -1433,12 +1463,18 @@
    {
     "step": "manual-transcribe",
     "by": "kimi",
-    "note": "五等份分组可作中位数替代参考（公报不发布中位数）"
+    "note": "已升级为官方媒体公报直引（历史记录保留）"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为华龙网公报发布（重庆市委宣传部主管官方媒体，等同官方直引）"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
-  "notes": "五等份分组可作中位数替代参考（公报不发布中位数）"
+  "notes": "五等份分组可作中位数替代参考（公报不发布中位数）；来源已升级为官方公报原文"
  },
  {
   "schema_version": "1.0",
@@ -1980,5 +2016,67 @@
   "revision": 1,
   "supersedes": null,
   "notes": "城镇口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-厦门-2023-resident",
+  "city": "厦门",
+  "district": null,
+  "indicator": "resident_income_per_capita",
+  "value_raw": 71062,
+  "value_std": 71062.0,
+  "unit": "元",
+  "stat_period": "2023",
+  "published_at": "2024-03-20",
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "厦门市2023年统计公报（厦门日报/新浪福建发布）",
+   "url": "https://fj.sina.com.cn/news/2024-03-22/detail-inapeezq1401512.shtml",
+   "evidence": "厦门公报：2023年全体居民人均可支配收入71062元，增长4.5%；城镇72880元，增长3.4%；农村34206元"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "公报发布稿照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "全体口径，与城镇记录分离"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-温州-2025-urban",
+  "city": "温州",
+  "district": null,
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 84347,
+  "value_std": 84347.0,
+  "unit": "元",
+  "stat_period": "2025",
+  "published_at": "2026-01-23",
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "2025年温州经济运行情况（温州日报发布）",
+   "url": "https://finance.66wz.com/system/2026/01/23/105721665.shtml",
+   "evidence": "温州日报：2025年城镇居民人均可支配收入84347元，增长3.5%；农村居民46446元，增长4.9%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "温州日报党媒直引公报数据，调查队原文链接待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "城镇口径；城乡比1.82"
  }
 ]

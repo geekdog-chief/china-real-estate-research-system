@@ -313,5 +313,36 @@
   "revision": 1,
   "supersedes": null,
   "notes": "厦门为人口自然正增长城市（+3.43‰），与京沪负增长形成对照"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "popnat-绵阳-2024",
+  "city": "绵阳",
+  "district": null,
+  "indicator": "population_natural_growth_rate",
+  "value_raw": -3.57,
+  "value_std": -3.57,
+  "unit": "千分比",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "2024年绵阳市统计公报（红黑库转述公报数据）",
+   "url": "https://www.hongheiku.com/lishishuju/20629.html",
+   "evidence": "绵阳公报：2024年出生人口2.59万人，死亡人口4.34万人，人口自然增长率-3.57‰"
+  },
+  "trust_tier": "B",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "C级转述公报数值，B级定级；my.gov.cn公报原文待逐条核对"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "绵阳自然率-3.57‰：人口自然收缩，常住微增全靠机械流入（见拆分模块）"
  }
 ]
