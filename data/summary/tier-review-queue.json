@@ -111,57 +111,12 @@
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
-   "record_id": "inc-北京-2023-urban",
-   "city": "北京",
-   "indicator": "urban_resident_income_per_capita",
-   "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（www.sohu.com）",
-   "source_url": "https://www.sohu.com/a/804832639_120340049",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "inc-上海-2023-urban",
-   "city": "上海",
-   "indicator": "urban_resident_income_per_capita",
-   "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（www.sohu.com）",
-   "source_url": "https://www.sohu.com/a/804832639_120340049",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "inc-广州-2023-urban",
-   "city": "广州",
-   "indicator": "urban_resident_income_per_capita",
-   "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（www.sohu.com）",
-   "source_url": "https://www.sohu.com/a/804832639_120340049",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "inc-深圳-2023-urban",
-   "city": "深圳",
-   "indicator": "urban_resident_income_per_capita",
-   "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（www.sohu.com）",
-   "source_url": "https://www.sohu.com/a/804832639_120340049",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
    "record_id": "inc-厦门-2023-urban",
    "city": "厦门",
    "indicator": "urban_resident_income_per_capita",
    "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（www.sohu.com）",
-   "source_url": "https://www.sohu.com/a/804832639_120340049",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "inc-青岛-2023-urban",
-   "city": "青岛",
-   "indicator": "urban_resident_income_per_capita",
-   "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（www.sohu.com）",
-   "source_url": "https://www.sohu.com/a/804832639_120340049",
+   "reason": "来源链声明转述且载体非官方域名（xmnn.cn）",
+   "source_url": "https://xmnn.cn/news/xmxw/202403/t20240320_133607.html",
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
@@ -423,6 +378,60 @@
    "trust_tier": "A",
    "reason": "来源链声明转述且载体非官方域名（nb.ifeng.com）",
    "source_url": "https://nb.ifeng.com/c/8y5ynoTKKDI",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-厦门-思明区-2023",
+   "city": "厦门",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（fj.sina.cn）",
+   "source_url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-厦门-湖里区-2023",
+   "city": "厦门",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（fj.sina.cn）",
+   "source_url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-厦门-集美区-2023",
+   "city": "厦门",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（fj.sina.cn）",
+   "source_url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-厦门-海沧区-2023",
+   "city": "厦门",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（fj.sina.cn）",
+   "source_url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-厦门-同安区-2023",
+   "city": "厦门",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（fj.sina.cn）",
+   "source_url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-厦门-翔安区-2023",
+   "city": "厦门",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "引用公报口径但载体为非官方域名（fj.sina.cn）",
+   "source_url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {

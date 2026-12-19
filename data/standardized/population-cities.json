@@ -1334,5 +1334,191 @@
   "revision": 1,
   "supersedes": null,
   "notes": "外来常住/总常住=39.2%，机械流入强度指标"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-厦门-思明区-2023",
+  "city": "厦门",
+  "district": "思明区",
+  "indicator": "resident_population_year_end",
+  "value_raw": 106.6,
+  "value_std": 106.6,
+  "unit": "万人",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "厦门市2023年统计公报（各区人口抽样调查反馈）",
+   "url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
+   "evidence": "厦门公报各区数据：思明区常住人口106.6万人（2023年人口变动抽样调查）"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "公报披露区级数据；B级媒体发布公报全文"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "区级人口；厦门六区全覆盖（2023）"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-厦门-湖里区-2023",
+  "city": "厦门",
+  "district": "湖里区",
+  "indicator": "resident_population_year_end",
+  "value_raw": 100.1,
+  "value_std": 100.1,
+  "unit": "万人",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "厦门市2023年统计公报（各区人口抽样调查反馈）",
+   "url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
+   "evidence": "厦门公报各区数据：湖里区常住人口100.1万人（2023年人口变动抽样调查）"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "公报披露区级数据；B级媒体发布公报全文"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "区级人口；厦门六区全覆盖（2023）"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-厦门-集美区-2023",
+  "city": "厦门",
+  "district": "集美区",
+  "indicator": "resident_population_year_end",
+  "value_raw": 109.6,
+  "value_std": 109.6,
+  "unit": "万人",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "厦门市2023年统计公报（各区人口抽样调查反馈）",
+   "url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
+   "evidence": "厦门公报各区数据：集美区常住人口109.6万人（2023年人口变动抽样调查）"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "公报披露区级数据；B级媒体发布公报全文"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "区级人口；厦门六区全覆盖（2023）"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-厦门-海沧区-2023",
+  "city": "厦门",
+  "district": "海沧区",
+  "indicator": "resident_population_year_end",
+  "value_raw": 62.2,
+  "value_std": 62.2,
+  "unit": "万人",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "厦门市2023年统计公报（各区人口抽样调查反馈）",
+   "url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
+   "evidence": "厦门公报各区数据：海沧区常住人口62.2万人（2023年人口变动抽样调查）"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "公报披露区级数据；B级媒体发布公报全文"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "区级人口；厦门六区全覆盖（2023）"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-厦门-同安区-2023",
+  "city": "厦门",
+  "district": "同安区",
+  "indicator": "resident_population_year_end",
+  "value_raw": 89.5,
+  "value_std": 89.5,
+  "unit": "万人",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "厦门市2023年统计公报（各区人口抽样调查反馈）",
+   "url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
+   "evidence": "厦门公报各区数据：同安区常住人口89.5万人（2023年人口变动抽样调查）"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "公报披露区级数据；B级媒体发布公报全文"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "区级人口；厦门六区全覆盖（2023）"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-厦门-翔安区-2023",
+  "city": "厦门",
+  "district": "翔安区",
+  "indicator": "resident_population_year_end",
+  "value_raw": 64.7,
+  "value_std": 64.7,
+  "unit": "万人",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "厦门市2023年统计公报（各区人口抽样调查反馈）",
+   "url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
+   "evidence": "厦门公报各区数据：翔安区常住人口64.7万人（2023年人口变动抽样调查）"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "公报披露区级数据；B级媒体发布公报全文"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "区级人口；厦门六区全覆盖（2023）"
  }
 ]

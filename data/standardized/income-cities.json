@@ -1071,9 +1071,9 @@
   "published_at": null,
   "collected_at": "2026-12-18",
   "source": {
-   "name": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）",
-   "url": "https://www.sohu.com/a/804832639_120340049",
-   "evidence": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）：北京2023年城镇居民人均可支配收入88650元"
+   "name": "北京市统计局·2023年北京市国民经济和社会发展统计公报（官网原文）",
+   "url": "https://tjj.beijing.gov.cn/tjsj_31433/tjgb_31445/ndgb_31446/202401/t20240119_3557100.html",
+   "evidence": "北京公报：全市居民人均可支配收入81752元；城镇居民人均可支配收入88650元，增长5.5%"
   },
   "trust_tier": "A",
   "coverage_type": "COMPLETE",
@@ -1083,9 +1083,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "B级汇总转述各市公报；公报原文逐城待补"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为统计局公报原文"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "B级汇总转述各市公报；公报原文逐城待补"
  },
@@ -1102,9 +1108,9 @@
   "published_at": null,
   "collected_at": "2026-12-18",
   "source": {
-   "name": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）",
-   "url": "https://www.sohu.com/a/804832639_120340049",
-   "evidence": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）：上海2023年城镇居民人均可支配收入89477元"
+   "name": "上海市统计局·2023年上海市国民经济和社会发展统计公报（官网原文）",
+   "url": "https://tjj.sh.gov.cn/tjgb/20240320/0037-144876.html",
+   "evidence": "上海公报：全市居民人均可支配收入84834元；城镇常住居民人均可支配收入89477元，增长6.5%"
   },
   "trust_tier": "A",
   "coverage_type": "COMPLETE",
@@ -1114,9 +1120,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "B级汇总转述各市公报；公报原文逐城待补"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为统计局公报原文"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "B级汇总转述各市公报；公报原文逐城待补"
  },
@@ -1133,9 +1145,9 @@
   "published_at": null,
   "collected_at": "2026-12-18",
   "source": {
-   "name": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）",
-   "url": "https://www.sohu.com/a/804832639_120340049",
-   "evidence": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）：广州2023年城镇居民人均可支配收入80501元"
+   "name": "广州市统计局·2023年广州市国民经济和社会发展统计公报（官网原文）",
+   "url": "https://www.gz.gov.cn/zwgk/sjfb/tjgb/content/post_9570687.html",
+   "evidence": "广州公报：全年城镇居民人均可支配收入80501元，比上年增长4.8%；农村居民人均可支配收入38607元，增长6.4%；全年城镇居民家庭人均消费支出49480元"
   },
   "trust_tier": "A",
   "coverage_type": "COMPLETE",
@@ -1145,18 +1157,24 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "B级汇总转述各市公报；公报原文逐城待补"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为广州市政府公报原文"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "B级汇总转述各市公报；公报原文逐城待补"
  },
  {
   "schema_version": "1.0",
-  "record_id": "inc-深圳-2023-urban",
+  "record_id": "inc-深圳-2023-resident",
   "city": "深圳",
   "district": null,
-  "indicator": "urban_resident_income_per_capita",
+  "indicator": "resident_income_per_capita",
   "value_raw": 76910,
   "value_std": 76910.0,
   "unit": "元",
@@ -1164,9 +1182,9 @@
   "published_at": null,
   "collected_at": "2026-12-18",
   "source": {
-   "name": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）",
-   "url": "https://www.sohu.com/a/804832639_120340049",
-   "evidence": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）：深圳2023年城镇居民人均可支配收入76910元"
+   "name": "深圳市统计局·2023年深圳市国民经济和社会发展统计公报（官网原文）",
+   "url": "https://www.sz.gov.cn/cn/xxgk/zfxxgj/tjsj/tjgb/content/post_11264250.html",
+   "evidence": "深圳公报：全年全市居民人均可支配收入76910元，比上年增长5.8%；居民人均消费支出49013元，增长9.4%；恩格尔系数29.4%"
   },
   "trust_tier": "A",
   "coverage_type": "COMPLETE",
@@ -1176,11 +1194,17 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "B级汇总转述各市公报；公报原文逐城待补"
+   },
+   {
+    "step": "caliber-fix",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "口径修正：原误标城镇，公报76910为全市居民（全体）口径"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
-  "notes": "B级汇总转述各市公报；公报原文逐城待补"
+  "notes": "全体口径（深圳公报headline不分城镇/农村）；口径修正留痕"
  },
  {
   "schema_version": "1.0",
@@ -1195,9 +1219,9 @@
   "published_at": null,
   "collected_at": "2026-12-18",
   "source": {
-   "name": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）",
-   "url": "https://www.sohu.com/a/804832639_120340049",
-   "evidence": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）：厦门2023年城镇居民人均可支配收入72880元"
+   "name": "厦门市2023年国民经济和社会发展统计公报（厦门网发布全文）",
+   "url": "https://xmnn.cn/news/xmxw/202403/t20240320_133607.html",
+   "evidence": "厦门公报：城镇居民人均可支配收入72880元，增长3.4%；全体71062元，增长4.5%"
   },
   "trust_tier": "A",
   "coverage_type": "COMPLETE",
@@ -1207,9 +1231,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "B级汇总转述各市公报；公报原文逐城待补"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为统计局公报原文"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "B级汇总转述各市公报；公报原文逐城待补"
  },
@@ -1226,9 +1256,9 @@
   "published_at": null,
   "collected_at": "2026-12-18",
   "source": {
-   "name": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）",
-   "url": "https://www.sohu.com/a/804832639_120340049",
-   "evidence": "2023年城镇居民人均可支配收入前50城（搜狐号转述各市公报）：青岛2023年城镇居民人均可支配收入65751元"
+   "name": "青岛市统计局·城镇居民收支情况2023年1-4季度（官网原文）",
+   "url": "http://qdtj.qingdao.gov.cn/tongjisj/tjsj_42452/tjj_tjsj_shms/csjmszqk/202402/t20240205_7826727.shtml",
+   "evidence": "青岛统计局：2023年城镇居民人均可支配收入65751元，增长5.1%；人均消费支出39663元"
   },
   "trust_tier": "A",
   "coverage_type": "COMPLETE",
@@ -1238,9 +1268,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "B级汇总转述各市公报；公报原文逐城待补"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为统计局公报原文"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "B级汇总转述各市公报；公报原文逐城待补"
  },
@@ -1679,5 +1715,36 @@
   "revision": 1,
   "supersedes": null,
   "notes": "五等份中间组"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-上海-2023-resident",
+  "city": "上海",
+  "district": null,
+  "indicator": "resident_income_per_capita",
+  "value_raw": 84834,
+  "value_std": 84834.0,
+  "unit": "元",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "上海市统计局·2023年统计公报（官网原文）",
+   "url": "https://tjj.sh.gov.cn/tjgb/20240320/0037-144876.html",
+   "evidence": "上海公报：全市居民人均可支配收入84834元，增长6.3%；城镇89477元，农村42988元"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "全体口径，与城镇记录分离"
  }
 ]

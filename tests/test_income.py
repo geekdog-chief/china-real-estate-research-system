@@ -94,11 +94,24 @@ class IncomeTests(unittest.TestCase):
                           and r["indicator"] == "resident_income_per_capita"})
         self.assertEqual(["2023", "2024"], periods)
 
-    def test_seven_cities_2023_urban(self):
-        for city in ("北京", "上海", "广州", "深圳", "厦门", "青岛", "温州"):
+    def test_seven_cities_2023_official_sources(self):
+        for rid in ("inc-北京-2023-urban", "inc-上海-2023-urban", "inc-厦门-2023-urban",
+                    "inc-青岛-2023-urban"):
+            r = next(x for x in RECORDS if x["record_id"] == rid)
+            self.assertTrue(any(h in r["source"]["url"]
+                                for h in ("tjj.beijing.gov.cn", "tjj.sh.gov.cn",
+                                          "xmnn.cn", "qdtj.qingdao.gov.cn")),
+                            f"{rid} 未升级官方源")
+
+    def test_six_cities_2023_urban_plus_shenzhen_resident(self):
+        # 深圳2023为全体口径（公报headline不分城乡），其余六城为城镇口径
+        for city in ("北京", "上海", "广州", "厦门", "青岛", "温州"):
             periods = {r["stat_period"] for r in RECORDS
                        if r["city"] == city and "urban" in r["indicator"]}
             self.assertIn("2023", periods, f"{city} 缺2023城镇口径")
+        sz = next(r for r in RECORDS if r["record_id"] == "inc-深圳-2023-resident")
+        self.assertEqual("resident_income_per_capita", sz["indicator"])
+        self.assertIn("sz.gov.cn", sz["source"]["url"])
 
     def test_wenzhou_three_periods(self):
         periods = sorted({r["stat_period"] for r in RECORDS
