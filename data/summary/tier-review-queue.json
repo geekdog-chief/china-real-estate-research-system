@@ -219,24 +219,6 @@
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
-   "record_id": "inc-上海-2025-resident",
-   "city": "上海",
-   "indicator": "resident_income_per_capita",
-   "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（m12333.cn）",
-   "source_url": "https://m12333.cn/qa/sprer.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "inc-上海-2025-urban",
-   "city": "上海",
-   "indicator": "urban_resident_income_per_capita",
-   "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（m12333.cn）",
-   "source_url": "https://m12333.cn/qa/sprer.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
    "record_id": "pop-成都-2024",
    "city": "成都",
    "indicator": "resident_population_year_end",

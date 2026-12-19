@@ -72,6 +72,10 @@ class IncomeTests(unittest.TestCase):
         sh_u = next(r for r in RECORDS if r["record_id"] == "inc-上海-2024-urban")
         self.assertEqual(93095, sh_u["value_raw"])
 
+    def test_shanghai_2025_official(self):
+        sh = next(r for r in RECORDS if r["record_id"] == "inc-上海-2025-resident")
+        self.assertIn("tjj.sh.gov.cn", sh["source"]["url"])
+
     def test_chongqing_2024_official_gazette(self):
         cq = next(r for r in RECORDS if r["record_id"] == "inc-重庆-2024-resident")
         self.assertIn("tjj.cq.gov.cn", cq["source"]["url"])
