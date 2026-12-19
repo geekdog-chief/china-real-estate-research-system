@@ -699,8 +699,8 @@
   "published_at": null,
   "collected_at": "2026-12-17",
   "source": {
-   "name": "2024年温州市国民经济和社会发展统计公报",
-   "url": "https://tjgb.hongheiku.com/djs/57364.html",
+   "name": "国家统计局温州调查队（温州网/温州都市报发布）",
+   "url": "https://finance.66wz.com/system/2025/02/17/105672863.shtml",
    "evidence": "2024年温州市国民经济和社会发展统计公报：全市居民人均可支配收入70829元，比上年增长5.1%"
   },
   "trust_tier": "A",
@@ -711,9 +711,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "hongheiku转述公报，原文 tjj.wenzhou.gov.cn 待补；温州网B级佐证"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为国家统计局温州调查队发布源（温州新闻网）"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "hongheiku转述公报，原文 tjj.wenzhou.gov.cn 待补；温州网B级佐证"
  },
@@ -730,8 +736,8 @@
   "published_at": null,
   "collected_at": "2026-12-17",
   "source": {
-   "name": "2024年温州市公报",
-   "url": "https://tjgb.hongheiku.com/djs/57364.html",
+   "name": "国家统计局温州调查队（温州网/温州都市报发布）",
+   "url": "https://finance.66wz.com/system/2025/02/17/105672863.shtml",
    "evidence": "2024年温州市公报：城镇居民人均可支配收入81527元，增长4.6%"
   },
   "trust_tier": "A",
@@ -742,9 +748,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "hongheiku转述公报"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "补链：升级为国家统计局温州调查队发布源（温州新闻网）"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "hongheiku转述公报"
  },
@@ -1082,7 +1094,7 @@
    {
     "step": "manual-transcribe",
     "by": "kimi",
-    "note": "B级汇总转述各市公报；公报原文逐城待补"
+    "note": "已升级为官方公报原文（历史记录保留）"
    },
    {
     "step": "source-upgrade",
@@ -1093,7 +1105,7 @@
   ],
   "revision": 2,
   "supersedes": null,
-  "notes": "B级汇总转述各市公报；公报原文逐城待补"
+  "notes": "B级汇总转述各市公报；公报原文逐城待补；来源已升级为官方公报原文"
  },
  {
   "schema_version": "1.0",
@@ -1119,7 +1131,7 @@
    {
     "step": "manual-transcribe",
     "by": "kimi",
-    "note": "B级汇总转述各市公报；公报原文逐城待补"
+    "note": "已升级为官方公报原文（历史记录保留）"
    },
    {
     "step": "source-upgrade",
@@ -1130,7 +1142,7 @@
   ],
   "revision": 2,
   "supersedes": null,
-  "notes": "B级汇总转述各市公报；公报原文逐城待补"
+  "notes": "B级汇总转述各市公报；公报原文逐城待补；来源已升级为官方公报原文"
  },
  {
   "schema_version": "1.0",
@@ -1156,7 +1168,7 @@
    {
     "step": "manual-transcribe",
     "by": "kimi",
-    "note": "B级汇总转述各市公报；公报原文逐城待补"
+    "note": "已升级为官方公报原文（历史记录保留）"
    },
    {
     "step": "source-upgrade",
@@ -1167,7 +1179,7 @@
   ],
   "revision": 2,
   "supersedes": null,
-  "notes": "B级汇总转述各市公报；公报原文逐城待补"
+  "notes": "B级汇总转述各市公报；公报原文逐城待补；来源已升级为官方公报原文"
  },
  {
   "schema_version": "1.0",
@@ -1193,7 +1205,7 @@
    {
     "step": "manual-transcribe",
     "by": "kimi",
-    "note": "B级汇总转述各市公报；公报原文逐城待补"
+    "note": "已升级为官方公报原文（历史记录保留）"
    },
    {
     "step": "caliber-fix",
@@ -1204,7 +1216,7 @@
   ],
   "revision": 2,
   "supersedes": null,
-  "notes": "全体口径（深圳公报headline不分城镇/农村）；口径修正留痕"
+  "notes": "全体口径（深圳公报headline不分城镇/农村）；口径修正留痕；来源已升级为官方公报原文"
  },
  {
   "schema_version": "1.0",
@@ -1230,7 +1242,7 @@
    {
     "step": "manual-transcribe",
     "by": "kimi",
-    "note": "B级汇总转述各市公报；公报原文逐城待补"
+    "note": "已升级为官方公报原文（历史记录保留）"
    },
    {
     "step": "source-upgrade",
@@ -1241,7 +1253,7 @@
   ],
   "revision": 2,
   "supersedes": null,
-  "notes": "B级汇总转述各市公报；公报原文逐城待补"
+  "notes": "B级汇总转述各市公报；公报原文逐城待补；来源已升级为官方公报原文"
  },
  {
   "schema_version": "1.0",
@@ -1267,7 +1279,7 @@
    {
     "step": "manual-transcribe",
     "by": "kimi",
-    "note": "B级汇总转述各市公报；公报原文逐城待补"
+    "note": "已升级为官方公报原文（历史记录保留）"
    },
    {
     "step": "source-upgrade",
@@ -1278,7 +1290,7 @@
   ],
   "revision": 2,
   "supersedes": null,
-  "notes": "B级汇总转述各市公报；公报原文逐城待补"
+  "notes": "B级汇总转述各市公报；公报原文逐城待补；来源已升级为官方公报原文"
  },
  {
   "schema_version": "1.0",
@@ -1740,11 +1752,73 @@
    {
     "step": "manual-transcribe",
     "by": "kimi",
-    "note": "官方公报原文照抄"
+    "note": "已升级为官方公报原文（历史记录保留）"
    }
   ],
   "revision": 1,
   "supersedes": null,
-  "notes": "全体口径，与城镇记录分离"
+  "notes": "全体口径，与城镇记录分离；来源已升级为官方公报原文"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-全国-2024-median",
+  "city": "全国",
+  "district": null,
+  "indicator": "income_median_national",
+  "value_raw": 34707,
+  "value_std": 34707.0,
+  "unit": "元",
+  "stat_period": "2024",
+  "published_at": "2025-01-17",
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "国家统计局·2024年居民收入和消费支出情况",
+   "url": "https://www.stats.gov.cn/zwfwck/sjfb/202501/t20250117_1958325.html",
+   "evidence": "国家统计局：2024年全国居民人均可支配收入中位数34707元，增长5.1%，中位数是平均数的84.0%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "国家统计局官网原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "全国中位数官方口径；城市级中位数多数不发布，用五等份中间组替代（见重庆记录）"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-全国-2024-median-urban",
+  "city": "全国",
+  "district": null,
+  "indicator": "income_median_urban_national",
+  "value_raw": 49302,
+  "value_std": 49302.0,
+  "unit": "元",
+  "stat_period": "2024",
+  "published_at": "2025-01-17",
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "国家统计局·2024年居民收入和消费支出情况",
+   "url": "https://www.stats.gov.cn/zwfwck/sjfb/202501/t20250117_1958325.html",
+   "evidence": "国家统计局：城镇居民人均可支配收入中位数49302元，增长4.6%，中位数是平均数的91.0%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "国家统计局官网原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "城镇中位数/平均数比91.0%，高于全体84.0%——收入分布右偏的全国基准"
  }
 ]

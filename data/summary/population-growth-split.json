@@ -62,7 +62,7 @@
     },
     "natural_rate": {
      "record_id": "popnat-上海-2025",
-     "trust_tier": "A",
+     "trust_tier": "B",
      "review_status": "pending",
      "coverage_type": "COMPLETE",
      "stat_period": "2025"
@@ -161,7 +161,7 @@
     },
     "natural_rate": {
      "record_id": "popnat-重庆-2025",
-     "trust_tier": "A",
+     "trust_tier": "B",
      "review_status": "pending",
      "coverage_type": "COMPLETE",
      "stat_period": "2025"

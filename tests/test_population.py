@@ -58,6 +58,14 @@ class PopulationTests(unittest.TestCase):
         periods = sorted({r["stat_period"] for r in RECORDS if r["city"] == "郑州"})
         self.assertEqual(["2023", "2024", "2025"], periods)
 
+    def test_wenzhou_three_periods_last_transfer(self):
+        periods = sorted({r["stat_period"] for r in RECORDS
+                          if r["city"] == "温州" and r["district"] is None})
+        self.assertEqual(["2023", "2024", "2025"], periods)
+        wz25 = next(r for r in RECORDS
+                    if r["city"] == "温州" and r["stat_period"] == "2025")
+        self.assertIn("转述", wz25["review_log"][0]["note"])  # 2025为转述源，已标注
+
     def test_mianyang_two_periods(self):
         periods = sorted({r["stat_period"] for r in RECORDS
                           if r["city"] == "绵阳" and r["district"] is None})

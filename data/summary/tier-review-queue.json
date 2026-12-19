@@ -61,8 +61,8 @@
    "city": "温州",
    "indicator": "resident_income_per_capita",
    "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（tjgb.hongheiku.com）",
-   "source_url": "https://tjgb.hongheiku.com/djs/57364.html",
+   "reason": "来源链声明转述且载体非官方域名（finance.66wz.com）",
+   "source_url": "https://finance.66wz.com/system/2025/02/17/105672863.shtml",
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
@@ -70,8 +70,8 @@
    "city": "温州",
    "indicator": "urban_resident_income_per_capita",
    "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（tjgb.hongheiku.com）",
-   "source_url": "https://tjgb.hongheiku.com/djs/57364.html",
+   "reason": "来源链声明转述且载体非官方域名（finance.66wz.com）",
+   "source_url": "https://finance.66wz.com/system/2025/02/17/105672863.shtml",
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
@@ -381,15 +381,6 @@
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
-   "record_id": "pop-厦门-思明区-2023",
-   "city": "厦门",
-   "indicator": "resident_population_year_end",
-   "trust_tier": "A",
-   "reason": "引用公报口径但载体为非官方域名（fj.sina.cn）",
-   "source_url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
    "record_id": "pop-厦门-湖里区-2023",
    "city": "厦门",
    "indicator": "resident_population_year_end",
@@ -435,15 +426,6 @@
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
-   "record_id": "popnat-上海-2025",
-   "city": "上海",
-   "indicator": "population_natural_growth_rate",
-   "trust_tier": "A",
-   "reason": "引用公报口径但载体为非官方域名（m12333.cn）",
-   "source_url": "https://m12333.cn/qa/sprer.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
    "record_id": "popnat-重庆-2023",
    "city": "重庆",
    "indicator": "population_natural_growth_rate",
@@ -459,15 +441,6 @@
    "trust_tier": "A",
    "reason": "引用公报口径但载体为非官方域名（www.zhengguannews.cn）",
    "source_url": "https://www.zhengguannews.cn/zghnews/220361.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "popnat-重庆-2025",
-   "city": "重庆",
-   "indicator": "population_natural_growth_rate",
-   "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（www.hongheiku.com）",
-   "source_url": "https://www.hongheiku.com/shandong/1053.html",
    "disposition": "待审计裁决：降C级或补官方原文链接"
   }
  ]

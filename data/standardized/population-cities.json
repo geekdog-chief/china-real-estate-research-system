@@ -1348,9 +1348,9 @@
   "published_at": null,
   "collected_at": "2026-12-19",
   "source": {
-   "name": "厦门市2023年统计公报（各区人口抽样调查反馈）",
-   "url": "https://fj.sina.cn/hulitoutiao/2024-03-22/detail-inapeezq1401512.d.html",
-   "evidence": "厦门公报各区数据：思明区常住人口106.6万人（2023年人口变动抽样调查）"
+   "name": "厦门市思明区人民政府·2023年度统计公报（官网原文）",
+   "url": "https://www.siming.gov.cn/xxgk/tjxx/202402/t20240206_1075319.htm",
+   "evidence": "思明区2023年公报：全区常住人口106.6万人，户籍人口93.28万人（男44.73万，女48.55万）"
   },
   "trust_tier": "A",
   "coverage_type": "COMPLETE",
@@ -1360,9 +1360,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "公报披露区级数据；B级媒体发布公报全文"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "H-58：逐条升级思明区为区政府公报原文；其余五区留队列待逐条补"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "区级人口；厦门六区全覆盖（2023）"
  },

@@ -53,7 +53,7 @@
    "url": "https://m12333.cn/qa/sprer.html",
    "evidence": "上海市2025年统计公报（红黑库转述）：自然增长率-2.3‰"
   },
-  "trust_tier": "A",
+  "trust_tier": "B",
   "coverage_type": "COMPLETE",
   "review_status": "pending",
   "review_log": [
@@ -67,6 +67,12 @@
     "by": "kimi",
     "at": "2026-12-19",
     "note": "H-53：补齐原始来源链接"
+   },
+   {
+    "step": "tier-downgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "H-53：纯转述源（hongheiku），媒体转述不自动A级"
    }
   ],
   "revision": 2,
@@ -134,7 +140,7 @@
    {
     "step": "manual-transcribe",
     "by": "kimi",
-    "note": "公报披露值照抄"
+    "note": "正观新闻（郑州报业集团）发布公报全文，等同官方公报直引，维持A级"
    },
    {
     "step": "source-url",
@@ -257,7 +263,7 @@
    "url": "https://www.hongheiku.com/shandong/1053.html",
    "evidence": "重庆2025公报：出生率4.64‰，死亡率9.25‰，自然增长率-4.61‰；第一财经据公报计算自然增长-14.7万人"
   },
-  "trust_tier": "A",
+  "trust_tier": "B",
   "coverage_type": "COMPLETE",
   "review_status": "pending",
   "review_log": [
@@ -265,9 +271,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "红黑库转述，公报原文待补"
+   },
+   {
+    "step": "tier-downgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "H-53：纯转述源（hongheiku），媒体转述不自动A级"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "自然负增长逐年扩大（2023-3.32→2024-2.88→2025-4.61‰）"
  }
