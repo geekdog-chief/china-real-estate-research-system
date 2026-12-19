@@ -1,0 +1,67 @@
+{
+ "schema_version": "1.0",
+ "result_kind": "research_preview",
+ "assumed_gross_yield": 0.04,
+ "cities": [
+  {
+   "city": "成都",
+   "price": 12200,
+   "price_tier": "C",
+   "price_kind": "deal",
+   "price_period": "2026-01",
+   "rent": 34.67,
+   "rent_tier": "A",
+   "rent_kind": "official_publication",
+   "value_per_sqm": 10401,
+   "price_to_value": 1.17
+  },
+  {
+   "city": "深圳",
+   "price": 51345,
+   "price_tier": "C",
+   "price_kind": "monitored",
+   "price_period": "2026-07",
+   "rent": 83.1,
+   "rent_tier": "C",
+   "rent_kind": "monitored",
+   "value_per_sqm": 24930,
+   "price_to_value": 2.06
+  },
+  {
+   "city": "上海",
+   "price": 60392,
+   "price_tier": "A",
+   "price_kind": "deal_net_sign",
+   "price_period": "2026-10",
+   "rent": 85.2,
+   "rent_tier": "C",
+   "rent_kind": "monitored",
+   "value_per_sqm": 25560,
+   "price_to_value": 2.36
+  },
+  {
+   "city": "北京",
+   "price": 54528,
+   "price_tier": "C",
+   "price_kind": "monitored",
+   "price_period": "2026-07",
+   "rent": 80.0,
+   "rent_tier": "C",
+   "rent_kind": "monitored",
+   "value_per_sqm": 24000,
+   "price_to_value": 2.27
+  }
+ ],
+ "excluded": [
+  {
+   "city": "广州",
+   "reason": "监测租金仅有区间（45-50元/㎡·月），无精确值，不取区间中位数充数"
+  }
+ ],
+ "caveats": [
+  "全部4%假设（一线区间3-5%中值），未经批准",
+  "京沪租金为监测口径（C级），成都为官方公示（A级），口径不一致",
+  "上海为网签成交价（A级），京深为监测均价（C级），价格口径不一致",
+  "城市内部区位差异巨大，全市均值仅作一级近似"
+ ]
+}

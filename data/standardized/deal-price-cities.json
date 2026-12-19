@@ -1,0 +1,250 @@
+[
+ {
+  "schema_version": "1.0",
+  "record_id": "deal-上海-2026-10",
+  "city": "上海",
+  "district": null,
+  "indicator": "secondhand_residential_deal_price_avg",
+  "value_raw": 60392,
+  "value_std": 60392.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-10",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "财新数据图解",
+   "url": "https://database.caixin.com/2026-12-15/102515814.html",
+   "evidence": "财新数据图解：2026年10月上海二手住宅成交均价60392元/平方米，较2023年10月下降15.2%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "财新数据库网签口径，A级；11月成交均价暂未公布随记录注明"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "财新数据库网签口径，A级；11月成交均价暂未公布随记录注明"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "monprice-北京-2026-07",
+  "city": "北京",
+  "district": null,
+  "indicator": "monitored_deal_price_avg",
+  "value_raw": 54528,
+  "value_std": 54528.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-07",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "2026年7月重点城市房价月报（中指百城，聚汇数据转载）",
+   "url": "https://fangjia.gotohui.com/list/191682.html",
+   "evidence": "2026年7月重点城市房价月报（中指百城，聚汇数据转载）：北京二手房均价54528元/㎡"
+  },
+  "trust_tier": "C",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "中指百城指数样本均价（监测口径），与网签成交价分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "中指百城指数样本均价（监测口径），与网签成交价分离"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "monprice-上海-2026-07",
+  "city": "上海",
+  "district": null,
+  "indicator": "monitored_deal_price_avg",
+  "value_raw": 65871,
+  "value_std": 65871.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-07",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "2026年7月重点城市房价月报（中指百城，聚汇数据转载）",
+   "url": "https://fangjia.gotohui.com/list/191682.html",
+   "evidence": "2026年7月重点城市房价月报（中指百城，聚汇数据转载）：上海二手房均价65871元/㎡"
+  },
+  "trust_tier": "C",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "中指百城指数样本均价（监测口径），与网签成交价分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "中指百城指数样本均价（监测口径），与网签成交价分离"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "monprice-广州-2026-07",
+  "city": "广州",
+  "district": null,
+  "indicator": "monitored_deal_price_avg",
+  "value_raw": 32119,
+  "value_std": 32119.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-07",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "2026年7月重点城市房价月报（中指百城，聚汇数据转载）",
+   "url": "https://fangjia.gotohui.com/list/191682.html",
+   "evidence": "2026年7月重点城市房价月报（中指百城，聚汇数据转载）：广州二手房均价32119元/㎡"
+  },
+  "trust_tier": "C",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "中指百城指数样本均价（监测口径），与网签成交价分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "中指百城指数样本均价（监测口径），与网签成交价分离"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "monprice-深圳-2026-07",
+  "city": "深圳",
+  "district": null,
+  "indicator": "monitored_deal_price_avg",
+  "value_raw": 51345,
+  "value_std": 51345.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-07",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "2026年7月重点城市房价月报（中指百城，聚汇数据转载）",
+   "url": "https://fangjia.gotohui.com/list/191682.html",
+   "evidence": "2026年7月重点城市房价月报（中指百城，聚汇数据转载）：深圳二手房均价51345元/㎡"
+  },
+  "trust_tier": "C",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "中指百城指数样本均价（监测口径），与网签成交价分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "中指百城指数样本均价（监测口径），与网签成交价分离"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "monprice-青岛-2026-07",
+  "city": "青岛",
+  "district": null,
+  "indicator": "monitored_deal_price_avg",
+  "value_raw": 17296.5,
+  "value_std": 17296.5,
+  "unit": "元每平方米",
+  "stat_period": "2026-07",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "2026年7月重点城市房价月报（中指百城，聚汇数据转载）",
+   "url": "https://fangjia.gotohui.com/list/191682.html",
+   "evidence": "2026年7月重点城市房价月报（中指百城，聚汇数据转载）：青岛二手房均价17296.5元/㎡"
+  },
+  "trust_tier": "C",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "中指百城指数样本均价（监测口径），与网签成交价分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "中指百城指数样本均价（监测口径），与网签成交价分离"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "monprice-成都-2026-07",
+  "city": "成都",
+  "district": null,
+  "indicator": "monitored_deal_price_avg",
+  "value_raw": 18262,
+  "value_std": 18262.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-07",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "2026年7月重点城市房价月报（中指百城，聚汇数据转载）",
+   "url": "https://fangjia.gotohui.com/list/191682.html",
+   "evidence": "2026年7月重点城市房价月报（中指百城，聚汇数据转载）：成都二手房均价18262元/㎡"
+  },
+  "trust_tier": "C",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "中指百城指数样本均价（监测口径），与网签成交价分离"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "中指百城指数样本均价（监测口径），与网签成交价分离"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "monprice-百城-2026-07",
+  "city": "全国",
+  "district": null,
+  "indicator": "monitored_deal_price_avg_100city",
+  "value_raw": 12584,
+  "value_std": 12584.0,
+  "unit": "元每平方米",
+  "stat_period": "2026-07",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "2026年7月全国房地产市场月报（中指百城）",
+   "url": "https://news.qq.com/rain/a/20260803A0927T00",
+   "evidence": "2026年7月全国房地产市场月报（中指百城）：7月百城二手住宅均价12584元/平方米，环比下跌0.44%，同比下跌7.37%；一线/二线/三四线环比分别-0.25%/-0.45%/-0.48%"
+  },
+  "trust_tier": "C",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "百城整体；8城环比上涨92城下跌"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "百城整体；8城环比上涨92城下跌"
+ }
+]
