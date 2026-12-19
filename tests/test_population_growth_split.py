@@ -38,13 +38,13 @@ class GrowthSplitTests(unittest.TestCase):
         self.assertAlmostEqual(5.15, r["population_change"], places=2)
         self.assertAlmostEqual(-5.70, r["natural_growth"], places=2)
         self.assertAlmostEqual(10.85, r["mechanical_growth"], places=2)
-        self.assertIn("机械净流入", r["reading"])
+        self.assertIn("推算机械增长为正", r["reading"])
 
     def test_hand_computable_chongqing(self):
         # 重庆：常住-0.96万=自然-10.60万+机械+9.64万
         r = pgs.split("重庆", "2023", "2024", 3191.43, 3190.47, -3.32)
         self.assertAlmostEqual(9.64, r["mechanical_growth"], places=2)
-        self.assertIn("机械净流入", r["reading"])
+        self.assertIn("推算机械增长为正", r["reading"])
 
     def test_main_outputs_five_cities(self):
         result = subprocess_run()
@@ -57,7 +57,7 @@ class GrowthSplitTests(unittest.TestCase):
         self.assertAlmostEqual(19.94, r["population_change"], places=2)
         self.assertAlmostEqual(12.99, r["natural_growth"], places=2)
         self.assertAlmostEqual(6.95, r["mechanical_growth"], places=2)
-        self.assertIn("机械净流入", r["reading"])
+        self.assertIn("推算机械增长为正", r["reading"])
 
     def test_split_ref_consistency_note(self):
         ref = json.loads(

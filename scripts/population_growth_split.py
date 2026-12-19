@@ -1,8 +1,8 @@
-"""人口增长拆分：常住变化 = 自然增长 + 机械增长（推算，H-31）。
+"""人口增长拆分：常住变化 = 自然增长 + 推算机械增长（残差，H-31/H-55）。
 
-机械增长 = 期末常住 - 期初常住 - 自然增长率×期初常住/1000。
-推算性质明示：自然率按期初人口线性近似，未含统计修订误差，
-输出标记 research_preview。
+推算机械增长（残差）= 期末常住 - 期初常住 - 自然增长率×期初常住/1000。
+它是推算残差，不等于已核实的净迁入人口（H-55）；自然率按期初人口线性
+近似，未含统计修订误差，输出标记 research_preview。
 """
 import json
 from pathlib import Path
@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 PAIRS = [  # (城市, 期初期, 期末期, 期初值万, 期末值万, 自然率‰, 自然率期)
+    # H-52：自然率期与区间基期一致（同年年报口径）；若跨期使用须在notes显式标注
     ("北京", "2024", "2025", 2183.2, 2180.0, -0.73, "2025"),
     ("上海", "2024", "2025", 2480.26, 2485.41, -2.3, "2025"),
     ("郑州", "2023", "2024", 1300.8, 1308.6, 2.64, "2023"),
@@ -26,7 +27,8 @@ def split(city, p0, p1, v0, v1, natural_rate):
             "population_change": total, "natural_growth": natural,
             "mechanical_growth": mechanical,
             "natural_rate_per_mille": natural_rate,
-            "reading": ("机械净流入" if mechanical > 0 else "机械净流出")
+            "reading": ("推算机械增长为正（残差，非核实净流入）" if mechanical > 0
+                        else "推算机械增长为负（残差，非核实净流出）")
                         + f" {abs(mechanical)} 万（自然{'增长' if natural > 0 else '减少'}"
                         + f" {abs(natural)} 万，常住{'增加' if total > 0 else '减少'} {abs(total)} 万）"}
 

@@ -10,7 +10,7 @@
    "natural_growth": -1.59,
    "mechanical_growth": -1.61,
    "natural_rate_per_mille": -0.73,
-   "reading": "机械净流出 1.61 万（自然减少 1.59 万，常住减少 3.2 万）"
+   "reading": "推算机械增长为负（残差，非核实净流出） 1.61 万（自然减少 1.59 万，常住减少 3.2 万）"
   },
   {
    "city": "上海",
@@ -19,7 +19,7 @@
    "natural_growth": -5.7,
    "mechanical_growth": 10.85,
    "natural_rate_per_mille": -2.3,
-   "reading": "机械净流入 10.85 万（自然减少 5.7 万，常住增加 5.15 万）"
+   "reading": "推算机械增长为正（残差，非核实净流入） 10.85 万（自然减少 5.7 万，常住增加 5.15 万）"
   },
   {
    "city": "郑州",
@@ -28,7 +28,7 @@
    "natural_growth": 3.43,
    "mechanical_growth": 4.37,
    "natural_rate_per_mille": 2.64,
-   "reading": "机械净流入 4.37 万（自然增长 3.43 万，常住增加 7.8 万）"
+   "reading": "推算机械增长为正（残差，非核实净流入） 4.37 万（自然增长 3.43 万，常住增加 7.8 万）"
   },
   {
    "city": "重庆",
@@ -37,7 +37,7 @@
    "natural_growth": -10.6,
    "mechanical_growth": 9.64,
    "natural_rate_per_mille": -3.32,
-   "reading": "机械净流入 9.64 万（自然减少 10.6 万，常住减少 0.96 万）"
+   "reading": "推算机械增长为正（残差，非核实净流入） 9.64 万（自然减少 10.6 万，常住减少 0.96 万）"
   },
   {
    "city": "深圳",
@@ -46,7 +46,7 @@
    "natural_growth": 12.99,
    "mechanical_growth": 6.95,
    "natural_rate_per_mille": 7.3,
-   "reading": "机械净流入 6.95 万（自然增长 12.99 万，常住增加 19.94 万）"
+   "reading": "推算机械增长为正（残差，非核实净流入） 6.95 万（自然增长 12.99 万，常住增加 19.94 万）"
   }
  ]
 }

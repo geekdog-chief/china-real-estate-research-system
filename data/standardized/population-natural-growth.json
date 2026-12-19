@@ -13,7 +13,7 @@
   "collected_at": "2026-12-19",
   "source": {
    "name": "北京市2025年统计公报",
-   "url": null,
+   "url": "https://tjj.beijing.gov.cn/tjgb/202603/t20260326_4566469.html",
    "evidence": "北京市2025年统计公报：人口自然增长率-0.73‰"
   },
   "trust_tier": "A",
@@ -24,9 +24,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "公报披露值照抄"
+   },
+   {
+    "step": "source-url",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "H-53：补齐原始来源链接"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "自然增长率=出生率-死亡率；机械增长=常住变化-自然变化（推算，随记录注明）"
  },
@@ -44,7 +50,7 @@
   "collected_at": "2026-12-19",
   "source": {
    "name": "上海市2025年统计公报（红黑库转述）",
-   "url": null,
+   "url": "https://m12333.cn/qa/sprer.html",
    "evidence": "上海市2025年统计公报（红黑库转述）：自然增长率-2.3‰"
   },
   "trust_tier": "A",
@@ -55,9 +61,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "公报披露值照抄"
+   },
+   {
+    "step": "source-url",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "H-53：补齐原始来源链接"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "自然增长率=出生率-死亡率；机械增长=常住变化-自然变化（推算，随记录注明）"
  },
@@ -75,7 +87,7 @@
   "collected_at": "2026-12-19",
   "source": {
    "name": "重庆市2023年公报（华龙网）",
-   "url": null,
+   "url": "https://news.cqnews.net/1/detail/1197928745392427008/web/content_1197928745392427008.html",
    "evidence": "重庆市2023年公报（华龙网）：人口自然增长率-3.32‰"
   },
   "trust_tier": "A",
@@ -86,9 +98,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "公报披露值照抄"
+   },
+   {
+    "step": "source-url",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "H-53：补齐原始来源链接"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "自然增长率=出生率-死亡率；机械增长=常住变化-自然变化（推算，随记录注明）"
  },
@@ -106,7 +124,7 @@
   "collected_at": "2026-12-19",
   "source": {
    "name": "郑州市2023年公报（正观新闻）",
-   "url": null,
+   "url": "https://www.zhengguannews.cn/zghnews/220361.html",
    "evidence": "郑州市2023年公报（正观新闻）：人口自然增长率2.64‰"
   },
   "trust_tier": "A",
@@ -117,9 +135,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "公报披露值照抄"
+   },
+   {
+    "step": "source-url",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "H-53：补齐原始来源链接"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "自然增长率=出生率-死亡率；机械增长=常住变化-自然变化（推算，随记录注明）"
  },
