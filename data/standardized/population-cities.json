@@ -167,9 +167,9 @@
   "published_at": null,
   "collected_at": "2026-12-17",
   "source": {
-   "name": "重庆市2024年国民经济和社会发展统计公报",
-   "url": "https://m.cyzone.cn/article/794360.html",
-   "evidence": "重庆市2024年统计公报（第一财经整理）：2024年年末常住人口3190.47万人；直辖市全域口径"
+   "name": "重庆市统计局·2024年重庆市国民经济和社会发展统计公报（官网原文）",
+   "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791_wap.html",
+   "evidence": "重庆公报：2024年末全市常住人口3190.47万人，城镇常住人口2301.49万人，城镇化率72.14%；自然增长率-2.88‰"
   },
   "trust_tier": "A",
   "coverage_type": "COMPLETE",
@@ -179,9 +179,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "统计公报原文照抄；成都/重庆经一财转述，原文链接待补"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "H-30/43补链：升级为统计局官网原文"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "年末常住人口；净流入=与上年差分（上年记录补齐后计算）"
  },
@@ -415,9 +421,9 @@
   "published_at": null,
   "collected_at": "2026-12-17",
   "source": {
-   "name": "小宇宙播客文稿（温州统计局数据）",
-   "url": "https://www.xiaoyuzhoufm.com/episode/67da7ba6dd11f9c8c1a8a0a5",
-   "evidence": "小宇宙播客文稿（温州统计局数据）：2024年温州年末常住人口985.2万人，比上年增加9.1万人"
+   "name": "温州市统计局·2024年温州市人口主要数据公报（官网原文）",
+   "url": "https://wztjj.wenzhou.gov.cn/art/2025/3/18/art_1243860_58730027.html",
+   "evidence": "温州市统计局2024年人口主要数据公报：2024年末全市常住人口985.2万人，比上年末增加9.1万人；城镇人口748.4万，城镇化率76.0%（5‰人口变动抽样调查推算）"
   },
   "trust_tier": "A",
   "coverage_type": "COMPLETE",
@@ -427,9 +433,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "B级播客转述，公报原文待补"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "H-30/43补链：升级为温州市统计局官网原文"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "B级播客转述，公报原文待补"
  },
@@ -1145,5 +1157,129 @@
   "revision": 1,
   "supersedes": null,
   "notes": "重庆2023年人口减少21.91万，是11城中唯一负增长样本，随记录保存"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-温州-2023",
+  "city": "温州",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 976.1,
+  "value_std": 976.1,
+  "unit": "万人",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "温州市统计局·2024年人口主要数据公报（含上年对比数）",
+   "url": "https://wztjj.wenzhou.gov.cn/art/2025/3/18/art_1243860_58730027.html",
+   "evidence": "温州公报：2024年末985.2万人，与2023年末常住人口976.1万人相比，增加9.1万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报上年对比数照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "官方公报披露的2023年对比基数"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-重庆-2025",
+  "city": "重庆",
+  "district": null,
+  "indicator": "resident_population_year_end",
+  "value_raw": 3187.26,
+  "value_std": 3187.26,
+  "unit": "万人",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "重庆市2025年统计公报（东方财富转载第一财经）",
+   "url": "https://finance.eastmoney.com/a/202603263685570863.html",
+   "evidence": "重庆2025公报：2025年末全市常住人口3187.26万人，城镇常住人口2327.34万人，城镇化率73.02%，比上年末减少3.21万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "A级媒体转述公报，原文 tjj.cq.gov.cn 待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "重庆连续三年常住人口减少；机械增长仍为正（见拆分模块）"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "pop-上海-2025-外来",
+  "city": "上海",
+  "district": null,
+  "indicator": "floating_population_year_end",
+  "value_raw": 974.5,
+  "value_std": 974.5,
+  "unit": "万人",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "上海市2025年统计公报（凤凰网转述）",
+   "url": "https://nb.ifeng.com/c/8y5ynoTKKDI",
+   "evidence": "上海2025公报：年末全市常住人口2485.41万人，其中外来常住人口974.50万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "B级转述公报，原文待补；外来人口是机械流入的近似观察量"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "外来常住/总常住=39.2%，机械流入强度指标"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "dealarea-上海-2025",
+  "city": "上海",
+  "district": null,
+  "indicator": "secondhand_deal_area_registered",
+  "value_raw": 2384.77,
+  "value_std": 2384.77,
+  "unit": "万平方米",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "上海市2025年统计公报（装一网转述）",
+   "url": "https://www.to8to.com/yezhu/z383473.html",
+   "evidence": "上海2025公报：存量房买卖登记面积2384.77万平方米，比上年增长15.1%；同年商品房住宅销售面积1224.93万平方米（存量约为新房两倍）"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "B级转述公报；登记面积口径非网签套数"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "登记面积≠成交套数；存量/新房比约1.95，上海市场存量主导"
  }
 ]

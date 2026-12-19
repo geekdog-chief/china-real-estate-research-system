@@ -177,5 +177,98 @@
   "revision": 1,
   "supersedes": null,
   "notes": "深圳是全国少数自然增长率为正的大城市；财新：深圳人口增长主要来自机械增长"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "popnat-温州-2024",
+  "city": "温州",
+  "district": null,
+  "indicator": "population_natural_growth_rate",
+  "value_raw": -0.6,
+  "value_std": -0.6,
+  "unit": "千分比",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "温州市统计局·2024年人口主要数据公报",
+   "url": "https://wztjj.wenzhou.gov.cn/art/2025/3/18/art_1243860_58730027.html",
+   "evidence": "温州公报：2024年出生率5.6‰，死亡率6.2‰，自然增长率-0.6‰；自然减少人口0.7万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "自然增长已连续两年为负，常住增长全靠机械流入"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "popnat-重庆-2024",
+  "city": "重庆",
+  "district": null,
+  "indicator": "population_natural_growth_rate",
+  "value_raw": -2.88,
+  "value_std": -2.88,
+  "unit": "千分比",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "重庆市统计局·2024年统计公报（官网原文）",
+   "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791_wap.html",
+   "evidence": "重庆公报：2024年出生人口19.10万人（出生率5.99‰），死亡人口28.30万人（死亡率8.87‰），人口自然增长率-2.88‰，自然减少9.2万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "H-52：2024对专用自然率，修正此前用2023率拆分"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "popnat-重庆-2025",
+  "city": "重庆",
+  "district": null,
+  "indicator": "population_natural_growth_rate",
+  "value_raw": -4.61,
+  "value_std": -4.61,
+  "unit": "千分比",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "重庆市2025年统计公报（红黑人口库数据卡）",
+   "url": "https://www.hongheiku.com/shandong/1053.html",
+   "evidence": "重庆2025公报：出生率4.64‰，死亡率9.25‰，自然增长率-4.61‰；第一财经据公报计算自然增长-14.7万人"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "红黑库转述，公报原文待补"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "自然负增长逐年扩大（2023-3.32→2024-2.88→2025-4.61‰）"
  }
 ]

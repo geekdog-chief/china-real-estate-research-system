@@ -33,6 +33,10 @@ class PopulationTests(unittest.TestCase):
                   if r["city"] == "重庆" and r["stat_period"] == "2023")
         self.assertEqual(3191.43, cq["value_std"])
 
+    def test_wenzhou_official_url(self):
+        wz = next(r for r in RECORDS if r["record_id"] == "pop-温州-2024")
+        self.assertIn("wztjj.wenzhou.gov.cn", wz["source"]["url"])
+
     def test_all_eleven_cities_present(self):
         self.assertEqual({"北京", "上海", "广州", "深圳", "成都", "重庆",
                           "郑州", "青岛", "厦门", "温州", "绵阳"}, PRESENT)

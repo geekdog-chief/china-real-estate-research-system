@@ -255,15 +255,6 @@
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
-   "record_id": "pop-重庆-2024",
-   "city": "重庆",
-   "indicator": "resident_population_year_end",
-   "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（m.cyzone.cn）",
-   "source_url": "https://m.cyzone.cn/article/794360.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
    "record_id": "pop-青羊区-2025",
    "city": "成都",
    "indicator": "resident_population_year_end",
@@ -306,15 +297,6 @@
    "trust_tier": "A",
    "reason": "来源链声明转述且载体非官方域名（www.hongheiku.com）",
    "source_url": "https://www.hongheiku.com/lishishuju/20629.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
-   "record_id": "pop-温州-2024",
-   "city": "温州",
-   "indicator": "resident_population_year_end",
-   "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（www.xiaoyuzhoufm.com）",
-   "source_url": "https://www.xiaoyuzhoufm.com/episode/67da7ba6dd11f9c8c1a8a0a5",
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
@@ -453,6 +435,33 @@
    "disposition": "待审计裁决：降C级或补官方原文链接"
   },
   {
+   "record_id": "pop-重庆-2025",
+   "city": "重庆",
+   "indicator": "resident_population_year_end",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（finance.eastmoney.com）",
+   "source_url": "https://finance.eastmoney.com/a/202603263685570863.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "pop-上海-2025-外来",
+   "city": "上海",
+   "indicator": "floating_population_year_end",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（nb.ifeng.com）",
+   "source_url": "https://nb.ifeng.com/c/8y5ynoTKKDI",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "dealarea-上海-2025",
+   "city": "上海",
+   "indicator": "secondhand_deal_area_registered",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（www.to8to.com）",
+   "source_url": "https://www.to8to.com/yezhu/z383473.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
    "record_id": "popnat-上海-2025",
    "city": "上海",
    "indicator": "population_natural_growth_rate",
@@ -477,6 +486,15 @@
    "trust_tier": "A",
    "reason": "引用公报口径但载体为非官方域名（www.zhengguannews.cn）",
    "source_url": "https://www.zhengguannews.cn/zghnews/220361.html",
+   "disposition": "待审计裁决：降C级或补官方原文链接"
+  },
+  {
+   "record_id": "popnat-重庆-2025",
+   "city": "重庆",
+   "indicator": "population_natural_growth_rate",
+   "trust_tier": "A",
+   "reason": "来源链声明转述且载体非官方域名（www.hongheiku.com）",
+   "source_url": "https://www.hongheiku.com/shandong/1053.html",
    "disposition": "待审计裁决：降C级或补官方原文链接"
   }
  ]

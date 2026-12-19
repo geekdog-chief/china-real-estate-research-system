@@ -43,6 +43,39 @@ class TierConsistencyTests(unittest.TestCase):
                                 "evidence": "公报数据"})
         self.assertIsNone(ctc.flag_reason(r))
 
+    def test_spoofed_domain_not_whitelisted(self):
+        # H-56：伪造官方域名不得通过子串匹配洗白
+        r = make_record(source={"name": "x",
+                                "url": "https://fakedstats.gov.cn.evil.com/a",
+                                "evidence": "公报数据"})
+        reason = ctc.flag_reason(r)
+        self.assertIsNotNone(reason)
+        self.assertIn("非官方域名", reason)
+
+    def test_subdomain_of_official_ok(self):
+        r = make_record(source={"name": "x",
+                                "url": "https://tjj.gz.gov.cn/a",
+                                "evidence": "公报数据"})
+        self.assertIsNone(ctc.flag_reason(r))
+
+    def test_gov_evil_spoof_rejected(self):
+        r = make_record(source={"name": "x",
+                                "url": "https://gov.cn.evil.com/a",
+                                "evidence": "公报数据"})
+        self.assertIsNotNone(ctc.flag_reason(r))
+
+    def test_fake_dash_gov_rejected(self):
+        r = make_record(source={"name": "x",
+                                "url": "https://fake-gov.cn/a",
+                                "evidence": "公报数据"})
+        self.assertIsNotNone(ctc.flag_reason(r))
+
+    def test_caixin_spoof_not_whitelisted(self):
+        r = make_record(source={"name": "x",
+                                "url": "https://caixin.com.evil.com/a",
+                                "evidence": "公报数据"})
+        self.assertIsNotNone(ctc.flag_reason(r))
+
     def test_non_a_tier_never_flagged(self):
         r = make_record(trust_tier="C",
                         source={"name": "x", "url": "https://example.com/a",
