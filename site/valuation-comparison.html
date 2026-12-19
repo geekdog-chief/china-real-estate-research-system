@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>估值对比 · 四城</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0d1117; color: #e6edf3;
+         font: 14px/1.6 -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  header { padding: 20px 28px; background: #010409; border-bottom: 1px solid #30363d; }
+  h1 { font-size: 18px; margin: 0 0 4px; }
+  .badge { display: inline-block; padding: 2px 10px; border-radius: 10px;
+           background: #2d2616; color: #e3b341; font-size: 12px; }
+  main { max-width: 900px; margin: 24px auto; padding: 0 20px; }
+  .card { background: #161b22; border: 1px solid #30363d; border-radius: 8px;
+          padding: 16px 20px; margin-bottom: 16px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid #21262d; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { color: #8b949e; font-weight: 600; }
+  .hot { color: #f85149; font-weight: 700; }
+  .warm { color: #d29922; } .cool { color: #3fb950; }
+  .muted { color: #8b949e; font-size: 12px; }
+  .caveats li { margin: 4px 0; color: #8b949e; font-size: 12px; }
+  .err { color: #f85149; padding: 40px; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>保守估值对比 · 四城</h1>
+  <span class="badge">research_preview · 4%假设毛回报率 · 未经批准</span>
+</header>
+<main>
+  <div id="content"><p class="muted" style="padding:40px;text-align:center">读取中…</p></div>
+</main>
+<script>
+const URL = "../data/summary/valuation-comparison-4city.json";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt = n => Number(n).toLocaleString("zh-CN", {maximumFractionDigits: 0});
+const implied = (c) => (c.rent * 12 / c.price * 100).toFixed(1);
+
+function heat(ratio) {
+  if (ratio >= 2.0) return "hot";
+  if (ratio >= 1.3) return "warm";
+  return "cool";
+}
+
+function render(d) {
+  const rows = d.cities.map(c => {
+    const t = c.price_kind === "deal_net_sign" ? "网签A" :
+               (c.price_kind === "deal" ? "成交C" : "监测C");
+    return `<tr><td><strong>${c.city}</strong></td>
+      <td>${fmt(c.value_per_sqm)}</td>
+      <td>${fmt(c.price)} <span class="muted">(${t})</span></td>
+      <td class="${heat(c.price_to_value)}">${c.price_to_value.toFixed(2)}x</td>
+      <td class="muted">${implied(c)}%</td></tr>`;
+  }).join("");
+  const excluded = d.excluded.map(e =>
+    `<li>${e.city}：${esc(e.reason)}</li>`).join("");
+  document.getElementById("content").innerHTML = `
+    <div class="card">
+      <table><thead><tr><th>城市</th><th>保守估值(元/㎡)</th><th>当前价格(元/㎡)</th>
+      <th>价格/估值</th><th>隐含毛收益率</th></tr></thead><tbody>${rows}</tbody></table>
+      <p class="muted" style="margin:10px 0 0">颜色：<span class="cool">≤1.3 接近/低于估值</span> ·
+      <span class="warm">1.3–2.0 偏离中等</span> · <span class="hot">≥2.0 一倍以上的差距</span></p>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0;font-size:14px">口径与排除</h3>
+      <ul class="caveats">${d.caveats.map(c => `<li>${esc(c)}</li>`).join("")}${excluded}</ul>
+    </div>`;
+}
+
+if (typeof document !== "undefined") {
+  fetch(URL, { cache: "no-store" })
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(render)
+    .catch(e => { document.getElementById("content").innerHTML =
+      `<div class="err">无法读取对比数据（${esc(e.message)}）<br>请先运行四城估值预览入库</div>`; });
+}
+</script>
+</body>
+</html>
