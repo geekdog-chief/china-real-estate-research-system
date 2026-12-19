@@ -1,0 +1,126 @@
+[
+ {
+  "schema_version": "1.0",
+  "record_id": "popnat-北京-2025",
+  "city": "北京",
+  "district": null,
+  "indicator": "population_natural_growth_rate",
+  "value_raw": -0.73,
+  "value_std": -0.73,
+  "unit": "千分比",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "北京市2025年统计公报",
+   "url": null,
+   "evidence": "北京市2025年统计公报：人口自然增长率-0.73‰"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "公报披露值照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "自然增长率=出生率-死亡率；机械增长=常住变化-自然变化（推算，随记录注明）"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "popnat-上海-2025",
+  "city": "上海",
+  "district": null,
+  "indicator": "population_natural_growth_rate",
+  "value_raw": -2.3,
+  "value_std": -2.3,
+  "unit": "千分比",
+  "stat_period": "2025",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "上海市2025年统计公报（红黑库转述）",
+   "url": null,
+   "evidence": "上海市2025年统计公报（红黑库转述）：自然增长率-2.3‰"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "公报披露值照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "自然增长率=出生率-死亡率；机械增长=常住变化-自然变化（推算，随记录注明）"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "popnat-重庆-2023",
+  "city": "重庆",
+  "district": null,
+  "indicator": "population_natural_growth_rate",
+  "value_raw": -3.32,
+  "value_std": -3.32,
+  "unit": "千分比",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "重庆市2023年公报（华龙网）",
+   "url": null,
+   "evidence": "重庆市2023年公报（华龙网）：人口自然增长率-3.32‰"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "公报披露值照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "自然增长率=出生率-死亡率；机械增长=常住变化-自然变化（推算，随记录注明）"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "popnat-郑州-2023",
+  "city": "郑州",
+  "district": null,
+  "indicator": "population_natural_growth_rate",
+  "value_raw": 2.64,
+  "value_std": 2.64,
+  "unit": "千分比",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "郑州市2023年公报（正观新闻）",
+   "url": null,
+   "evidence": "郑州市2023年公报（正观新闻）：人口自然增长率2.64‰"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "公报披露值照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "自然增长率=出生率-死亡率；机械增长=常住变化-自然变化（推算，随记录注明）"
+ }
+]
