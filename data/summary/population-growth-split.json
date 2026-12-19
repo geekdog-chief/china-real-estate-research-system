@@ -38,6 +38,15 @@
    "mechanical_growth": 9.64,
    "natural_rate_per_mille": -3.32,
    "reading": "机械净流入 9.64 万（自然减少 10.6 万，常住减少 0.96 万）"
+  },
+  {
+   "city": "深圳",
+   "period": "2023→2024",
+   "population_change": 19.94,
+   "natural_growth": 12.99,
+   "mechanical_growth": 6.95,
+   "natural_rate_per_mille": 7.3,
+   "reading": "机械净流入 6.95 万（自然增长 12.99 万，常住增加 19.94 万）"
   }
  ]
 }

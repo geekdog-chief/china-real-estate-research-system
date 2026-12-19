@@ -122,5 +122,36 @@
   "revision": 1,
   "supersedes": null,
   "notes": "自然增长率=出生率-死亡率；机械增长=常住变化-自然变化（推算，随记录注明）"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "popnat-深圳-2023",
+  "city": "深圳",
+  "district": null,
+  "indicator": "population_natural_growth_rate",
+  "value_raw": 7.3,
+  "value_std": 7.3,
+  "unit": "千分比",
+  "stat_period": "2023",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "15座万亿城市2024年人口数据大解析（澎湃新闻）",
+   "url": "https://www.thepaper.cn/newsDetail_forward_30542725",
+   "evidence": "澎湃：2023年深圳市常住人口出生率8.46‰，死亡率1.16‰，人口自然增长率7.3‰；深圳人口自然增长能力显著强于全国（同期全国-1.48‰）"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "A级媒体梳理公报数据"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "深圳是全国少数自然增长率为正的大城市；财新：深圳人口增长主要来自机械增长"
  }
 ]

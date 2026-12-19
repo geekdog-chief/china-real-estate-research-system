@@ -1,0 +1,37 @@
+[
+ {
+  "schema_version": "1.0",
+  "record_id": "popsplit-深圳-2024",
+  "city": "深圳",
+  "district": null,
+  "indicator": "population_growth_split_published",
+  "value_raw": {
+   "natural_growth": 8.8,
+   "mechanical_growth": 11.1,
+   "total": 19.94
+  },
+  "value_std": null,
+  "unit": "万人",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "人口吸引力十强城市报道（腾讯新闻转述公报推算）",
+   "url": "https://news.qq.com/rain/a/20260527A08SKX00",
+   "evidence": "以2024年数据为例，深圳自然增长人口8.8万，外来流入人口11.1万，均保持高速增长"
+  },
+  "trust_tier": "C",
+  "coverage_type": "SAMPLE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "媒体据公报推算的拆分参考，与本系统线性近似结果对照"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "对照参考：本系统2023→2024拆分（自然率7.3‰线性近似）得机械+6.95万，媒体口径+11.1万，差异源于自然率基期选择，两者同为research_preview"
+ }
+]

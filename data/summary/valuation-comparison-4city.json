@@ -13,7 +13,8 @@
    "rent_tier": "A",
    "rent_kind": "official_publication",
    "value_per_sqm": 10401,
-   "price_to_value": 1.17
+   "price_to_value": 1.17,
+   "rent_period": "2026-Q2"
   },
   {
    "city": "深圳",
@@ -25,7 +26,8 @@
    "rent_tier": "C",
    "rent_kind": "monitored",
    "value_per_sqm": 24930,
-   "price_to_value": 2.06
+   "price_to_value": 2.06,
+   "rent_period": "2026-12"
   },
   {
    "city": "上海",
@@ -37,7 +39,8 @@
    "rent_tier": "C",
    "rent_kind": "monitored",
    "value_per_sqm": 25560,
-   "price_to_value": 2.36
+   "price_to_value": 2.36,
+   "rent_period": "2026-12"
   },
   {
    "city": "北京",
@@ -49,7 +52,8 @@
    "rent_tier": "C",
    "rent_kind": "monitored",
    "value_per_sqm": 24000,
-   "price_to_value": 2.27
+   "price_to_value": 2.27,
+   "rent_period": "2026-12"
   }
  ],
  "excluded": [
@@ -62,6 +66,7 @@
   "全部4%假设（一线区间3-5%中值），未经批准",
   "京沪租金为监测口径（C级），成都为官方公示（A级），口径不一致",
   "上海为网签成交价（A级），京深为监测均价（C级），价格口径不一致",
-  "城市内部区位差异巨大，全市均值仅作一级近似"
+  "城市内部区位差异巨大，全市均值仅作一级近似",
+  "房价期与租金期见表内标注：成都房价2026-01/租金2026-Q2，京沪深房价2026-07至10/租金2026-12，非严格同期"
  ]
 }

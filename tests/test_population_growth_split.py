@@ -29,7 +29,7 @@ class NaturalRateTests(unittest.TestCase):
     def test_rate_values(self):
         rates = {r["city"]: r["value_std"] for r in NAT}
         self.assertEqual({"北京": -0.73, "上海": -2.3,
-                          "重庆": -3.32, "郑州": 2.64}, rates)
+                          "重庆": -3.32, "郑州": 2.64, "深圳": 7.3}, rates)
 
 
 class GrowthSplitTests(unittest.TestCase):
@@ -46,10 +46,25 @@ class GrowthSplitTests(unittest.TestCase):
         self.assertAlmostEqual(9.64, r["mechanical_growth"], places=2)
         self.assertIn("机械净流入", r["reading"])
 
-    def test_main_outputs_four_cities(self):
+    def test_main_outputs_five_cities(self):
         result = subprocess_run()
-        self.assertEqual(4, len(result["cities"]))
+        self.assertEqual(5, len(result["cities"]))
         self.assertEqual("research_preview", result["result_kind"])
+
+    def test_shenzhen_split(self):
+        # 深圳2023→2024：常住+19.94=自然+12.99+机械+6.95
+        r = pgs.split("深圳", "2023", "2024", 1779.01, 1798.95, 7.3)
+        self.assertAlmostEqual(19.94, r["population_change"], places=2)
+        self.assertAlmostEqual(12.99, r["natural_growth"], places=2)
+        self.assertAlmostEqual(6.95, r["mechanical_growth"], places=2)
+        self.assertIn("机械净流入", r["reading"])
+
+    def test_split_ref_consistency_note(self):
+        ref = json.loads(
+            (ROOT / "data/standardized/population-split-shenzhen-2024.json")
+            .read_text(encoding="utf-8"))[0]
+        self.assertEqual("C", ref["trust_tier"])
+        self.assertIn("差异源于自然率基期选择", ref["notes"])
 
 
 def subprocess_run():
