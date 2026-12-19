@@ -3,15 +3,6 @@
  "generated": "check_tier_consistency",
  "findings": [
   {
-   "record_id": "inc-成都-2025-resident",
-   "city": "成都",
-   "indicator": "resident_income_per_capita",
-   "trust_tier": "A",
-   "reason": "来源链声明转述且载体非官方域名（finance.sina.cn）",
-   "source_url": "https://finance.sina.cn/2026-04-15/detail-inhupeis3814625.d.html",
-   "disposition": "待审计裁决：降C级或补官方原文链接"
-  },
-  {
    "record_id": "inc-武侯-2024-urban",
    "city": "成都",
    "indicator": "urban_resident_income_per_capita",

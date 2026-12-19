@@ -72,6 +72,18 @@ class IncomeTests(unittest.TestCase):
         sh_u = next(r for r in RECORDS if r["record_id"] == "inc-上海-2024-urban")
         self.assertEqual(93095, sh_u["value_raw"])
 
+    def test_chongqing_2024_official_gazette(self):
+        cq = next(r for r in RECORDS if r["record_id"] == "inc-重庆-2024-resident")
+        self.assertIn("tjj.cq.gov.cn", cq["source"]["url"])
+        self.assertEqual(39713, cq["value_raw"])
+        quintile = next(r for r in RECORDS
+                        if r["record_id"] == "inc-重庆-2024-quintile-mid")
+        self.assertEqual(35081, quintile["value_raw"])
+
+    def test_chengdu_2025_official_index(self):
+        cd = next(r for r in RECORDS if r["record_id"] == "inc-成都-2025-resident")
+        self.assertIn("chengdu.gov.cn", cd["source"]["url"])
+
     def test_zhengzhou_income_three_periods(self):
         periods = sorted({r["stat_period"] for r in RECORDS
                           if r["city"] == "郑州"

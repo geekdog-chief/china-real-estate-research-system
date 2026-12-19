@@ -216,8 +216,8 @@
   "published_at": null,
   "collected_at": "2026-12-17",
   "source": {
-   "name": "成都市2025年国民经济和社会发展统计公报（新浪财经转述）",
-   "url": "https://finance.sina.cn/2026-04-15/detail-inhupeis3814625.d.html",
+   "name": "2025年成都市国民经济和社会发展统计公报（市政府信息公开目录·市统计局）",
+   "url": "https://www.chengdu.gov.cn/gkml/gmjjhshfztjxx/detail-list/column-index-1.shtml",
    "evidence": "2025年成都市统计公报：全年全体居民人均可支配收入54363元，比上年增长4.5%；城镇59509元"
   },
   "trust_tier": "A",
@@ -228,9 +228,15 @@
     "step": "manual-transcribe",
     "by": "kimi",
     "note": "B级转述，公报原文 tjj.chengdu.gov.cn 待补（H-22 部分解决）"
+   },
+   {
+    "step": "source-upgrade",
+    "by": "kimi",
+    "at": "2026-12-19",
+    "note": "H-30/43补链：升级为市政府信息公开目录官方入口"
    }
   ],
-  "revision": 1,
+  "revision": 2,
   "supersedes": null,
   "notes": "2025年全体口径；2024年公报仅披露增速未披露绝对值，不反推"
  },
@@ -1578,5 +1584,98 @@
   "revision": 1,
   "supersedes": null,
   "notes": "城镇口径；与全体口径记录分离"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-重庆-2024-resident",
+  "city": "重庆",
+  "district": null,
+  "indicator": "resident_income_per_capita",
+  "value_raw": 39713,
+  "value_std": 39713.0,
+  "unit": "元",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "重庆市统计局·2024年统计公报（官网原文）",
+   "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+   "evidence": "重庆公报：全市居民人均可支配收入39713元，增长5.6%；城镇49778元，农村22221元；城乡比2.24"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "官方公报原文照抄"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "全体口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-重庆-2024-urban",
+  "city": "重庆",
+  "district": null,
+  "indicator": "urban_resident_income_per_capita",
+  "value_raw": 49778,
+  "value_std": 49778.0,
+  "unit": "元",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "重庆市统计局·2024年统计公报（官网原文）",
+   "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+   "evidence": "重庆公报：城镇居民人均可支配收入49778元，增长4.9%"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "城镇口径"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "城镇口径"
+ },
+ {
+  "schema_version": "1.0",
+  "record_id": "inc-重庆-2024-quintile-mid",
+  "city": "重庆",
+  "district": null,
+  "indicator": "income_quintile_middle_group",
+  "value_raw": 35081,
+  "value_std": 35081.0,
+  "unit": "元",
+  "stat_period": "2024",
+  "published_at": null,
+  "collected_at": "2026-12-19",
+  "source": {
+   "name": "重庆市统计局·2024年统计公报（官网原文）",
+   "url": "https://tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/sjzl_55471/tjgb_55472/202503/t20250326_14443791.html",
+   "evidence": "重庆公报五等份：中间收入组人均可支配收入35081元；中间偏上组51470元；高收入组93930元；低收入组12258元"
+  },
+  "trust_tier": "A",
+  "coverage_type": "COMPLETE",
+  "review_status": "pending",
+  "review_log": [
+   {
+    "step": "manual-transcribe",
+    "by": "kimi",
+    "note": "中位数替代参考（公报不发布中位数）"
+   }
+  ],
+  "revision": 1,
+  "supersedes": null,
+  "notes": "五等份中间组"
  }
 ]
